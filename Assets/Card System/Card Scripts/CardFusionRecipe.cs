@@ -56,7 +56,7 @@ public class CardFusionRecipe : MonoBehaviour
 
     void CreateResultingCard(CardBase otherCard)
     {
-        CardManager refCardManager = FindFirstObjectByType<CardManager>();
+        HandManager refCardManager = FindFirstObjectByType<HandManager>();
         if (refCardManager == null)
         {
             Debug.LogError("CardManager not found in the scene. Please ensure there is a CardManager present.");

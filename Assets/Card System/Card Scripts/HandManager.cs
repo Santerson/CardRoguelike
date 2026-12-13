@@ -2,7 +2,7 @@ using UnityEngine;
 using System.Collections.Generic;
 using UnityEngine.XR;
 
-public class CardManager : MonoBehaviour
+public class HandManager : MonoBehaviour
 {
     [Header("Hand Options")]
     [Tooltip("Holds all the cards in the player's deck")]

@@ -9,8 +9,8 @@ public abstract class CardBehaviorBase : MonoBehaviour
     /// <summary>
     /// Indicates if ANY card is currently selected by the player
     /// </summary>
-    static bool IsAnyCardSelected;
-    static CardBase SelectedCard;
+    public static bool IsAnyCardSelected;
+    public static CardBase SelectedCard;
     CardBase thisCard;
 
     private void Start()
