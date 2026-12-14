@@ -11,9 +11,8 @@ public class CardBase : MonoBehaviour
     //   - ID
 
     [Header("Card Data")]
-    [SerializeField] string CardName = "Card Name";
-    [SerializeField] string CardDescription = "Card Description";
     [SerializeField] int CardID = -1;
+    public int StaminaCost = 1;
 
     [Header("Card Visuals")]
     [SerializeField] Vector2 CardExtendDistance = new(0, 0.5f);

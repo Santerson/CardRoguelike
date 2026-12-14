@@ -4,7 +4,7 @@ public class CardBasicDamage : CardBehaviorBase
 {
     [Header("Card Stats")]
     [SerializeField] float damageAmount = 1f;
-    public override void OnCardUse(TargettableScriptableObj T)
+    protected override void OnCardUse(TargettableScriptableObj T)
     {
         // Implement the logic for dealing damage to the target T here
         EnemyBase enemy = T.GetComponent<EnemyBase>();

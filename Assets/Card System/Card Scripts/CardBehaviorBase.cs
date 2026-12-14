@@ -16,11 +16,25 @@ public abstract class CardBehaviorBase : MonoBehaviour
     public static CardBase SelectedCard;
     CardBase thisCard;
     bool initializedVariables = false;
+    StaminaManager refStaminaManager;
 
     private void Awake()
     {
         initializedVariables = true;
         thisCard = GetComponent<CardBase>();
+        refStaminaManager = FindFirstObjectByType<StaminaManager>();
+    }
+
+    public void TryUseCard(TargettableScriptableObj Target)
+    {
+        if (!initializedVariables) Debug.LogWarning("CardBehaviorBase: Variables not initialized. You probably need to call base.awake()");
+        if (thisCard.StaminaCost > refStaminaManager.CurrentStamina)
+        {
+            Debug.Log("Not enough stamina to use this card.");
+            return;
+        }
+        refStaminaManager.ReduceStamina(thisCard.StaminaCost);
+        OnCardUse(Target);
     }
 
     /// <summary>
@@ -29,7 +43,7 @@ public abstract class CardBehaviorBase : MonoBehaviour
     /// Insure to call OnCardFinishUse() at the end of the implementation to reset the card selection state.
     /// </summary>
     /// <param name="Target">The targettableobject script of this gameobject</param>
-    public abstract void OnCardUse(TargettableScriptableObj Target);
+    protected abstract void OnCardUse(TargettableScriptableObj Target);
 
     /// <summary>
     /// Remember to call this function at the end of your OnCardUse implementation to reset the card selection state.

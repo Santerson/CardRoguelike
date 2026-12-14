@@ -93,7 +93,7 @@ public abstract class EnemyBase : MonoBehaviour
                 Debug.LogError("The enemy selected is not targettable. Attach the \"TargettableScriptableObj\" component to it.");
                 return;
             }
-            CardBehaviorBase.SelectedCard.GetComponent<CardBehaviorBase>().OnCardUse(refObj);
+            CardBehaviorBase.SelectedCard.GetComponent<CardBehaviorBase>().TryUseCard(refObj);
         }
     }
 }

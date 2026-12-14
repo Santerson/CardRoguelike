@@ -1,0 +1,43 @@
+using UnityEngine;
+
+public class StaminaManager : MonoBehaviour
+{
+    [SerializeField] private int maxStamina = 2;
+    public int StaminaRecoveryRate = 1;
+    public int CurrentStamina { get; private set; } = 0;
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        CurrentStamina = maxStamina;
+    }
+
+    public void RecoverStamina()
+    {
+        CurrentStamina += StaminaRecoveryRate;
+        if (CurrentStamina > maxStamina)
+        {
+            CurrentStamina = maxStamina;
+        }
+    }
+
+    /// <summary>
+    /// Forcefully restores stamina to the player.
+    /// This adds via a number to the parameter. 
+    /// This is NOT for ending turns.
+    /// Cannot exceed max
+    /// </summary>
+    /// <param name="amount">amount of stamina to recover</param>
+    public void ForceRestoreStamina(int amount)
+    {
+        CurrentStamina += amount;
+        if (CurrentStamina > maxStamina)
+        {
+            CurrentStamina = maxStamina;
+        }
+    }
+
+    public void ReduceStamina(int amount)
+    {
+        CurrentStamina -= amount;
+    }
+}
