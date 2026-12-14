@@ -38,16 +38,6 @@ public class HandManager : MonoBehaviour
         SpawnPlayerHand();
     }
 
-    private void Update()
-    {
-        // For testing purposes, draw a card when the space key is pressed
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-            DrawCardsToMax();
-            SpawnPlayerHand();
-        }
-    }
-
     void DrawCardsToMax()
     {
         while (HandAssets.Count < MaxHandSize && Deck.Count > 0)

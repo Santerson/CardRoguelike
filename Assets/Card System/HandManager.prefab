@@ -51,5 +51,5 @@ MonoBehaviour:
   - {fileID: 2006335754950119913, guid: 7ef129be040c3a6409317c7e96fbccdc, type: 3}
   - {fileID: 2006335754950119913, guid: 09fce4c26fce9b94cbb36107a965a6e9, type: 3}
   MaxHandSize: 5
-  CardSpawnPosition: {x: 0, y: 0}
-  CardSpawnSpacing: {x: 1, y: 0}
+  CardSpawnPosition: {x: 0, y: -4}
+  CardSpawnSpacing: {x: 2.1, y: 0}
