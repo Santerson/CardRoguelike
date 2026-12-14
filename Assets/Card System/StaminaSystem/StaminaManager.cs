@@ -1,9 +1,11 @@
+using TMPro;
 using UnityEngine;
 
 public class StaminaManager : MonoBehaviour
 {
     [SerializeField] private int maxStamina = 2;
     public int StaminaRecoveryRate = 1;
+    [SerializeField] TextMeshProUGUI StaminaText;
     public int CurrentStamina { get; private set; } = 0;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -18,6 +20,7 @@ public class StaminaManager : MonoBehaviour
         {
             CurrentStamina = maxStamina;
         }
+        UpdateStaminaText();
     }
 
     /// <summary>
@@ -34,10 +37,17 @@ public class StaminaManager : MonoBehaviour
         {
             CurrentStamina = maxStamina;
         }
+        UpdateStaminaText();
     }
 
     public void ReduceStamina(int amount)
     {
         CurrentStamina -= amount;
+        UpdateStaminaText();
+    }
+
+    private void UpdateStaminaText()
+    {
+        StaminaText.text = $"{CurrentStamina}/{maxStamina}";
     }
 }
