@@ -83,6 +83,7 @@ public class TurnSystem : MonoBehaviour
     private void StartEnemyTurn()
     {
         refStaminaManager.RecoverStamina();
+        CardBehaviorBase.DeselectAllCards();
         CurrentTurn = TurnState.EnemyTurn;
         RefRenderer.color = EnemyTurncolor;
         if (EnableLogs) Debug.Log("TurnSystem: Enemy Turn Started");

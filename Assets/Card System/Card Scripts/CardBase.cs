@@ -23,6 +23,8 @@ public class CardBase : MonoBehaviour
     CardBehaviorBase RefCardBehaviorBase;
     SpriteRenderer RefRenderer;
     bool IsThisCardSelected => CardBehaviorBase.SelectedCard == this && CardBehaviorBase.IsAnyCardSelected;
+    bool IsPlayerTurn => TurnSystem.CurrentTurn == TurnSystem.TurnState.PlayerTurn;
+
 
     Vector2 OriginalPos = Vector2.zero;
     Vector2 ExtendedPos = Vector2.zero;
@@ -56,8 +58,11 @@ public class CardBase : MonoBehaviour
 
     private void OnMouseEnter()
     {
-        // Extend the card on mouse over
-        TargetPos = ExtendedPos;
+        if (IsPlayerTurn)
+        {
+            // Extend the card on mouse over
+            TargetPos = ExtendedPos;
+        }
     }
 
     private void OnMouseExit()
@@ -84,9 +89,12 @@ public class CardBase : MonoBehaviour
     /// </summary>
     void ThisCardClicked()
     {
-        RefRenderer.color *= ActivatedColorTint;
-        // Insure this function is the *last* thing ran
-        RefCardBehaviorBase.SelectCard();
+        if (IsPlayerTurn)
+        {
+            RefRenderer.color *= ActivatedColorTint;
+            // Insure this function is the *last* thing ran
+            RefCardBehaviorBase.SelectCard();
+        }
     }
 
     /// <summary>

@@ -25,6 +25,50 @@ public abstract class CardBehaviorBase : MonoBehaviour
         refStaminaManager = FindFirstObjectByType<StaminaManager>();
     }
 
+    public void SelectCard()
+    {
+        if (!initializedVariables) Debug.LogWarning("CardBehaviorBase: Variables not initialized. You probably need to call base.awake()");
+        // Check if any OTHER card is selected
+        if (IsAnyCardSelected && SelectedCard != thisCard)
+        {
+            CheckFusionRecipies();
+        }
+
+        // Deselect the card if it's already selected
+        if (IsAnyCardSelected && SelectedCard == thisCard)
+        {
+            SelectedCard.DeselectThisCard();
+            IsThisCardSelected = false;
+            IsAnyCardSelected = false;
+            SelectedCard = null;
+            return;
+        }
+
+        // Deselect the currently active card if there is one
+        if (SelectedCard != null)
+        {
+            SelectedCard.DeselectThisCard();
+        }
+
+        IsThisCardSelected = true;
+        IsAnyCardSelected = true;
+        SelectedCard = thisCard;
+        // highlight this card when it's selected
+
+        // Additional logic for when the card is selected can be added here
+
+    }
+
+    public static void DeselectAllCards()
+    {
+        if (SelectedCard != null)
+        {
+            SelectedCard.DeselectThisCard();
+            SelectedCard = null;
+        }
+        IsAnyCardSelected = false;
+    }
+
     public void TryUseCard(TargettableScriptableObj Target)
     {
         if (!initializedVariables) Debug.LogWarning("CardBehaviorBase: Variables not initialized. You probably need to call base.awake()");
@@ -62,40 +106,6 @@ public abstract class CardBehaviorBase : MonoBehaviour
             return;
         }
         refCardManager.RemoveCardFromHand(thisCard);
-    }
-
-    public void SelectCard()
-    {
-        if (!initializedVariables) Debug.LogWarning("CardBehaviorBase: Variables not initialized. You probably need to call base.awake()");
-        // Check if any OTHER card is selected
-        if (IsAnyCardSelected && SelectedCard != thisCard)
-        {
-            CheckFusionRecipies();
-        }
-
-        // Deselect the card if it's already selected
-        if (IsAnyCardSelected && SelectedCard == thisCard)
-        {
-            SelectedCard.DeselectThisCard();
-            IsThisCardSelected = false;
-            IsAnyCardSelected = false;
-            SelectedCard = null;
-            return;
-        }
-
-        // Deselect the currently active card if there is one
-        if (SelectedCard != null)
-        {
-            SelectedCard.DeselectThisCard();
-        }
-
-        IsThisCardSelected = true;
-        IsAnyCardSelected = true;
-        SelectedCard = thisCard;
-        // highlight this card when it's selected
-
-        // Additional logic for when the card is selected can be added here
-
     }
 
     /// <summary>
