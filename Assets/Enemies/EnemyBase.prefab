@@ -97,6 +97,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1943928737053284292}
   - component: {fileID: 676228551041401204}
+  - component: {fileID: 6530916925396202479}
   - component: {fileID: 7189849603652671419}
   - component: {fileID: 355491637602893096}
   m_Layer: 0
@@ -136,6 +137,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   MaxHealth: 10
   enemyMouseOverColor: {r: 1, g: 0, b: 0, a: 1}
+--- !u!114 &6530916925396202479
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8865978877287398988}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d55b574ea3cd9345832adc99769418f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  MaxHandSize: 3
+  EnemyDeck:
+  - {fileID: 2006335754950119913, guid: 09fce4c26fce9b94cbb36107a965a6e9, type: 3}
+  - {fileID: 2006335754950119913, guid: 7ef129be040c3a6409317c7e96fbccdc, type: 3}
+  - {fileID: 2006335754950119913, guid: ed06bdb583b3100499aad8be6da10c0a, type: 3}
+  EnemyCardSprite: {fileID: 6917401927432943286, guid: 179530ed2a060714fa360859471500c3, type: 3}
+  CardSpawnOffset: {x: 0, y: -0.82}
+  CardSpawnSpacing: {x: 0.43, y: 0}
 --- !u!114 &7189849603652671419
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -19,6 +19,8 @@ public class CardBase : MonoBehaviour
     [SerializeField] float CardExtendSpeed = 5f;
     [SerializeField] Color ActivatedColorTint = Color.gray;
 
+    bool IsEnemyCard = false;
+
     Color baseColor = Color.white;
     CardBehaviorBase RefCardBehaviorBase;
     SpriteRenderer RefRenderer;
@@ -58,6 +60,11 @@ public class CardBase : MonoBehaviour
 
     private void OnMouseEnter()
     {
+        if (IsEnemyCard)
+        {
+            // Do nothing if this is an enemy card
+            return;
+        }
         if (IsPlayerTurn)
         {
             // Extend the card on mouse over
@@ -67,6 +74,11 @@ public class CardBase : MonoBehaviour
 
     private void OnMouseExit()
     {
+        if (IsEnemyCard)
+        {
+            // Do nothing if this is an enemy card
+            return;
+        }
         // Retract the card when the mouse exits
         if (!IsThisCardSelected)
             TargetPos = OriginalPos;
@@ -74,6 +86,11 @@ public class CardBase : MonoBehaviour
 
     private void OnMouseDown()
     {
+        if (IsEnemyCard)
+        {
+            // Do nothing if this is an enemy card
+            return;
+        }
         // Select the card when clicked
         ThisCardClicked();
     }
@@ -89,6 +106,11 @@ public class CardBase : MonoBehaviour
     /// </summary>
     void ThisCardClicked()
     {
+        if (IsEnemyCard)
+        {
+            // Do nothing if this is an enemy card
+            return;
+        }
         if (IsPlayerTurn)
         {
             RefRenderer.color *= ActivatedColorTint;
@@ -102,6 +124,11 @@ public class CardBase : MonoBehaviour
     /// </summary>
     public void DeselectThisCard()
     {
+        if (IsEnemyCard)
+        {
+            // Do nothing if this is an enemy card
+            return;
+        }
         RefRenderer.color = baseColor;
         // Reset the card's position to its original position if the mouse is not over it
         if (Physics2D.OverlapPoint(Camera.main.ScreenToWorldPoint(Input.mousePosition)) != GetComponent<Collider2D>())
@@ -109,4 +136,14 @@ public class CardBase : MonoBehaviour
             TargetPos = OriginalPos;
         }
     }
+
+    /// <summary>
+    /// Sets this card as an enemy card
+    /// This cannot be undone
+    /// </summary>
+    public void SetEnemyCard()
+    {
+        IsEnemyCard = true;
+    }
+
 }
