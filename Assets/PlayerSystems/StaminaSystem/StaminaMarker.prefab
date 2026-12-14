@@ -111,7 +111,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1918511793647053243}
-  - component: {fileID: 3417870252088529946}
   m_Layer: 0
   m_Name: StaminaMarker
   m_TagString: Untagged
@@ -136,21 +135,6 @@ Transform:
   - {fileID: 5135619576977351226}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3417870252088529946
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4103001385325719923}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e271af2bff6a5d84083c117e742f800b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  maxStamina: 2
-  StaminaText: {fileID: 209900844558801191}
-  StaminaRecoveryRate: 1
 --- !u!1 &5419285014686407499
 GameObject:
   m_ObjectHideFlags: 0

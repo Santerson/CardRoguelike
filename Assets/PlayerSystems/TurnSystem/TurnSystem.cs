@@ -14,6 +14,7 @@ public class TurnSystem : MonoBehaviour
     private Color BaseButtonColor;
     SpriteRenderer RefRenderer;
     HandManager RefHandManager;
+    EnemyTurnManager RefEnemyTurnManager;
 
     public static TurnState CurrentTurn { get; private set; } = TurnState.PlayerTurn;
     public enum TurnState
@@ -47,6 +48,11 @@ public class TurnSystem : MonoBehaviour
         if (RefHandManager == null)
         {
             Debug.LogError("TurnSystem: No HandManager found in the scene. Please ensure there is a HandManager in the scene.");
+        }
+        RefEnemyTurnManager = FindFirstObjectByType<EnemyTurnManager>();
+        if (RefEnemyTurnManager == null)
+        {
+            Debug.LogError("TurnSystem: No EnemyTurnManager found in the scene. Please ensure there is an EnemyTurnManager in the scene.");
         }
     }
 
@@ -82,15 +88,17 @@ public class TurnSystem : MonoBehaviour
 
     private void StartEnemyTurn()
     {
-        refStaminaManager.RecoverStamina();
-        CardBehaviorBase.DeselectAllCards();
         CurrentTurn = TurnState.EnemyTurn;
         RefRenderer.color = EnemyTurncolor;
+        // Handle the logic for enemy turns
+        RefEnemyTurnManager.HandleEnemyTurn();
         if (EnableLogs) Debug.Log("TurnSystem: Enemy Turn Started");
     }
 
     private void StartPlayerTurn()
     {
+        refStaminaManager.RecoverStamina();
+        CardBehaviorBase.DeselectAllCards();
         CurrentTurn = TurnState.PlayerTurn;
         RefRenderer.color = CurrentPlayerTurnButtonColor;
         RefHandManager.DrawCardsToMax();
@@ -117,5 +125,4 @@ public class TurnSystem : MonoBehaviour
             RefRenderer.color = CurrentPlayerTurnButtonColor;
         }
     }
-
 }

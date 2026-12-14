@@ -17,6 +17,7 @@ public class EnemyDeckHolder : MonoBehaviour
     [SerializeField] Vector2 CardSpawnOffset = new(0, 0);
     [SerializeField] Vector2 CardSpawnSpacing = new(1, 0);
 
+    EnemyBase RefEnemyBase;
     List<CardBase> EnemyDeckInstance = new();
     List<CardBase> EnemyHand = new();
     List<GameObject> SpawnedCardInstances = new();
@@ -30,7 +31,52 @@ public class EnemyDeckHolder : MonoBehaviour
 
     private void Start()
     {
+        RefEnemyBase = GetComponent<EnemyBase>();
+        if (RefEnemyBase == null)
+        {
+            Debug.LogError("EnemyDeckHolder: No EnemyBase component found on this GameObject. Please ensure there is an EnemyBase component attached.");
+        }
         NewEnemyInstance();
+    }
+
+    public void HandleDeckAndCardUsage()
+    {
+        // draw cards
+        DrawCardsToMax();
+
+        // use the cards
+        HandleCardUsageLogic();
+    }
+
+    private void HandleCardUsageLogic()
+    {
+        // Repeat while we have stamina
+        int iterations = 0;
+        while (RefEnemyBase.CurrentStamina > 0)
+        {
+            // Select a card
+            CardBase card = SelectCardToPlay();
+            // Use that card
+            card.UseThisCard(RefEnemyBase.ThisEnemyReference, RefEnemyBase.RefPlayer);
+            // Iterations break check
+            if (iterations > 100)
+            {
+                Debug.LogError("HandleCardUsageLogic: Too many iterations. Possible infinite loop.");
+                break;
+            }
+        }
+
+    }
+
+    private CardBase SelectCardToPlay()
+    {
+        CardBase card = null;
+
+        // Take a random card from the hand that can be played with the current stamina
+        List<CardBase> playableCards = EnemyHand.FindAll(c => c.StaminaCost <= RefEnemyBase.CurrentStamina);
+        card = playableCards.Count > 0 ? playableCards[Random.Range(0, playableCards.Count)] : null;
+
+        return card;
     }
 
     private void NewEnemyInstance()

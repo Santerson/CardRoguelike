@@ -12,11 +12,15 @@ public abstract class EnemyBase : MonoBehaviour
     [SerializeField] protected int MaxHealth = 10;
     [SerializeField] protected int MaxStamina = 1;
     [ReadOnly, SerializeField] protected int CurrentHealth;
+    [ReadOnly, SerializeField] public int CurrentStamina { get; protected set; }
 
     [Header("Enemy Visuals")]
     [SerializeField] Color enemyMouseOverColor = Color.red;
     Color BaseColor;
     SpriteRenderer refRenderer;
+    EnemyDeckHolder ThisEnemyDeck;
+    public EnemyScriptableObject ThisEnemyReference { get; private set; }
+    public PlayerTargettableReference RefPlayer { get; private set; }
 
     bool initializedVariables = false;
 
@@ -35,7 +39,22 @@ public abstract class EnemyBase : MonoBehaviour
         else
         {
             Debug.LogWarning("SpriteRenderer component not found on " + gameObject.name);
-        } 
+        }
+        ThisEnemyDeck = GetComponent<EnemyDeckHolder>();
+        if (ThisEnemyDeck == null)
+        {
+            Debug.LogWarning("EnemyDeckHolder component not found on " + gameObject.name);
+        }
+        RefPlayer = FindFirstObjectByType<PlayerTargettableReference>();
+        if (RefPlayer == null)
+        {
+            Debug.LogWarning("PlayerTargettableReference component not found in the scene.");
+        }
+        ThisEnemyReference = GetComponent<EnemyScriptableObject>();
+        if (ThisEnemyReference == null)
+        {
+            Debug.LogWarning("EnemyScriptableObject component not found on " + gameObject.name);
+        }
     }
 
     /// <summary>
@@ -50,6 +69,48 @@ public abstract class EnemyBase : MonoBehaviour
         {
             Die();
         }
+    }
+
+    /// <summary>
+    /// Recovers the stamina for the enemy up to their max
+    /// </summary>
+    public void RecoverStamina()
+    {
+        if (!initializedVariables) Debug.LogWarning("EnemyBase: Variables not initialized. You probably need to call base.awake()");
+        CurrentStamina = MaxStamina;
+    }
+
+    /// <summary>
+    /// Forces the recovery of stamina for the enemy by a specified amount, even if it exceeds their maximum stamina.
+    /// </summary>
+    /// <param name="stamina">The amount of stamina to recover</param>
+    public void ForceRecoverStamina(int stamina)
+    {
+        if (!initializedVariables) Debug.LogWarning("EnemyBase: Variables not initialized. You probably need to call base.awake()");
+        CurrentStamina += stamina;
+    }
+
+    /// <summary>
+    /// Uses the specified amount of stamina for the enemy, reducing their current stamina accordingly.
+    /// </summary>
+    /// <param name="stamina"></param>
+    public void UseStamina(int stamina)
+    {
+        if (!initializedVariables) Debug.LogWarning("EnemyBase: Variables not initialized. You probably need to call base.awake()");
+        CurrentStamina -= stamina;
+    }
+
+    /// <summary>
+    /// Takes the complete turn of the enemy, including stamina regeneration,
+    /// card drawing, and executing the enemy's actions based on their deck and behavior.
+    /// </summary>
+    public void TakeTurn()
+    {
+        if (!initializedVariables) Debug.LogWarning("EnemyBase: Variables not initialized. You probably need to call base.awake()");
+        // Start by recovering stamina
+        RecoverStamina();
+        // Then draw cards to fill the enemy's hand
+        ThisEnemyDeck.HandleDeckAndCardUsage();
     }
 
     /// <summary>
@@ -94,7 +155,9 @@ public abstract class EnemyBase : MonoBehaviour
                 Debug.LogError("The enemy selected is not targettable. Attach the \"TargettableScriptableObj\" component to it.");
                 return;
             }
-            CardBehaviorBase.SelectedCard.GetComponent<CardBehaviorBase>().TryUseCard(refObj);
+            // The player will use this card on the enemy
+            CardBehaviorBase.SelectedCard.GetComponent<CardBehaviorBase>().TryUseCard(RefPlayer, refObj);
         }
     }
+
 }

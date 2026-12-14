@@ -98,7 +98,7 @@ GameObject:
   - component: {fileID: 1943928737053284292}
   - component: {fileID: 676228551041401204}
   - component: {fileID: 6530916925396202479}
-  - component: {fileID: 7189849603652671419}
+  - component: {fileID: 3394392606433364148}
   - component: {fileID: 355491637602893096}
   m_Layer: 0
   m_Name: EnemyBase
@@ -136,6 +136,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   MaxHealth: 10
+  MaxStamina: 1
+  CurrentHealth: 0
   enemyMouseOverColor: {r: 1, g: 0, b: 0, a: 1}
 --- !u!114 &6530916925396202479
 MonoBehaviour:
@@ -157,7 +159,7 @@ MonoBehaviour:
   EnemyCardSprite: {fileID: 6917401927432943286, guid: 179530ed2a060714fa360859471500c3, type: 3}
   CardSpawnOffset: {x: 0, y: -0.82}
   CardSpawnSpacing: {x: 0.43, y: 0}
---- !u!114 &7189849603652671419
+--- !u!114 &3394392606433364148
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -166,7 +168,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 8865978877287398988}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5c986a83a7b99c847b4f4c38a1cbeeac, type: 3}
+  m_Script: {fileID: 11500000, guid: c9507a352b7fb644eb5264f860084c2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!61 &355491637602893096

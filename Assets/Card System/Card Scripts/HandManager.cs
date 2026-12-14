@@ -26,7 +26,7 @@ public class HandManager : MonoBehaviour
     // Holds the assets of the cards being instantiated
     private List<CardBase> HandAssets = new();
 
-    List<CardBase> DeckInstance = new();
+    [SerializeField, ReadOnly] List<CardBase> DeckInstance = new();
 
     private void OnDrawGizmosSelected()
     {

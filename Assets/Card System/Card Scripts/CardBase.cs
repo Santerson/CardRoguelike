@@ -19,7 +19,7 @@ public class CardBase : MonoBehaviour
     [SerializeField] float CardExtendSpeed = 5f;
     [SerializeField] Color ActivatedColorTint = Color.gray;
 
-    bool IsEnemyCard = false;
+    [ReadOnly] public bool IsEnemyCard { get; private set; } = false;
 
     Color baseColor = Color.white;
     CardBehaviorBase RefCardBehaviorBase;
@@ -50,6 +50,18 @@ public class CardBase : MonoBehaviour
         }
         OriginalPos = transform.position;
         ExtendedPos = (Vector2)transform.position + CardExtendDistance;
+    }
+    public int GetCardID()
+    {
+        return CardID;
+    }
+
+    /// <summary>
+    /// Simply uses this card's behavior script to execute the card's effect.
+    /// </summary>
+    public void UseThisCard(TargettableScriptableObj Caster, TargettableScriptableObj Target)
+    {
+        RefCardBehaviorBase.TryUseCard(Caster, Target);
     }
 
     private void FixedUpdate()
@@ -95,10 +107,6 @@ public class CardBase : MonoBehaviour
         ThisCardClicked();
     }
 
-    public int GetCardID()
-    {
-        return CardID;
-    }
 
     /// <summary>
     /// When the player clicks down on this card
