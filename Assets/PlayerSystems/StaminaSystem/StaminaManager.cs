@@ -7,10 +7,17 @@ public class StaminaManager : MonoBehaviour
     public int StaminaRecoveryRate = 1;
     [SerializeField] TextMeshProUGUI StaminaText;
     public int CurrentStamina { get; private set; } = 0;
+    TurnSystem RefTurnSystem;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         CurrentStamina = maxStamina;
+        RefTurnSystem = FindFirstObjectByType<TurnSystem>();
+        if (RefTurnSystem == null)
+        {
+            Debug.LogError("StaminaManager: No TurnSystem found in the scene. Please ensure there is a TurnSystem in the scene.");
+        }
     }
 
     public void RecoverStamina()
@@ -49,5 +56,6 @@ public class StaminaManager : MonoBehaviour
     private void UpdateStaminaText()
     {
         StaminaText.text = $"{CurrentStamina}/{maxStamina}";
+        RefTurnSystem.UpdatePlayerTurnButtonColor();
     }
 }

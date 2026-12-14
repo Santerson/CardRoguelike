@@ -2,7 +2,19 @@ using UnityEngine;
 
 public class TurnSystem : MonoBehaviour
 {
+    [Header("Turn Button Colors")]
+    [SerializeField] Color MouseOverTint = Color.gray;
+    [SerializeField] Color OutOfStaminaColor = Color.green;
+    [SerializeField] Color EnemyTurncolor = Color.red;
+
+    [Header("Debug Settings")]
     [SerializeField] bool EnableLogs = false;
+
+    private Color CurrentPlayerTurnButtonColor => refStaminaManager.CurrentStamina > 0 ? BaseButtonColor : OutOfStaminaColor;
+    private Color BaseButtonColor;
+    SpriteRenderer RefRenderer;
+    HandManager RefHandManager;
+
     public static TurnState CurrentTurn { get; private set; } = TurnState.PlayerTurn;
     public enum TurnState
     {
@@ -12,12 +24,29 @@ public class TurnSystem : MonoBehaviour
 
     StaminaManager refStaminaManager;
 
+    /// <summary>
+    /// initializes variables
+    /// </summary>
     private void Start()
     {
         refStaminaManager = FindFirstObjectByType<StaminaManager>();
         if (refStaminaManager == null)
         {
             Debug.LogError("TurnSystem: No StaminaManager found in the scene. Please ensure there is a StaminaManager in the scene.");
+        }
+        RefRenderer = GetComponentInChildren<SpriteRenderer>();
+        if (RefRenderer == null)
+        {
+            Debug.LogError("TurnSystem: No SpriteRenderer found in the children of this GameObject. Please ensure there is a SpriteRenderer in the children.");
+        }
+        else
+        {
+            BaseButtonColor = RefRenderer.color;
+        }
+        RefHandManager = FindFirstObjectByType<HandManager>();
+        if (RefHandManager == null)
+        {
+            Debug.LogError("TurnSystem: No HandManager found in the scene. Please ensure there is a HandManager in the scene.");
         }
     }
 
@@ -28,6 +57,11 @@ public class TurnSystem : MonoBehaviour
         {
             EndCurrentTurn();
         }
+    }
+
+    public void UpdatePlayerTurnButtonColor()
+    {
+        RefRenderer.color = CurrentPlayerTurnButtonColor;
     }
 
     /// <summary>
@@ -50,13 +84,37 @@ public class TurnSystem : MonoBehaviour
     {
         refStaminaManager.RecoverStamina();
         CurrentTurn = TurnState.EnemyTurn;
+        RefRenderer.color = EnemyTurncolor;
         if (EnableLogs) Debug.Log("TurnSystem: Enemy Turn Started");
     }
 
     private void StartPlayerTurn()
     {
         CurrentTurn = TurnState.PlayerTurn;
+        RefRenderer.color = CurrentPlayerTurnButtonColor;
+        RefHandManager.DrawCardsToMax();
         if (EnableLogs) Debug.Log("TurnSystem: Player Turn Started");
     }
-    
+
+    private void OnMouseEnter()
+    {
+        if (RefRenderer != null)
+        {
+            RefRenderer.color *= MouseOverTint;
+        }
+    }
+
+    private void OnMouseDown()
+    {
+        if (CurrentTurn == TurnState.PlayerTurn) EndCurrentTurn();
+    }
+
+    private void OnMouseExit()
+    {
+        if (RefRenderer != null && CurrentTurn == TurnState.PlayerTurn)
+        {
+            RefRenderer.color = CurrentPlayerTurnButtonColor;
+        }
+    }
+
 }

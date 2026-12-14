@@ -95,6 +95,10 @@ public class CardBase : MonoBehaviour
     public void DeselectThisCard()
     {
         RefRenderer.color = baseColor;
-        TargetPos = OriginalPos;
+        // Reset the card's position to its original position if the mouse is not over it
+        if (Physics2D.OverlapPoint(Camera.main.ScreenToWorldPoint(Input.mousePosition)) != GetComponent<Collider2D>())
+        {
+            TargetPos = OriginalPos;
+        }
     }
 }

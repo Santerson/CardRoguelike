@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 using UnityEngine.XR;
+using System.Linq;
 
 public class HandManager : MonoBehaviour
 {
@@ -25,6 +26,8 @@ public class HandManager : MonoBehaviour
     // Holds the assets of the cards being instantiated
     private List<CardBase> HandAssets = new();
 
+    List<CardBase> DeckInstance = new();
+
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.green;
@@ -34,16 +37,63 @@ public class HandManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        DrawCardsToMax();
-        SpawnPlayerHand();
+        NewBattleInstance();
     }
 
-    void DrawCardsToMax()
+    /// <summary>
+    /// Draws cards from the deck until the player's hand is at maximum size or the deck is empty.
+    /// Then refreshes the player's hand display by spawning the cards in the scene.
+    /// Typically, this should be what you call when you want to draw cards to the player's hand.
+    /// </summary>
+    public void DrawCardsToMax()
     {
-        while (HandAssets.Count < MaxHandSize && Deck.Count > 0)
+        while (HandAssets.Count < MaxHandSize && DeckInstance.Count > 0)
         {
             DrawCard();
         }
+        SpawnPlayerHand();
+    }
+
+    /// <summary>
+    /// Adds a card to the player's hand if the hand is not already at maximum size, or if bypassMaxCards is true.
+    /// Optionally refreshes the player's hand display after adding the card.
+    /// </summary>
+    /// <param name="cardToAdd"></param>
+    /// <param name="bypassMaxCards">WARNING: use this with care as it can easily cause problems if set to true</param>
+    /// <param name="refreshPlayerHand"></param>
+    public void AddCardToHand(CardBase cardToAdd, bool bypassMaxCards = false, bool refreshPlayerHand = true)
+    {
+        if (HandAssets.Count < MaxHandSize || bypassMaxCards)
+        {
+            HandAssets.Add(cardToAdd);
+            if (refreshPlayerHand) SpawnPlayerHand();
+        }
+        else
+        {
+            Debug.LogWarning("Cannot add card to hand: Hand is already at maximum size.");
+        }
+    }
+
+    /// <summary>
+    /// Removes a card from the player's hand and optionally refreshes the player's hand display.
+    /// </summary>
+    /// <param name="cardToRemove"></param>
+    /// <param name="refreshPlayerHand"></param>
+    public void RemoveCardFromHand(CardBase cardToRemove, bool refreshPlayerHand = true)
+    {
+        for (int i = 0; i < Hand.Count; i++)
+        {
+            if (Hand[i] == cardToRemove)
+            {
+                Hand.RemoveAt(i);
+                // Remove the card from the hand assets list as well
+                HandAssets.RemoveAt(i);
+                Destroy(cardToRemove.gameObject);
+                if (refreshPlayerHand) SpawnPlayerHand();
+                return;
+            }
+        }
+        Debug.LogWarning("Attempted to remove a card that is not in the hand.");
     }
 
     /// <summary>
@@ -52,11 +102,11 @@ public class HandManager : MonoBehaviour
     /// </summary>
     CardBase DrawCard()
     {
-        if (Deck.Count > 0)
+        if (DeckInstance.Count > 0)
         {
             // Draw the top card from the deck
-            CardBase drawnCard = Deck[0];
-            Deck.RemoveAt(0);
+            CardBase drawnCard = DeckInstance[0];
+            DeckInstance.RemoveAt(0);
             HandAssets.Add(drawnCard);
             return drawnCard;
         }
@@ -88,45 +138,11 @@ public class HandManager : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Removes a card from the player's hand and optionally refreshes the player's hand display.
-    /// </summary>
-    /// <param name="cardToRemove"></param>
-    /// <param name="refreshPlayerHand"></param>
-    public void RemoveCardFromHand(CardBase cardToRemove, bool refreshPlayerHand = true)
+    private void NewBattleInstance()
     {
-        for (int i = 0; i < Hand.Count; i++)
-        {
-            if (Hand[i] == cardToRemove)
-            {
-                Hand.RemoveAt(i);
-                // Remove the card from the hand assets list as well
-                HandAssets.RemoveAt(i);
-                Destroy(cardToRemove.gameObject);
-                if (refreshPlayerHand) SpawnPlayerHand();
-                return;
-            }
-        }
-        Debug.LogWarning("Attempted to remove a card that is not in the hand.");
-    }
-
-    /// <summary>
-    /// Adds a card to the player's hand if the hand is not already at maximum size, or if bypassMaxCards is true.
-    /// Optionally refreshes the player's hand display after adding the card.
-    /// </summary>
-    /// <param name="cardToAdd"></param>
-    /// <param name="bypassMaxCards">WARNING: use this with care as it can easily cause problems if set to true</param>
-    /// <param name="refreshPlayerHand"></param>
-    public void AddCardToHand(CardBase cardToAdd, bool bypassMaxCards = false, bool refreshPlayerHand = true)
-    {
-        if (HandAssets.Count < MaxHandSize || bypassMaxCards)
-        {
-            HandAssets.Add(cardToAdd);
-            if (refreshPlayerHand) SpawnPlayerHand();
-        }
-        else
-        {
-            Debug.LogWarning("Cannot add card to hand: Hand is already at maximum size.");
-        }
+        // (shallow) copy the deck to the deck instance
+        DeckInstance = new List<CardBase>(Deck);
+        DeckInstance.Shuffle();
+        DrawCardsToMax();
     }
 }
