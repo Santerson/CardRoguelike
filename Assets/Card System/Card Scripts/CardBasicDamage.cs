@@ -2,8 +2,20 @@ using UnityEngine;
 
 public class CardBasicDamage : CardBehaviorBase
 {
-    public override void OnCardUse()
+    [Header("Card Stats")]
+    [SerializeField] float damageAmount = 1f;
+    public override void OnCardUse(TargettableScriptableObj T)
     {
-        throw new System.NotImplementedException();
+        // Implement the logic for dealing damage to the target T here
+        EnemyBase enemy = T.GetComponent<EnemyBase>();
+        if (enemy != null)
+        {
+            enemy.TakeDamage(damageAmount);
+        }
+        else
+        {
+            Debug.LogWarning("Attempted to use an attack card on an non-enemy.");
+        }
+        OnCardFinishUse();
     }
 }

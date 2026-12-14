@@ -81,3 +81,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5046c2bbe7d56d140a53144a000a891e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  damageAmount: 10

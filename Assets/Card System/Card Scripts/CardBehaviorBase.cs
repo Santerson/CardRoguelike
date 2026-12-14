@@ -18,7 +18,31 @@ public abstract class CardBehaviorBase : MonoBehaviour
         thisCard = GetComponent<CardBase>();
     }
 
-    public abstract void OnCardUse();
+    /// <summary>
+    /// This function runs when the card is used on a target.
+    /// It must be implemented in the derived class to define the specific behavior of the card when used.
+    /// Insure to call OnCardFinishUse() at the end of the implementation to reset the card selection state.
+    /// </summary>
+    /// <param name="Target">The targettableobject script of this gameobject</param>
+    public abstract void OnCardUse(TargettableScriptableObj Target);
+
+    /// <summary>
+    /// Remember to call this function at the end of your OnCardUse implementation to reset the card selection state.
+    /// </summary>
+    protected void OnCardFinishUse()
+    {
+        // untarget this card
+        IsAnyCardSelected = false;
+        SelectedCard = null;
+        // remove this card from the hand
+        HandManager refCardManager = FindFirstObjectByType<HandManager>();
+        if (refCardManager == null)
+        {
+            Debug.LogError("HandManager not found in the scene. Ensure there is a HandManager in the scene.");
+            return;
+        }
+        refCardManager.RemoveCardFromHand(thisCard);
+    }
 
     public void SelectCard()
     {

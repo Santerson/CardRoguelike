@@ -84,6 +84,7 @@ public class HandManager : MonoBehaviour
             Destroy(spawnedCard);
         }
         SpawnedCardInstances.Clear();
+        Hand.Clear();
 
         Vector2 spawnPosition = CardSpawnPosition - (CardSpawnSpacing * (HandAssets.Count - 1) / 2.0f);
         // for every card in the hand

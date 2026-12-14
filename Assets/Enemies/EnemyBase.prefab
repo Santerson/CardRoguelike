@@ -97,6 +97,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1943928737053284292}
   - component: {fileID: 676228551041401204}
+  - component: {fileID: 7189849603652671419}
   - component: {fileID: 355491637602893096}
   m_Layer: 0
   m_Name: EnemyBase
@@ -134,6 +135,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   MaxHealth: 10
+  enemyMouseOverColor: {r: 1, g: 0, b: 0, a: 1}
+--- !u!114 &7189849603652671419
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8865978877287398988}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c986a83a7b99c847b4f4c38a1cbeeac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!61 &355491637602893096
 BoxCollider2D:
   m_ObjectHideFlags: 0

@@ -17,11 +17,14 @@ public abstract class EnemyBase : MonoBehaviour
     Color BaseColor;
     SpriteRenderer refRenderer;
 
+    bool initializedVariables = false;
+
     /// <summary>
     /// Initializes the enemy's health to the maximum health value
     /// </summary>
     protected void Awake()
     {
+        initializedVariables = true;
         CurrentHealth = MaxHealth;
         refRenderer = GetComponentInChildren<SpriteRenderer>();
         if (refRenderer != null)
@@ -38,9 +41,10 @@ public abstract class EnemyBase : MonoBehaviour
     /// Deals the corresponding damage to the enemy and kills them if they run out of health
     /// </summary>
     /// <param name="damage">The damage dealt to the enemy</param>
-    public void TakeDamage(int damage)
+    public void TakeDamage(float damage)
     {
-        CurrentHealth -= damage;
+        if (!initializedVariables) Debug.LogWarning("EnemyBase: Variables not initialized. You probably need to call base.awake()");
+        CurrentHealth -= Mathf.FloorToInt(damage);
         if (CurrentHealth <= 0)
         {
             Die();
@@ -52,12 +56,14 @@ public abstract class EnemyBase : MonoBehaviour
     /// </summary>
     void Die()
     {
+        if (!initializedVariables) Debug.LogWarning("EnemyBase: Variables not initialized. You probably need to call base.awake()");
         // stub
         Destroy(gameObject);
     }
 
     private void OnMouseOver()
     {
+        if (!initializedVariables) Debug.LogWarning("EnemyBase: Variables not initialized. You probably need to call base.awake()");
         // stub
         // highlight on mouse over with activated card
         if (CardBehaviorBase.IsAnyCardSelected)
@@ -69,8 +75,25 @@ public abstract class EnemyBase : MonoBehaviour
 
     private void OnMouseExit()
     {
+        if (!initializedVariables) Debug.LogWarning("EnemyBase: Variables not initialized. You probably need to call base.awake()");
         // stub
         // remove highlight on mouse exit
         refRenderer.color = BaseColor;
+    }
+
+    private void OnMouseDown()
+    {
+        if (!initializedVariables) Debug.LogWarning("EnemyBase: Variables not initialized. You probably need to call base.awake()");
+        // if a card is selected, use it on this enemy
+        if (CardBehaviorBase.IsAnyCardSelected)
+        {
+            TargettableScriptableObj refObj = GetComponent<TargettableScriptableObj>();
+            if (refObj == null)
+            {
+                Debug.LogError("The enemy selected is not targettable. Attach the \"TargettableScriptableObj\" component to it.");
+                return;
+            }
+            CardBehaviorBase.SelectedCard.GetComponent<CardBehaviorBase>().OnCardUse(refObj);
+        }
     }
 }
