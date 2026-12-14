@@ -18,9 +18,15 @@ public class CardBase : MonoBehaviour
     [Header("Card Visuals")]
     [SerializeField] Vector2 CardExtendDistance = new(0, 0.5f);
     [SerializeField] float CardExtendSpeed = 5f;
+    [SerializeField] Color ActivatedColorTint = Color.gray;
 
+    Color baseColor = Color.white;
     CardBehaviorBase RefCardBehaviorBase;
+    SpriteRenderer RefRenderer;
+    bool IsThisCardSelected => CardBehaviorBase.SelectedCard == this && CardBehaviorBase.IsAnyCardSelected;
 
+    Vector2 OriginalPos = Vector2.zero;
+    Vector2 ExtendedPos = Vector2.zero;
     Vector2 TargetPos = Vector2.zero;
     void Start()
     {
@@ -30,6 +36,17 @@ public class CardBase : MonoBehaviour
         {
             Debug.LogError("CardBehaviorBase component is missing on this card. Attach ONE script that derives from this class!");
         }
+        RefRenderer = GetComponentInChildren<SpriteRenderer>();
+        if (RefRenderer == null)
+        {
+            Debug.LogError("SpriteRenderer component is missing on this card. Attach a SpriteRenderer to the card or its children!");
+        }
+        else
+        {
+            baseColor = RefRenderer.color;
+        }
+        OriginalPos = transform.position;
+        ExtendedPos = (Vector2)transform.position + CardExtendDistance;
     }
 
     private void FixedUpdate()
@@ -41,24 +58,44 @@ public class CardBase : MonoBehaviour
     private void OnMouseEnter()
     {
         // Extend the card on mouse over
-        TargetPos += CardExtendDistance;
+        TargetPos = ExtendedPos;
     }
 
     private void OnMouseExit()
     {
         // Retract the card when the mouse exits
-        // if (!RefCardBehaviorBase.IsThisCardSelected)
-        TargetPos -= CardExtendDistance;
+        if (!IsThisCardSelected)
+            TargetPos = OriginalPos;
     }
 
     private void OnMouseDown()
     {
         // Select the card when clicked
-        RefCardBehaviorBase.SelectCard();
+        ThisCardClicked();
     }
 
     public int GetCardID()
     {
         return CardID;
+    }
+
+    /// <summary>
+    /// When the player clicks down on this card
+    /// Warning: this can enable or disable the card selection state
+    /// </summary>
+    void ThisCardClicked()
+    {
+        RefRenderer.color *= ActivatedColorTint;
+        // Insure this function is the *last* thing ran
+        RefCardBehaviorBase.SelectCard();
+    }
+
+    /// <summary>
+    /// Deselects this card and removes the activated color tint from its renderer.
+    /// </summary>
+    public void DeselectThisCard()
+    {
+        RefRenderer.color = baseColor;
+        TargetPos = OriginalPos;
     }
 }

@@ -2,6 +2,9 @@ using UnityEngine;
 
 public abstract class CardBehaviorBase : MonoBehaviour
 {
+    [Header("Card Selection State")]
+    [SerializeField] Color SelectedColorTint = Color.gray;
+
     /// <summary>
     /// Indicates whether or not THIS card is currently selected by the player
     /// </summary>
@@ -12,9 +15,11 @@ public abstract class CardBehaviorBase : MonoBehaviour
     public static bool IsAnyCardSelected;
     public static CardBase SelectedCard;
     CardBase thisCard;
+    bool initializedVariables = false;
 
-    private void Start()
+    private void Awake()
     {
+        initializedVariables = true;
         thisCard = GetComponent<CardBase>();
     }
 
@@ -31,6 +36,7 @@ public abstract class CardBehaviorBase : MonoBehaviour
     /// </summary>
     protected void OnCardFinishUse()
     {
+        if (!initializedVariables) Debug.LogWarning("CardBehaviorBase: Variables not initialized. You probably need to call base.awake()");
         // untarget this card
         IsAnyCardSelected = false;
         SelectedCard = null;
@@ -46,16 +52,36 @@ public abstract class CardBehaviorBase : MonoBehaviour
 
     public void SelectCard()
     {
+        if (!initializedVariables) Debug.LogWarning("CardBehaviorBase: Variables not initialized. You probably need to call base.awake()");
         // Check if any OTHER card is selected
         if (IsAnyCardSelected && SelectedCard != thisCard)
         {
             CheckFusionRecipies();
         }
 
+        // Deselect the card if it's already selected
+        if (IsAnyCardSelected && SelectedCard == thisCard)
+        {
+            SelectedCard.DeselectThisCard();
+            IsThisCardSelected = false;
+            IsAnyCardSelected = false;
+            SelectedCard = null;
+            return;
+        }
+
+        // Deselect the currently active card if there is one
+        if (SelectedCard != null)
+        {
+            SelectedCard.DeselectThisCard();
+        }
+
         IsThisCardSelected = true;
         IsAnyCardSelected = true;
         SelectedCard = thisCard;
+        // highlight this card when it's selected
+
         // Additional logic for when the card is selected can be added here
+
     }
 
     /// <summary>
@@ -63,6 +89,7 @@ public abstract class CardBehaviorBase : MonoBehaviour
     /// </summary>
     void CheckFusionRecipies()
     {
+        if (!initializedVariables) Debug.LogWarning("CardBehaviorBase: Variables not initialized. You probably need to call base.awake()");
         // Get all CardFusionRecipe components attached to this card
         CardFusionRecipe[] cardFusionRecipes = GetComponents<CardFusionRecipe>();
 
