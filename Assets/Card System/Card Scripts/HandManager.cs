@@ -1,7 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
-using UnityEngine.XR;
-using System.Linq;
+using TMPro;
 
 public class HandManager : MonoBehaviour
 {
@@ -13,6 +12,7 @@ public class HandManager : MonoBehaviour
     [Tooltip("The maximum number of cards the player can hold in their hand")]
     // The maximum number of cards the player can hold in their hand
     [SerializeField] uint MaxHandSize = 5;
+    [SerializeField] TextMeshProUGUI DeckLeftText;
 
     [Header("Card Spawn Options")]
     [SerializeField] Vector2 CardSpawnPosition = new(0, 0);
@@ -108,6 +108,7 @@ public class HandManager : MonoBehaviour
             CardBase drawnCard = DeckInstance[0];
             DeckInstance.RemoveAt(0);
             HandAssets.Add(drawnCard);
+            DeckLeftText.text = DeckInstance.Count.ToString();
             return drawnCard;
         }
         return null;
