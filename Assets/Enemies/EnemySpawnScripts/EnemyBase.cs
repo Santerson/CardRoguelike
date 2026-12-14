@@ -10,7 +10,8 @@ public abstract class EnemyBase : MonoBehaviour
 
     [Header("Enemy Stats")]
     [SerializeField] protected int MaxHealth = 10;
-    protected int CurrentHealth;
+    [SerializeField] protected int MaxStamina = 1;
+    [ReadOnly, SerializeField] protected int CurrentHealth;
 
     [Header("Enemy Visuals")]
     [SerializeField] Color enemyMouseOverColor = Color.red;
