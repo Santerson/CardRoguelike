@@ -61,7 +61,11 @@ public class CardBase : MonoBehaviour
     /// </summary>
     public void UseThisCard(TargettableScriptableObj Caster, TargettableScriptableObj Target)
     {
-        RefCardBehaviorBase.TryUseCard(Caster, Target);
+        if (RefCardBehaviorBase == null)
+        {
+            RefCardBehaviorBase = GetComponent<CardBehaviorBase>();
+        }
+        RefCardBehaviorBase.TryUseCard(Caster, Target); 
     }
 
     private void FixedUpdate()

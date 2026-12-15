@@ -53,8 +53,6 @@ public abstract class CardBehaviorBase : MonoBehaviour
         IsThisCardSelected = true;
         IsAnyCardSelected = true;
         SelectedCard = thisCard;
-        // highlight this card when it's selected
-
         // Additional logic for when the card is selected can be added here
 
     }

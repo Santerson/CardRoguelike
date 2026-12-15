@@ -19,7 +19,7 @@ public class EnemyDeckHolder : MonoBehaviour
 
     EnemyBase RefEnemyBase;
     List<CardBase> EnemyDeckInstance = new();
-    List<CardBase> EnemyHand = new();
+    List<CardBase> EnemyHandReferences = new();
     List<GameObject> SpawnedCardInstances = new();
     Vector2 CardSpawnPosition => (Vector2) transform.position + CardSpawnOffset;
 
@@ -52,10 +52,20 @@ public class EnemyDeckHolder : MonoBehaviour
     {
         // Repeat while we have stamina
         int iterations = 0;
+        List<CardBase> playableCards = new();
+        foreach (GameObject card in SpawnedCardInstances)
+        {
+            CardBase refCard = card.GetComponent<CardBase>();
+            if (refCard.StaminaCost <= RefEnemyBase.CurrentStamina)
+            {
+                playableCards.Add(refCard);
+            }
+        }
         while (RefEnemyBase.CurrentStamina > 0)
         {
+            
             // Select a card
-            CardBase card = SelectCardToPlay();
+            CardBase card = SelectCardToPlay(playableCards);
             // Use that card
             card.UseThisCard(RefEnemyBase.ThisEnemyReference, RefEnemyBase.RefPlayer);
             // Iterations break check
@@ -64,18 +74,22 @@ public class EnemyDeckHolder : MonoBehaviour
                 Debug.LogError("HandleCardUsageLogic: Too many iterations. Possible infinite loop.");
                 break;
             }
+            else
+            {
+                iterations++;
+            }
         }
 
     }
 
-    private CardBase SelectCardToPlay()
+    private CardBase SelectCardToPlay(List<CardBase> cards)
     {
         CardBase card = null;
 
         // Take a random card from the hand that can be played with the current stamina
-        List<CardBase> playableCards = EnemyHand.FindAll(c => c.StaminaCost <= RefEnemyBase.CurrentStamina);
+        List<CardBase> playableCards = cards.FindAll(c => c.StaminaCost <= RefEnemyBase.CurrentStamina);
         card = playableCards.Count > 0 ? playableCards[Random.Range(0, playableCards.Count)] : null;
-
+        
         return card;
     }
 
@@ -93,7 +107,7 @@ public class EnemyDeckHolder : MonoBehaviour
     private void DrawCardsToMax()
     {
         int iterations = 0;
-        while (EnemyHand.Count < MaxHandSize && EnemyDeckInstance.Count > 0)
+        while (EnemyHandReferences.Count < MaxHandSize && EnemyDeckInstance.Count > 0)
         {
             DrawCard();
             if (iterations++ > 100)
@@ -111,7 +125,7 @@ public class EnemyDeckHolder : MonoBehaviour
         {
             CardBase drawnCard = EnemyDeckInstance[0];
             EnemyDeckInstance.RemoveAt(0);
-            EnemyHand.Add(drawnCard);
+            EnemyHandReferences.Add(drawnCard);
         }
         else
         {
@@ -128,9 +142,9 @@ public class EnemyDeckHolder : MonoBehaviour
         }
         SpawnedCardInstances.Clear();
 
-        Vector2 spawnPosition = CardSpawnPosition - (CardSpawnSpacing * (EnemyHand.Count - 1) / 2.0f);
+        Vector2 spawnPosition = CardSpawnPosition - (CardSpawnSpacing * (EnemyHandReferences.Count - 1) / 2.0f);
         // for every card in the hand
-        for (int i = 0; i < EnemyHand.Count; i++)
+        for (int i = 0; i < EnemyHandReferences.Count; i++)
         {
             // spawn the current card
             GameObject spawnedCard = Instantiate(EnemyCardSprite, spawnPosition, Quaternion.identity);
