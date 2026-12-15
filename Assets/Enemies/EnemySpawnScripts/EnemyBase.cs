@@ -23,6 +23,7 @@ public abstract class EnemyBase : MonoBehaviour
     public PlayerTargettableReference RefPlayer { get; private set; }
 
     bool initializedVariables = false;
+    public bool FinishedTurn = false;
 
     /// <summary>
     /// Initializes the enemy's health to the maximum health value
@@ -115,16 +116,21 @@ public abstract class EnemyBase : MonoBehaviour
     }
 
     /// <summary>
-    /// Takes the complete turn of the enemy, including stamina regeneration,
-    /// card drawing, and executing the enemy's actions based on their deck and behavior.
+    /// Takes the complete turn of the enemy, including stamina regeneration
+    /// and executing the enemy's actions based on their deck.
     /// </summary>
-    public void TakeTurn()
+    public void TakeTurn(float timeBetweenTurns)
     {
         if (!initializedVariables) Debug.LogWarning("EnemyBase: Variables not initialized. You probably need to call base.awake()");
         // Start by recovering stamina
         RecoverStamina();
         // Then draw cards to fill the enemy's hand
-        ThisEnemyDeck.HandleDeckAndCardUsage();
+        ThisEnemyDeck.HandleDeckAndCardUsage(timeBetweenTurns);
+    }
+
+    public void MakeEnemyDrawMax()
+    {
+        ThisEnemyDeck.DrawCardsToMax();
     }
 
     /// <summary>

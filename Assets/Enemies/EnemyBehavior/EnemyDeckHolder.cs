@@ -1,6 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
-using UnityEngine.XR;
+using System.Collections;
 
 public class EnemyDeckHolder : MonoBehaviour
 {
@@ -39,13 +39,10 @@ public class EnemyDeckHolder : MonoBehaviour
         NewEnemyInstance();
     }
 
-    public void HandleDeckAndCardUsage()
+    public void HandleDeckAndCardUsage(float timeBetweenTurns)
     {
-        // draw cards
-        DrawCardsToMax();
-
         // use the cards
-        HandleCardUsageLogic();
+        StartCoroutine(HandleCardUsageLogic(timeBetweenTurns));
     }
 
     public void RemoveCardFromHand(CardBase card)
@@ -64,26 +61,48 @@ public class EnemyDeckHolder : MonoBehaviour
         Debug.LogWarning("Attempted to remove a card that is not in the enemy's hand.");
     }
 
-    private void HandleCardUsageLogic()
+    public void DrawCardsToMax()
+    {
+        int iterations = 0;
+        while (EnemyHandReferences.Count < MaxHandSize && EnemyDeckInstance.Count > 0)
+        {
+            DrawCard();
+            if (iterations++ > 100)
+            {
+                Debug.LogError("DrawCardsToMax: Too many iterations. Possible infinite loop.");
+                break;
+            }
+        }
+        SpawnEnemyHand();
+    }
+
+    private IEnumerator HandleCardUsageLogic(float timeBetweenTurns)
     {
         // Repeat while we have stamina
         int iterations = 0;
-        List<CardBase> playableCards = new();
-        foreach (GameObject card in SpawnedCardInstances)
-        {
-            CardBase refCard = card.GetComponent<CardBase>();
-            if (refCard.StaminaCost <= RefEnemyBase.CurrentStamina)
-            {
-                playableCards.Add(refCard);
-            }
-        }
         while (RefEnemyBase.CurrentStamina > 0)
         {
-            
+            List<CardBase> playableCards = new();
+            foreach (GameObject c in SpawnedCardInstances)
+            {
+                CardBase refCard = c.GetComponent<CardBase>();
+                if (refCard.StaminaCost <= RefEnemyBase.CurrentStamina)
+                {
+                    playableCards.Add(refCard);
+                }
+            }
+            if (playableCards.Count == 0)
+            {
+                RefEnemyBase.FinishedTurn = true;
+                Debug.Log("Enemy has no playable cards with current stamina.");
+                yield break;
+            }
+             
             // Select a card
             CardBase card = SelectCardToPlay(playableCards);
             // Use that card
             card.UseThisCard(RefEnemyBase.ThisEnemyReference, RefEnemyBase.RefPlayer);
+            yield return new WaitForSeconds(timeBetweenTurns);
             // Iterations break check
             if (iterations > 100)
             {
@@ -95,7 +114,7 @@ public class EnemyDeckHolder : MonoBehaviour
                 iterations++;
             }
         }
-
+        RefEnemyBase.FinishedTurn = true;
     }
 
     private CardBase SelectCardToPlay(List<CardBase> cards)
@@ -120,20 +139,7 @@ public class EnemyDeckHolder : MonoBehaviour
         DrawCardsToMax();
     }
 
-    private void DrawCardsToMax()
-    {
-        int iterations = 0;
-        while (EnemyHandReferences.Count < MaxHandSize && EnemyDeckInstance.Count > 0)
-        {
-            DrawCard();
-            if (iterations++ > 100)
-            {
-                Debug.LogError("DrawCardsToMax: Too many iterations. Possible infinite loop.");
-                break;
-            }
-        }
-        SpawnEnemyHand();
-    }
+    
 
     private void DrawCard()
     {

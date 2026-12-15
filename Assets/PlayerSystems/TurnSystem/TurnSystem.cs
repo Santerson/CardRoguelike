@@ -100,8 +100,11 @@ public class TurnSystem : MonoBehaviour
     {
         refStaminaManager.RecoverStamina();
         CurrentTurn = TurnState.PlayerTurn;
-        RefRenderer.color = CurrentPlayerTurnButtonColor;
+        // All entities draw cards
         RefHandManager.DrawCardsToMax();
+        RefEnemyTurnManager.MakeEnemiesDraw();
+        // Player turn
+        RefRenderer.color = CurrentPlayerTurnButtonColor;
         if (EnableLogs) Debug.Log("TurnSystem: Player Turn Started");
     }
 
