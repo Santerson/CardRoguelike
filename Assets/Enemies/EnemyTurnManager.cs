@@ -17,7 +17,7 @@ public class EnemyTurnManager : MonoBehaviour
         EnemyTimeBetweenActions = EnemyActionDelay;
     }
 
-    public void HandleEnemyTurn()
+    public IEnumerator HandleEnemyTurn()
     {
         // Get all alive enemies
         EnemyBase[] enemies = FindObjectsByType<EnemyBase>(FindObjectsSortMode.InstanceID);
@@ -26,6 +26,7 @@ public class EnemyTurnManager : MonoBehaviour
         foreach (EnemyBase enemy in enemies)
         {
             enemy.TakeTurn();
+            yield return new WaitForSeconds(EnemyTimeBetweenActions);
         }
 
         // Swap back to the player's turn

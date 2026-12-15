@@ -88,17 +88,17 @@ public class TurnSystem : MonoBehaviour
 
     private void StartEnemyTurn()
     {
+        CardBehaviorBase.DeselectAllCards();
         CurrentTurn = TurnState.EnemyTurn;
         RefRenderer.color = EnemyTurncolor;
         // Handle the logic for enemy turns
-        RefEnemyTurnManager.HandleEnemyTurn();
+        StartCoroutine(RefEnemyTurnManager.HandleEnemyTurn());
         if (EnableLogs) Debug.Log("TurnSystem: Enemy Turn Started");
     }
 
     private void StartPlayerTurn()
     {
         refStaminaManager.RecoverStamina();
-        CardBehaviorBase.DeselectAllCards();
         CurrentTurn = TurnState.PlayerTurn;
         RefRenderer.color = CurrentPlayerTurnButtonColor;
         RefHandManager.DrawCardsToMax();
