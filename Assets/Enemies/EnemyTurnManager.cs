@@ -1,9 +1,11 @@
+using System.Collections;
 using UnityEngine;
 
 public class EnemyTurnManager : MonoBehaviour
 {
-    [SerializeField] static float EnemyActionDelay = 1.0f; // Delay between enemy actions in seconds
+    [SerializeField] float EnemyActionDelay = 1.0f; // Delay between enemy actions in seconds
     TurnSystem refTurnSystem;
+    static float EnemyTimeBetweenActions;
 
     private void Start()
     {
@@ -12,6 +14,7 @@ public class EnemyTurnManager : MonoBehaviour
         {
             Debug.LogError("No turnsystem found in the scene!");
         }
+        EnemyTimeBetweenActions = EnemyActionDelay;
     }
 
     public void HandleEnemyTurn()

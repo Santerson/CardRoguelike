@@ -173,4 +173,9 @@ public class EnemyDeckHolder : MonoBehaviour
             spawnPosition += CardSpawnSpacing;
         }
     }
+
+    private void OnDestroy()
+    {
+        foreach (GameObject card in SpawnedCardInstances) { Destroy(card); }
+    }
 }
