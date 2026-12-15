@@ -1,0 +1,87 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Security.Cryptography;
+using UnityEngine;
+
+public class CardRotate : MonoBehaviour
+{
+    [SerializeField] GameObject RefUI = null;
+    [SerializeField] GameObject CardBack = null;
+    [Tooltip("Will play particle system if it exists. Does not error if it does not exist.")]
+    [SerializeField] ParticleSystem CardParticle = null;
+    [SerializeField] float CardRotateSpeed = 100;
+    [SerializeField] float SizeWhenMouseOver = 1.35f;
+
+    bool isRotating = false;
+    bool afterRotate = false;
+    bool isMouseOver = false;
+    public bool isShopItem = false;
+    // Start is called before the first frame update
+    void Start()
+    {
+        if (RefUI == null)
+        {
+            Debug.LogError("NO REFUI IDIOT");
+        }
+        if (!isShopItem)
+        {
+            transform.rotation = new Quaternion(0, -180, 0, 0);
+            RefUI.SetActive(false);
+        }
+    }
+    void Update()
+    {
+        if (isRotating)
+        {
+            Rotate();
+        }
+        if (isMouseOver && afterRotate)
+        {
+            transform.localScale = new Vector3(SizeWhenMouseOver, SizeWhenMouseOver);
+        }
+        else if (transform.localScale.x != 1 && transform.localScale.y != 1 && afterRotate)
+        {
+            transform.localScale = new Vector3(1, 1);
+        }
+    }
+
+    private void Rotate()
+    {
+        transform.rotation = Quaternion.Euler(0, transform.rotation.eulerAngles.y - (CardRotateSpeed * Time.deltaTime), 0);
+        if (transform.rotation.eulerAngles.y <= 90 && !RefUI.activeSelf)
+        {
+            RefUI.SetActive(true);
+            if (!(CardParticle == null))
+            {
+                CardParticle.Play();
+            }
+            Destroy(CardBack);
+            afterRotate = true;
+        }
+        if (transform.rotation.eulerAngles.y >= 181)
+        {
+            transform.rotation = new Quaternion(0, 0, 0, 0);
+            isRotating = false;
+            
+        }
+    }
+
+    // Update is called once per frame
+    private void OnMouseEnter()
+    {
+        isRotating = true;
+        isMouseOver = true;
+    }
+
+    private void OnMouseExit()
+    {
+        isMouseOver = false;
+    }
+
+    public void SkipRotate()
+    {
+        transform.rotation = Quaternion.Euler(0, 0, 0);
+        RefUI.SetActive(true);
+        isShopItem = true;
+    }
+}
