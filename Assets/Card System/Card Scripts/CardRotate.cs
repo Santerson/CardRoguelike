@@ -1,6 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
-using System.Security.Cryptography;
 using UnityEngine;
 
 public class CardRotate : MonoBehaviour
@@ -12,10 +9,17 @@ public class CardRotate : MonoBehaviour
     [SerializeField] float CardRotateSpeed = 100;
     [SerializeField] float SizeWhenMouseOver = 1.35f;
 
+    public enum RotateType
+    {
+        RotateOnMouseOver,
+        RotateOnSpawn,
+        DontRotate
+    }
+
     bool isRotating = false;
     bool afterRotate = false;
     bool isMouseOver = false;
-    public bool isShopItem = false;
+    public RotateType WhenRotate = RotateType.DontRotate;
     // Start is called before the first frame update
     void Start()
     {
@@ -23,10 +27,14 @@ public class CardRotate : MonoBehaviour
         {
             Debug.LogError("NO REFUI IDIOT");
         }
-        if (!isShopItem)
+        if (!(WhenRotate == RotateType.DontRotate))
         {
-            transform.rotation = new Quaternion(0, -180, 0, 0);
             RefUI.SetActive(false);
+            transform.rotation = Quaternion.Euler(0, 180, 0);
+        }
+        if (WhenRotate == RotateType.RotateOnSpawn)
+        {
+            isRotating = true;
         }
     }
     void Update()
@@ -58,9 +66,10 @@ public class CardRotate : MonoBehaviour
             Destroy(CardBack);
             afterRotate = true;
         }
+        // Less than 0 in unity vvvvvvvvvvvvvvvvvvv
         if (transform.rotation.eulerAngles.y >= 181)
         {
-            transform.rotation = new Quaternion(0, 0, 0, 0);
+            transform.rotation = Quaternion.identity;
             isRotating = false;
             
         }
@@ -69,19 +78,15 @@ public class CardRotate : MonoBehaviour
     // Update is called once per frame
     private void OnMouseEnter()
     {
-        isRotating = true;
-        isMouseOver = true;
+        if (!afterRotate && WhenRotate == RotateType.RotateOnMouseOver)
+        {
+            isRotating = true;
+            isMouseOver = true;
+        }
     }
 
     private void OnMouseExit()
     {
         isMouseOver = false;
-    }
-
-    public void SkipRotate()
-    {
-        transform.rotation = Quaternion.Euler(0, 0, 0);
-        RefUI.SetActive(true);
-        isShopItem = true;
     }
 }

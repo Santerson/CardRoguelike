@@ -47,11 +47,14 @@ public class HandManager : MonoBehaviour
     /// </summary>
     public void DrawCardsToMax()
     {
+        bool[] shouldRotateCards = new bool[5];
         while (HandAssets.Count < MaxHandSize && DeckInstance.Count > 0)
         {
             DrawCard();
+            // Rotate only cards that spawn from this function
+            shouldRotateCards[HandAssets.Count - 1] = true;
         }
-        SpawnPlayerHand();
+        SpawnPlayerHand(shouldRotateCards);
     }
 
     /// <summary>
@@ -117,8 +120,10 @@ public class HandManager : MonoBehaviour
     /// <summary>
     /// Updates the player's hand by spawning cards from the hand into the scene
     /// </summary>
-    void SpawnPlayerHand()
+    void SpawnPlayerHand(bool[] shouldRotateCards = null)
     {
+        shouldRotateCards ??= new bool[HandAssets.Count];
+
         // delete all spawned cards
         foreach (GameObject spawnedCard in SpawnedCardInstances)
         {
@@ -134,6 +139,9 @@ public class HandManager : MonoBehaviour
             // spawn the current card
             GameObject spawnedCard = Instantiate(HandAssets[i].gameObject, spawnPosition, Quaternion.identity);
             SpawnedCardInstances.Add(spawnedCard);
+            // Set the card to flip on spawn if it was not originally in the card assets list (i.e., it was drawn from the deck)
+            if (shouldRotateCards[i])
+                spawnedCard.GetComponent<CardRotate>().WhenRotate = CardRotate.RotateType.RotateOnSpawn;
             Hand.Add(spawnedCard.GetComponent<CardBase>());
             spawnPosition += CardSpawnSpacing;
         }
