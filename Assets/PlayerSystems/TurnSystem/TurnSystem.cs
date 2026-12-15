@@ -56,15 +56,6 @@ public class TurnSystem : MonoBehaviour
         }
     }
 
-    private void Update()
-    {
-        // For testing purposes, you can use keyboard input to end the turn
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-            EndCurrentTurn();
-        }
-    }
-
     public void UpdatePlayerTurnButtonColor()
     {
         RefRenderer.color = CurrentPlayerTurnButtonColor;
@@ -75,6 +66,12 @@ public class TurnSystem : MonoBehaviour
     /// </summary>
     public void EndCurrentTurn()
     {
+        // Override here if no enemies are left alive
+        if (FindObjectsByType<EnemyBase>(FindObjectsSortMode.InstanceID).Length == 0)
+        {
+            if (EnableLogs) Debug.Log("win");
+            return;
+        }
         // Swap the turn state
         if (CurrentTurn == TurnState.PlayerTurn)
         {
@@ -88,16 +85,17 @@ public class TurnSystem : MonoBehaviour
 
     private void StartEnemyTurn()
     {
+        if (EnableLogs) Debug.Log("TurnSystem: Enemy Turn Started");
         CardBehaviorBase.DeselectAllCards();
         CurrentTurn = TurnState.EnemyTurn;
         RefRenderer.color = EnemyTurncolor;
         // Handle the logic for enemy turns
         StartCoroutine(RefEnemyTurnManager.HandleEnemyTurn());
-        if (EnableLogs) Debug.Log("TurnSystem: Enemy Turn Started");
     }
 
     private void StartPlayerTurn()
     {
+        if (EnableLogs) Debug.Log("TurnSystem: Player Turn Started");
         refStaminaManager.RecoverStamina();
         CurrentTurn = TurnState.PlayerTurn;
         // All entities draw cards
@@ -105,7 +103,6 @@ public class TurnSystem : MonoBehaviour
         RefEnemyTurnManager.MakeEnemiesDraw();
         // Player turn
         RefRenderer.color = CurrentPlayerTurnButtonColor;
-        if (EnableLogs) Debug.Log("TurnSystem: Player Turn Started");
     }
 
     private void OnMouseEnter()

@@ -10,7 +10,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 676228551041401204, guid: 49af782494a502c498554d20b85f2ac7, type: 3}
       propertyPath: MaxHealth
-      value: 999999
+      value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 676228551041401204, guid: 49af782494a502c498554d20b85f2ac7, type: 3}
       propertyPath: MaxStamina
