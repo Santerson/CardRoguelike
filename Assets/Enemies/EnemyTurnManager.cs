@@ -3,6 +3,16 @@ using UnityEngine;
 public class EnemyTurnManager : MonoBehaviour
 {
     [SerializeField] static float EnemyActionDelay = 1.0f; // Delay between enemy actions in seconds
+    TurnSystem refTurnSystem;
+
+    private void Start()
+    {
+        refTurnSystem = FindFirstObjectByType<TurnSystem>();
+        if (refTurnSystem == null )
+        {
+            Debug.LogError("No turnsystem found in the scene!");
+        }
+    }
 
     public void HandleEnemyTurn()
     {
@@ -14,5 +24,8 @@ public class EnemyTurnManager : MonoBehaviour
         {
             enemy.TakeTurn();
         }
+
+        // Swap back to the player's turn
+        refTurnSystem.EndCurrentTurn();
     }
 }
