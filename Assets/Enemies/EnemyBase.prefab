@@ -137,7 +137,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   MaxHealth: 10
   MaxStamina: 1
-  CurrentHealth: 0
   enemyMouseOverColor: {r: 1, g: 0, b: 0, a: 1}
 --- !u!114 &6530916925396202479
 MonoBehaviour:
@@ -154,8 +153,8 @@ MonoBehaviour:
   MaxHandSize: 3
   EnemyDeck:
   - {fileID: 2006335754950119913, guid: 09fce4c26fce9b94cbb36107a965a6e9, type: 3}
-  - {fileID: 2006335754950119913, guid: 7ef129be040c3a6409317c7e96fbccdc, type: 3}
-  - {fileID: 2006335754950119913, guid: ed06bdb583b3100499aad8be6da10c0a, type: 3}
+  - {fileID: 2006335754950119913, guid: 09fce4c26fce9b94cbb36107a965a6e9, type: 3}
+  - {fileID: 2006335754950119913, guid: 09fce4c26fce9b94cbb36107a965a6e9, type: 3}
   EnemyCardSprite: {fileID: 6917401927432943286, guid: 179530ed2a060714fa360859471500c3, type: 3}
   CardSpawnOffset: {x: 0, y: -0.82}
   CardSpawnSpacing: {x: 0.43, y: 0}

@@ -11,7 +11,7 @@ public abstract class EnemyBase : MonoBehaviour
     [Header("Enemy Stats")]
     [SerializeField] protected int MaxHealth = 10;
     [SerializeField] protected int MaxStamina = 1;
-    [ReadOnly, SerializeField] protected int CurrentHealth;
+    [ReadOnly] public int CurrentHealth { get; protected set; }
     [ReadOnly, SerializeField] public int CurrentStamina { get; protected set; }
 
     [Header("Enemy Visuals")]
@@ -19,7 +19,7 @@ public abstract class EnemyBase : MonoBehaviour
     Color BaseColor;
     SpriteRenderer refRenderer;
     EnemyDeckHolder ThisEnemyDeck;
-    public EnemyScriptableObject ThisEnemyReference { get; private set; }
+    public EnemyTargettableReference ThisEnemyReference { get; private set; }
     public PlayerTargettableReference RefPlayer { get; private set; }
 
     bool initializedVariables = false;
@@ -50,7 +50,7 @@ public abstract class EnemyBase : MonoBehaviour
         {
             Debug.LogWarning("PlayerTargettableReference component not found in the scene.");
         }
-        ThisEnemyReference = GetComponent<EnemyScriptableObject>();
+        ThisEnemyReference = GetComponent<EnemyTargettableReference>();
         if (ThisEnemyReference == null)
         {
             Debug.LogWarning("EnemyScriptableObject component not found on " + gameObject.name);
@@ -68,6 +68,20 @@ public abstract class EnemyBase : MonoBehaviour
         if (CurrentHealth <= 0)
         {
             Die();
+        }
+    }
+
+    /// <summary>
+    /// Heals the enemy by the specified amount, ensuring that their health does not exceed the maximum health value.
+    /// </summary>
+    /// <param name="health"></param>
+    public void HealHealth(float health)
+    {
+        if (!initializedVariables) Debug.LogWarning("EnemyBase: Variables not initialized. You probably need to call base.awake()");
+        CurrentHealth += Mathf.FloorToInt(health);
+        if (CurrentHealth > MaxHealth)
+        {
+            CurrentHealth = MaxHealth;
         }
     }
 

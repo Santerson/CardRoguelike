@@ -75,7 +75,7 @@ public abstract class CardBehaviorBase : MonoBehaviour
             Debug.Log("Not enough stamina to use this card.");
             return;
         }
-        refStaminaManager.ReduceStamina(thisCard.StaminaCost);
+        Caster.UseStamina(thisCard.StaminaCost);
         OnCardUse(Caster, Target);
     }
 
@@ -90,20 +90,29 @@ public abstract class CardBehaviorBase : MonoBehaviour
     /// <summary>
     /// Remember to call this function at the end of your OnCardUse implementation to reset the card selection state.
     /// </summary>
-    protected void OnCardFinishUse()
+    protected void OnCardFinishUse(TargettableScriptableObj Caster, TargettableScriptableObj Target)
     {
         if (!initializedVariables) Debug.LogWarning("CardBehaviorBase: Variables not initialized. You probably need to call base.awake()");
-        // untarget this card
-        IsAnyCardSelected = false;
-        SelectedCard = null;
-        // remove this card from the hand
-        HandManager refCardManager = FindFirstObjectByType<HandManager>();
-        if (refCardManager == null)
+        if (Caster is PlayerTargettableReference)
         {
-            Debug.LogError("HandManager not found in the scene. Ensure there is a HandManager in the scene.");
-            return;
+            // untarget this card
+            IsAnyCardSelected = false;
+            SelectedCard = null;
+            // remove this card from the hand
+            HandManager refCardManager = FindFirstObjectByType<HandManager>();
+            if (refCardManager == null)
+            {
+                Debug.LogError("HandManager not found in the scene. Ensure there is a HandManager in the scene.");
+                return;
+            }
+            refCardManager.RemoveCardFromHand(thisCard);
         }
-        refCardManager.RemoveCardFromHand(thisCard);
+        if (Caster is EnemyTargettableReference)
+        {
+            // remove this card from the enemy's hand
+            EnemyTargettableReference enemyTargettableReference = (EnemyTargettableReference)Caster;
+            enemyTargettableReference.GetEnemyDeckHolder().RemoveCardFromHand(thisCard);
+        }
     }
 
     /// <summary>

@@ -48,6 +48,22 @@ public class EnemyDeckHolder : MonoBehaviour
         HandleCardUsageLogic();
     }
 
+    public void RemoveCardFromHand(CardBase card)
+    {
+        for (int i = 0; i < SpawnedCardInstances.Count; i++)
+        {
+            if (SpawnedCardInstances[i] == card.gameObject)
+            {
+                EnemyHandReferences.RemoveAt(i);
+                Destroy(SpawnedCardInstances[i]);
+                SpawnedCardInstances.RemoveAt(i);
+                SpawnEnemyHand();
+                return;
+            }
+        }
+        Debug.LogWarning("Attempted to remove a card that is not in the enemy's hand.");
+    }
+
     private void HandleCardUsageLogic()
     {
         // Repeat while we have stamina

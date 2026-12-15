@@ -96,6 +96,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5046c2bbe7d56d140a53144a000a891e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  SelectedColorTint: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  damageAmount: 1
 --- !u!114 &3369313477450136724
 MonoBehaviour:
   m_ObjectHideFlags: 0
