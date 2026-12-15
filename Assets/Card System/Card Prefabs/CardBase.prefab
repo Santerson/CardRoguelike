@@ -147,8 +147,8 @@ GameObject:
   m_Component:
   - component: {fileID: 8783626438595957124}
   - component: {fileID: -3536235015993757768}
-  - component: {fileID: 5451633591444711448}
   - component: {fileID: 8630351505110925700}
+  - component: {fileID: 5451633591444711448}
   m_Layer: 0
   m_Name: CardBase
   m_TagString: Untagged
@@ -189,6 +189,24 @@ MonoBehaviour:
   CardExtendDistance: {x: 0, y: 1.48}
   CardExtendSpeed: 10
   ActivatedColorTint: {r: 0.8238993, g: 0.8238993, b: 0.8238993, a: 1}
+--- !u!114 &8630351505110925700
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3219687874041545036}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5dd1593fb192754c9f7228b08d74f5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  RefUI: {fileID: 5235478979846423187}
+  CardBack: {fileID: 6275276955846856972}
+  CardParticle: {fileID: 0}
+  CardRotateSpeed: 800
+  SizeWhenMouseOver: 1.1
+  WhenRotate: 2
 --- !u!61 &5451633591444711448
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -235,23 +253,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.997556, y: 3.5098195}
   m_EdgeRadius: 0
---- !u!114 &8630351505110925700
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3219687874041545036}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f5dd1593fb192754c9f7228b08d74f5f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  RefUI: {fileID: 5235478979846423187}
-  CardBack: {fileID: 6275276955846856972}
-  CardParticle: {fileID: 0}
-  CardRotateSpeed: 800
-  SizeWhenMouseOver: 1.1
 --- !u!1 &5235478979846423187
 GameObject:
   m_ObjectHideFlags: 0

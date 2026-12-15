@@ -13,6 +13,8 @@ public class CardBase : MonoBehaviour
     [Header("Card Data")]
     [SerializeField] int CardID = -1;
     public int StaminaCost = 1;
+    [SerializeField] int RenownCostLow = 5;
+    [SerializeField] int RenownCostHigh = 8;
 
     [Header("Card Visuals")]
     [SerializeField] Vector2 CardExtendDistance = new(0, 0.5f);
@@ -20,6 +22,7 @@ public class CardBase : MonoBehaviour
     [SerializeField] Color ActivatedColorTint = Color.gray;
 
     [ReadOnly] public bool IsEnemyCard { get; private set; } = false;
+    [ReadOnly] public bool MouseoverFunctionalityEnabled { get; set; } = true;
 
     Color baseColor = Color.white;
     CardBehaviorBase RefCardBehaviorBase;
@@ -50,6 +53,10 @@ public class CardBase : MonoBehaviour
         }
         OriginalPos = transform.position;
         ExtendedPos = (Vector2)transform.position + CardExtendDistance;
+        if (RenownCostLow > RenownCostHigh)
+        {
+            Debug.LogWarning($"Card {name} has RenownCostLow greater than RenownCostHigh. This may cause unexpected behavior.");
+        }
     }
     public int GetCardID()
     {
@@ -76,7 +83,7 @@ public class CardBase : MonoBehaviour
 
     private void OnMouseEnter()
     {
-        if (IsEnemyCard)
+        if (IsEnemyCard || !MouseoverFunctionalityEnabled)
         {
             // Do nothing if this is an enemy card
             return;
@@ -90,7 +97,7 @@ public class CardBase : MonoBehaviour
 
     private void OnMouseExit()
     {
-        if (IsEnemyCard)
+        if (IsEnemyCard || !MouseoverFunctionalityEnabled)
         {
             // Do nothing if this is an enemy card
             return;
@@ -102,7 +109,7 @@ public class CardBase : MonoBehaviour
 
     private void OnMouseDown()
     {
-        if (IsEnemyCard)
+        if (IsEnemyCard || MouseoverFunctionalityEnabled)
         {
             // Do nothing if this is an enemy card
             return;
@@ -118,7 +125,7 @@ public class CardBase : MonoBehaviour
     /// </summary>
     void ThisCardClicked()
     {
-        if (IsEnemyCard)
+        if (IsEnemyCard || MouseoverFunctionalityEnabled)
         {
             // Do nothing if this is an enemy card
             return;
@@ -136,7 +143,7 @@ public class CardBase : MonoBehaviour
     /// </summary>
     public void DeselectThisCard()
     {
-        if (IsEnemyCard)
+        if (IsEnemyCard || MouseoverFunctionalityEnabled)
         {
             // Do nothing if this is an enemy card
             return;
@@ -156,6 +163,12 @@ public class CardBase : MonoBehaviour
     public void SetEnemyCard()
     {
         IsEnemyCard = true;
+    }
+
+    public int GetRenownCost()
+    {
+        return Random.Range(RenownCostLow, RenownCostHigh+1);
+        //                                 ^^^^^^^^^^^^^^^^ max exclusive
     }
 
 }

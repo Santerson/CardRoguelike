@@ -57,4 +57,21 @@ public class EnemySpawner : MonoBehaviour
             spawnPosition += EnemySpawnSpacing;
         }
     }
+
+    /// <summary>
+    /// Creates a new room with random enemies using the intensity system
+    /// </summary>
+    public void CreateNewRoom()
+    {
+        // stub
+        // Increase intensity
+
+        // Pick new enemies
+
+        // spawn them in a new room
+        
+        // Reset the player's hand
+
+        // Make it player's turn
+    }
 }
