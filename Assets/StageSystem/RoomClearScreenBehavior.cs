@@ -47,6 +47,11 @@ public class RoomClearScreenBehavior : MonoBehaviour
         HealText.text = "Heal 20% (" + Mathf.Floor(refHealthManager.GetMaxHealth() / 5) + ") - " + thisHealcost + " Renown";
         // Add renown
         RenownGainText.text = "+" + refRenownManager.IncrementRenown().ToString() + " Renown";
+        // Go to every existing card (the ones in the hand) and disable their mouseover functionality
+        foreach (CardBase card in FindObjectsByType<CardBase>(FindObjectsSortMode.None))
+        {
+            card.MouseoverFunctionalityEnabled = false;
+        }
         // Spawn cards
         SpawnCards();
     }
