@@ -85,13 +85,17 @@ public class CardBase : MonoBehaviour
         // unselect this card
         if (IsThisCardSelected && Input.GetMouseButtonDown(0))
         {
-            // Check if the mouse is over this card
-            Vector2 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-            Collider2D cardCollider = GetComponent<Collider2D>();
-            if (cardCollider != null && !cardCollider.OverlapPoint(mousePos))
+            // Do nothing if the player is currently inspecting a card
+            if (!CardInspectionScreen.ScreenEnabled)
             {
-                // Deselect this card
-                RefCardBehaviorBase.DeselectSelectedCard();
+                // Check if the mouse is over this card
+                Vector2 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+                Collider2D cardCollider = GetComponent<Collider2D>();
+                if (cardCollider != null && !cardCollider.OverlapPoint(mousePos))
+                {
+                    // Deselect this card
+                    RefCardBehaviorBase.DeselectSelectedCard();
+                }
             }
         }
     }
@@ -112,7 +116,7 @@ public class CardBase : MonoBehaviour
         if (IsPlayerTurn)
         {
             // Extend the card on mouse over
-            TargetPos = ExtendedPos;
+            ExtendThisCard();
         }
     }
 
@@ -171,7 +175,6 @@ public class CardBase : MonoBehaviour
         }
         if (IsPlayerTurn)
         {
-            RefRenderer.color *= ActivatedColorTint;
             // if the card is already selected, inspect it
             if (CardBehaviorBase.SelectedCard == this)
             {
@@ -180,6 +183,7 @@ public class CardBase : MonoBehaviour
             // otherwise, select it
             else
             {
+                RefRenderer.color *= ActivatedColorTint;
                 // Insure this function is the *last* thing ran
                 RefCardBehaviorBase.SelectCard();
             }
@@ -232,6 +236,23 @@ public class CardBase : MonoBehaviour
         if (Rerandomize) RenownCost = Random.Range(RenownCostLow, RenownCostHigh + 1);
         //                                 ^^^^^^^^^^^^^^^^ max exclusive
         return RenownCost;
+    }
+
+    public void CheckForMouseOverExtend()
+    {
+        // Check if the mouse is over this card
+        Vector2 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        Collider2D cardCollider = GetComponent<Collider2D>();
+        if (cardCollider != null && cardCollider.OverlapPoint(mousePos))
+        {
+            // Extend this card
+            ExtendThisCard();
+        }
+    }
+
+    private void ExtendThisCard()
+    {
+        TargetPos = ExtendedPos;
     }
 
     private void InspectThisCard()

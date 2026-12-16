@@ -1,12 +1,18 @@
 using UnityEngine;
+using System.Collections.Generic;
+using System.Collections;
+using UnityEngine.XR;
 
 public class CardInspectionScreen : MonoBehaviour
 {
     [SerializeField] Vector2 CardSpawnPos = new(0, 0);
     [SerializeField] float CardScaleUpFactor = 1.4f;
     [SerializeField] int CardLayer = 19;
+    HandManager RefHandManager;
     CardBase selectedCard;
     GameObject spawnedCard;
+    List<bool> handCardMouseoverFunctionality = new();
+    public static bool ScreenEnabled { get; private set; } = false;
 
 
     bool waitForMouseUp = false;
@@ -19,6 +25,14 @@ public class CardInspectionScreen : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        ScreenEnabled = true;
+        RefHandManager = FindFirstObjectByType<HandManager>();
+        List<CardBase> hand = RefHandManager.Hand;
+        foreach (CardBase cardBase in hand)
+        {
+            handCardMouseoverFunctionality.Add(cardBase.MouseoverFunctionalityEnabled);
+            cardBase.MouseoverFunctionalityEnabled = false;
+        }
         // Spawn the everything
         selectedCard = CardBehaviorBase.SelectedCard;
         spawnedCard = Instantiate(selectedCard.OriginalPrefab.gameObject, CardSpawnPos, Quaternion.identity);
@@ -41,8 +55,22 @@ public class CardInspectionScreen : MonoBehaviour
         }
         if (waitForMouseUp && Input.GetMouseButtonDown(0))
         {
-            Destroy(spawnedCard);
-            Destroy(gameObject);
+            for (int i = 0; i < RefHandManager.Hand.Count; i++)
+            {
+                CardBase card = RefHandManager.Hand[i];
+                card.MouseoverFunctionalityEnabled = handCardMouseoverFunctionality[i];
+            }
+            StartCoroutine(WaitEndOfFrame());
         }
+    }
+
+    IEnumerator WaitEndOfFrame()
+    {
+        yield return new WaitForEndOfFrame();
+        Destroy(spawnedCard);
+        Destroy(gameObject);
+        ScreenEnabled = false;
+        foreach (CardBase cardBase in RefHandManager.Hand) 
+            cardBase.CheckForMouseOverExtend();
     }
 }
