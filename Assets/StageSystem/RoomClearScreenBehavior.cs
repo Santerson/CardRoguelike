@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System.Collections;
 using TMPro;
 using UnityEngine.UI;
 
@@ -7,10 +8,10 @@ public class RoomClearScreenBehavior : MonoBehaviour
 {
     [Header("Card Spawn Options")]
     [SerializeField] List<Vector2> CardSpawnLocations = new();
-    [SerializeField] CardRotate.RotateType CardRotationType = CardRotate.RotateType.RotateOnMouseOver;
 
     [Header("Card Data")]
     [SerializeField] List<CardBase> Cards = new();
+    [SerializeField] float TimeBetweenCardReveals = 0.5f;
 
     [Header("Healing")]
     [SerializeField] Button HealButton;
@@ -70,7 +71,7 @@ public class RoomClearScreenBehavior : MonoBehaviour
             GameObject cardInstance = Instantiate(selectedCard.gameObject, CardSpawnLocations[i], Quaternion.identity);
             // Get the spawned card's CardRotate's component <- this is necessary
             CardRotate cardRotate = cardInstance.GetComponent<CardRotate>();
-            cardRotate.WhenRotate = CardRotationType;
+            cardRotate.WhenRotate = CardRotate.RotateType.RotateOnFunctionCall;
             // Set it's spriterenderer so that it's on the right layer
             SpriteRenderer[] cardRenderers = cardInstance.GetComponentsInChildren<SpriteRenderer>();
             foreach (SpriteRenderer renderer in cardRenderers) renderer.sortingOrder = 17;
@@ -83,6 +84,7 @@ public class RoomClearScreenBehavior : MonoBehaviour
 
             SpawnedCardInstances.Add(cardInstance);
         }
+        StartCoroutine(RevealOverTime());
     }
 
     public void SpawnNextRoom()
@@ -120,6 +122,17 @@ public class RoomClearScreenBehavior : MonoBehaviour
         else
         {
             Debug.Log("Not enough renown to heal.");
+        }
+    }
+
+    private IEnumerator RevealOverTime()
+    {
+        for (int i = 0; i < SpawnedCardInstances.Count; ++i)
+        {
+            CardRotate cardRotate = SpawnedCardInstances[i].GetComponent<CardRotate>();
+            cardRotate.WhenRotate = CardRotate.RotateType.RotateOnFunctionCall;
+            cardRotate.StartRotate();
+            yield return new WaitForSeconds(TimeBetweenCardReveals);
         }
     }
 }

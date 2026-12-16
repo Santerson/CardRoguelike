@@ -208,7 +208,7 @@ MonoBehaviour:
   CardParticle: {fileID: 0}
   CardRotateSpeed: 800
   SizeWhenMouseOver: 1.1
-  WhenRotate: 2
+  WhenRotate: 3
 --- !u!61 &5451633591444711448
 BoxCollider2D:
   m_ObjectHideFlags: 0

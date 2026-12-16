@@ -13,6 +13,7 @@ public class CardRotate : MonoBehaviour
     {
         RotateOnMouseOver,
         RotateOnSpawn,
+        RotateOnFunctionCall,
         DontRotate
     }
 
@@ -50,6 +51,14 @@ public class CardRotate : MonoBehaviour
         else if (transform.localScale.x != 1 && transform.localScale.y != 1 && afterRotate)
         {
             transform.localScale = new Vector3(1, 1);
+        }
+    }
+
+    public void StartRotate()
+    {
+        if (WhenRotate == RotateType.RotateOnFunctionCall)
+        {
+            isRotating = true;
         }
     }
 
