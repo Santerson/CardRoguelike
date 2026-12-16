@@ -78,6 +78,23 @@ public class CardBase : MonoBehaviour
         RefCardBehaviorBase.TryUseCard(Caster, Target); 
     }
 
+    private void Update()
+    {
+        // if the card is selected and the mouse is clicked off it
+        // unselect this card
+        if (IsThisCardSelected && Input.GetMouseButtonDown(0))
+        {
+            // Check if the mouse is over this card
+            Vector2 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            Collider2D cardCollider = GetComponent<Collider2D>();
+            if (cardCollider != null && !cardCollider.OverlapPoint(mousePos))
+            {
+                // Deselect this card
+                RefCardBehaviorBase.DeselectSelectedCard();
+            }
+        }
+    }
+
     private void FixedUpdate()
     {
         // Smoothly move the card to the target position

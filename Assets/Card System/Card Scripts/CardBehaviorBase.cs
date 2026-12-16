@@ -25,6 +25,14 @@ public abstract class CardBehaviorBase : MonoBehaviour
         refStaminaManager = FindFirstObjectByType<StaminaManager>();
     }
 
+    public void DeselectSelectedCard()
+    {
+        SelectedCard.DeselectThisCard();
+        IsThisCardSelected = false;
+        IsAnyCardSelected = false;
+        SelectedCard = null;
+    }
+
     public void SelectCard()
     {
         if (!initializedVariables) Debug.LogWarning("CardBehaviorBase: Variables not initialized. You probably need to call base.awake()");
@@ -37,10 +45,7 @@ public abstract class CardBehaviorBase : MonoBehaviour
         // Deselect the card if it's already selected
         if (IsAnyCardSelected && SelectedCard == thisCard)
         {
-            SelectedCard.DeselectThisCard();
-            IsThisCardSelected = false;
-            IsAnyCardSelected = false;
-            SelectedCard = null;
+            DeselectSelectedCard();
             return;
         }
 
