@@ -11,6 +11,7 @@ public class RoomClearScreenBehavior : MonoBehaviour
 
     [Header("Card Data")]
     [SerializeField] List<CardBase> Cards = new();
+    [SerializeField] List<TextMeshProUGUI> CardRenownCostTexts = new();
     [SerializeField] float TimeBetweenCardReveals = 0.5f;
 
     [Header("Healing")]
@@ -27,6 +28,7 @@ public class RoomClearScreenBehavior : MonoBehaviour
     List<GameObject> SpawnedCardInstances = new();
     RenownManager refRenownManager;
     HealthManager refHealthManager;
+    List<int> renownCosts = new();
 
     private void Start()
     {
@@ -48,7 +50,7 @@ public class RoomClearScreenBehavior : MonoBehaviour
         SpawnCards();
     }
 
-    private void OnDrawGizmosSelected()
+    private void OnDrawGizmos()
     {
         Gizmos.color = Color.green;
         foreach (Vector2 spawnLocation in CardSpawnLocations)
@@ -81,7 +83,7 @@ public class RoomClearScreenBehavior : MonoBehaviour
             CardBase cardData = cardInstance.GetComponent<CardBase>();
             cardData.MouseoverFunctionalityEnabled = false;
             int renownCost = cardData.GetRenownCost();
-
+            renownCosts.Add(renownCost);
             SpawnedCardInstances.Add(cardInstance);
         }
         StartCoroutine(RevealOverTime());
@@ -132,6 +134,7 @@ public class RoomClearScreenBehavior : MonoBehaviour
             CardRotate cardRotate = SpawnedCardInstances[i].GetComponent<CardRotate>();
             cardRotate.WhenRotate = CardRotate.RotateType.RotateOnFunctionCall;
             cardRotate.StartRotate();
+            CardRenownCostTexts[i].text = renownCosts[i].ToString() + " Renown";
             yield return new WaitForSeconds(TimeBetweenCardReveals);
         }
     }

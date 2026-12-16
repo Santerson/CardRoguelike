@@ -12,6 +12,14 @@ PrefabInstance:
       propertyPath: CardID
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: -3536235015993757768, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
+      propertyPath: RenownCostLow
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -3536235015993757768, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
+      propertyPath: RenownCostHigh
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 67756356853205762, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
       propertyPath: m_Color.b
       value: 0.6289307

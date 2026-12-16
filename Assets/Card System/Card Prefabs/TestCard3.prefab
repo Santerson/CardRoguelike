@@ -12,6 +12,14 @@ PrefabInstance:
       propertyPath: CardID
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: -3536235015993757768, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
+      propertyPath: RenownCostLow
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: -3536235015993757768, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
+      propertyPath: RenownCostHigh
+      value: 11
+      objectReference: {fileID: 0}
     - target: {fileID: 67756356853205762, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
       propertyPath: m_Color.b
       value: 0.64465404
@@ -96,6 +104,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5046c2bbe7d56d140a53144a000a891e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  SelectedColorTint: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  damageAmount: 1
 --- !u!114 &3817538875642370406
 MonoBehaviour:
   m_ObjectHideFlags: 0
