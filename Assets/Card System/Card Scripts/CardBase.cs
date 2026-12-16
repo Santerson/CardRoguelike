@@ -15,6 +15,8 @@ public class CardBase : MonoBehaviour
     public int StaminaCost = 1;
     [SerializeField] int RenownCostLow = 5;
     [SerializeField] int RenownCostHigh = 8;
+    public string CardName = "Card Name";
+    [TextArea] public string CardDescription = "This is the default card description."; 
 
     [Header("Card Visuals")]
     [SerializeField] Vector2 CardExtendDistance = new(0, 0.5f);

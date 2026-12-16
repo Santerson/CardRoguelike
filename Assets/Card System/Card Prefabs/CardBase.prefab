@@ -188,6 +188,8 @@ MonoBehaviour:
   StaminaCost: 1
   RenownCostLow: 5
   RenownCostHigh: 8
+  CardName: Card Name
+  CardDescription: This is the default card description.
   CardExtendDistance: {x: 0, y: 1.11}
   CardExtendSpeed: 10
   ActivatedColorTint: {r: 0.8238993, g: 0.8238993, b: 0.8238993, a: 1}
@@ -210,7 +212,6 @@ MonoBehaviour:
   CardBack: {fileID: 6275276955846856972}
   CardParticle: {fileID: 0}
   CardRotateSpeed: 800
-  SizeWhenMouseOver: 1.1
   WhenRotate: 3
 --- !u!61 &5451633591444711448
 BoxCollider2D:

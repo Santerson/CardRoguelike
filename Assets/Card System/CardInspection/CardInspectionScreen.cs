@@ -2,12 +2,15 @@ using UnityEngine;
 using System.Collections.Generic;
 using System.Collections;
 using UnityEngine.XR;
+using TMPro;
 
 public class CardInspectionScreen : MonoBehaviour
 {
     [SerializeField] Vector2 CardSpawnPos = new(0, 0);
     [SerializeField] float CardScaleUpFactor = 1.4f;
     [SerializeField] int CardLayer = 19;
+    [SerializeField] TextMeshProUGUI CardTitleText;
+    [SerializeField] TextMeshProUGUI CardDescriptionText;
     HandManager RefHandManager;
     GameObject spawnedCard;
     List<bool> handCardMouseoverFunctionality = new();
@@ -40,6 +43,8 @@ public class CardInspectionScreen : MonoBehaviour
         spawnedCard.transform.localScale = new(CardScaleUpFactor, CardScaleUpFactor, CardScaleUpFactor);
         CardBase card = spawnedCard.GetComponent<CardBase>();
         card.MouseoverFunctionalityEnabled = false;
+        CardTitleText.text = card.CardName;
+        CardDescriptionText.text = card.CardDescription;
         spawnedCard.GetComponent<CardRotate>().WhenRotate = CardRotate.RotateType.RotateOnSpawn;
         // Set the card to be on the right layer
         SpriteRenderer[] renderers = card.GetComponentsInChildren<SpriteRenderer>();

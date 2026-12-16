@@ -99,7 +99,7 @@ GameObject:
   - component: {fileID: 3375421707443782185}
   - component: {fileID: 66270161604671020}
   m_Layer: 0
-  m_Name: Text (TMP)
+  m_Name: CardTitle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -256,8 +256,8 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8370350276459301846}
-  - {fileID: 3705805050917217412}
   - {fileID: 7594202743205370572}
+  - {fileID: 3705805050917217412}
   m_Father: {fileID: 2153449884798434126}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -340,7 +340,7 @@ GameObject:
   - component: {fileID: 6979669242310959384}
   - component: {fileID: 7259308655360873315}
   m_Layer: 0
-  m_Name: Text (TMP) (1)
+  m_Name: CardDescription
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -516,6 +516,8 @@ MonoBehaviour:
   CardSpawnPos: {x: -4.5, y: 0}
   CardScaleUpFactor: 2
   CardLayer: 19
+  CardTitleText: {fileID: 66270161604671020}
+  CardDescriptionText: {fileID: 7259308655360873315}
 --- !u!1 &7474922691069612390
 GameObject:
   m_ObjectHideFlags: 0
@@ -615,7 +617,7 @@ GameObject:
   - component: {fileID: 1848391595655818730}
   - component: {fileID: 3315243247974432171}
   m_Layer: 0
-  m_Name: Text (TMP) (2)
+  m_Name: BottomText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
