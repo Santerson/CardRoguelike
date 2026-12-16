@@ -2324,7 +2324,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1073402020400169863, guid: 6bf3d6de2854ae942aadb0fad9508385, type: 3}
       propertyPath: EnemiesToSpawn.Array.size
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1073402020400169863, guid: 6bf3d6de2854ae942aadb0fad9508385, type: 3}
       propertyPath: 'EnemiesToSpawn.Array.data[0]'

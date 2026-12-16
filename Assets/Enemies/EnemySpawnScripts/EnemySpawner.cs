@@ -17,11 +17,11 @@ public class EnemySpawner : MonoBehaviour
     [Header("Enemies List")]
     [SerializeField] List<EnemySpawnData> EnemyList = new();
 
-    [Tooltip("Enemy Spawn Options")]
+    [Header("Enemy Spawn Options")]
     [SerializeField] Vector2 EnemySpawnPosition = new(0, 0);
     [SerializeField] Vector2 EnemySpawnSpacing = new(1, 0);
 
-    public struct EnemySpawnData
+    [System.Serializable] public struct EnemySpawnData
     {
         public EnemyBase Enemy;
         public int IntensityCost;
@@ -31,12 +31,6 @@ public class EnemySpawner : MonoBehaviour
     {
         Gizmos.color = Color.red;
         Gizmos.DrawWireCube(EnemySpawnPosition, new Vector3(0.2f, 0.2f, 0));
-    }
-
-    private void Start()
-    {
-        CurrentIntensity = BaseIntensity;
-        SpawnRoom();
     }
 
     /// <summary>
@@ -81,14 +75,11 @@ public class EnemySpawner : MonoBehaviour
     {
         // stub
         // Increase intensity
-        CurrentIntensity += IntensityIncreasePerStage;
+        CurrentIntensity = CurrentIntensity == 0 ? BaseIntensity : CurrentIntensity + IntensityIncreasePerStage;
         // Pick new enemies
         SelectEnemies();
         // spawn them in a new room
         SpawnRoom();
-        // Reset the player's hand
-
-        // Make it player's turn
     }
 
     /// <summary>

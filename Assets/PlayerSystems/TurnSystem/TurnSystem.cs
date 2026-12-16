@@ -18,6 +18,7 @@ public class TurnSystem : MonoBehaviour
     SpriteRenderer RefRenderer;
     HandManager RefHandManager;
     EnemyTurnManager RefEnemyTurnManager;
+    EnemySpawner RefEnemySpawner;
 
     public static TurnState CurrentTurn { get; private set; } = TurnState.PlayerTurn;
     public enum TurnState
@@ -57,6 +58,11 @@ public class TurnSystem : MonoBehaviour
         {
             Debug.LogError("TurnSystem: No EnemyTurnManager found in the scene. Please ensure there is an EnemyTurnManager in the scene.");
         }
+        RefEnemySpawner = FindFirstObjectByType<EnemySpawner>();
+        if (RefEnemySpawner == null)
+        {
+            Debug.LogError("TurnSystem: No EnemySpawner found in the scene. Please ensure there is an EnemySpawner in the scene.");
+        }
         StartNewCombat();
     }
 
@@ -91,8 +97,19 @@ public class TurnSystem : MonoBehaviour
     public void StartNewCombat()
     {
         if (EnableLogs) Debug.Log("TurnSystem: New Combat Started");
+        // Make a new room of enemies
+        if (RefEnemySpawner != null)
+        {
+            RefEnemySpawner.CreateNewRoom();
+        }
+        else
+        {
+            Debug.LogError("No EnemySpawner found in the scene.");
+        }
+        // Reset the player's hand and stamina
         RefHandManager.NewBattleHandInstance();
         refStaminaManager.ResetStamina();
+        // Set it to the player's turn
         StartPlayerTurn();
     }
 

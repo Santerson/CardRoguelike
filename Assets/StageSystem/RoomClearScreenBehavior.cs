@@ -58,14 +58,14 @@ public class RoomClearScreenBehavior : MonoBehaviour
     public void SpawnNextRoom()
     {
         // Tell enemyspawner to spawn the next room
-        EnemySpawner enemySpawner = FindFirstObjectByType<EnemySpawner>();
-        if (enemySpawner != null)
+        TurnSystem refTurnSystem = FindFirstObjectByType<TurnSystem>();
+        if (refTurnSystem != null)
         {
-            enemySpawner.SpawnRoom();
+            refTurnSystem.StartNewCombat();
         }
         else
         {
-            Debug.LogError("No EnemySpawner found in the scene.");
+            Debug.LogError("TurnSystem not found in the scene. Cannot spawn next room.");
         }
         // Delete this
         foreach (GameObject spawnedCard in SpawnedCardInstances)

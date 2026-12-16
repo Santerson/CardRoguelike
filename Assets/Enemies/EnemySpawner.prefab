@@ -49,5 +49,14 @@ MonoBehaviour:
   - {fileID: 676228551041401204, guid: 49af782494a502c498554d20b85f2ac7, type: 3}
   - {fileID: 676228551041401204, guid: 49af782494a502c498554d20b85f2ac7, type: 3}
   SpawnedEnemies: []
+  BaseIntensity: 10
+  IntensityIncreasePerStage: 10
+  MaxEnemiesPerRoom: 5
+  CurrentIntensity: 0
+  EnemyList:
+  - Enemy: {fileID: 1992996770136046360, guid: 61719c133d545f84baf20b6f05441066, type: 3}
+    IntensityCost: 5
+  - Enemy: {fileID: 1278599364434772346, guid: 5588b24811493ed4fb910ac5835e6980, type: 3}
+    IntensityCost: 10
   EnemySpawnPosition: {x: 0, y: 3}
   EnemySpawnSpacing: {x: 3, y: 0}
