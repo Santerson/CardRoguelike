@@ -98,6 +98,13 @@ public class CardBase : MonoBehaviour
                 }
             }
         }
+        if (IsCardOnSale && Input.GetMouseButtonDown(1))
+        {
+            if (!CardInspectionScreen.ScreenEnabled) 
+            {
+                InspectThisCard();
+            }
+        }
     }
 
     private void FixedUpdate()
@@ -132,6 +139,7 @@ public class CardBase : MonoBehaviour
             TargetPos = OriginalPos;
     }
 
+    // LMB only
     private void OnMouseDown()
     {
         if (IsCardOnSale)
@@ -176,7 +184,7 @@ public class CardBase : MonoBehaviour
         if (IsPlayerTurn)
         {
             // if the card is already selected, inspect it
-            if (CardBehaviorBase.SelectedCard == this)
+            if (CardBehaviorBase.SelectedCard == this && !CardInspectionScreen.ScreenEnabled)
             {
                 InspectThisCard();
             }
@@ -257,6 +265,7 @@ public class CardBase : MonoBehaviour
 
     private void InspectThisCard()
     {
-        Instantiate(CardInspectionMenu, Vector2.zero, Quaternion.identity);
+        CardInspectionScreen c = Instantiate(CardInspectionMenu, Vector2.zero, Quaternion.identity).GetComponent<CardInspectionScreen>();
+        c.OpenInspectionMenu(OriginalPrefab);
     }
 }

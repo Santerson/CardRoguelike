@@ -9,7 +9,6 @@ public class CardInspectionScreen : MonoBehaviour
     [SerializeField] float CardScaleUpFactor = 1.4f;
     [SerializeField] int CardLayer = 19;
     HandManager RefHandManager;
-    CardBase selectedCard;
     GameObject spawnedCard;
     List<bool> handCardMouseoverFunctionality = new();
     public static bool ScreenEnabled { get; private set; } = false;
@@ -22,9 +21,12 @@ public class CardInspectionScreen : MonoBehaviour
         Gizmos.DrawWireCube(CardSpawnPos, new Vector3(0.2f, 0.2f, 0));
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public void OpenInspectionMenu(CardBase CardPrefab = null)
     {
+        if (CardPrefab == null)
+        {
+            CardPrefab = CardBehaviorBase.SelectedCard.OriginalPrefab;
+        }
         ScreenEnabled = true;
         RefHandManager = FindFirstObjectByType<HandManager>();
         List<CardBase> hand = RefHandManager.Hand;
@@ -34,8 +36,7 @@ public class CardInspectionScreen : MonoBehaviour
             cardBase.MouseoverFunctionalityEnabled = false;
         }
         // Spawn the everything
-        selectedCard = CardBehaviorBase.SelectedCard;
-        spawnedCard = Instantiate(selectedCard.OriginalPrefab.gameObject, CardSpawnPos, Quaternion.identity);
+        spawnedCard = Instantiate(CardPrefab.gameObject, CardSpawnPos, Quaternion.identity);
         spawnedCard.transform.localScale = new(CardScaleUpFactor, CardScaleUpFactor, CardScaleUpFactor);
         CardBase card = spawnedCard.GetComponent<CardBase>();
         card.MouseoverFunctionalityEnabled = false;
@@ -51,7 +52,7 @@ public class CardInspectionScreen : MonoBehaviour
     {
         if (!waitForMouseUp)
         {
-            if (Input.GetMouseButtonUp(0)) waitForMouseUp = true;
+            if (Input.GetMouseButtonUp(0) || Input.GetMouseButtonUp(1)) waitForMouseUp = true;
         }
         if (waitForMouseUp && Input.GetMouseButtonDown(0))
         {
@@ -70,7 +71,7 @@ public class CardInspectionScreen : MonoBehaviour
         Destroy(spawnedCard);
         Destroy(gameObject);
         ScreenEnabled = false;
-        foreach (CardBase cardBase in RefHandManager.Hand) 
+        foreach (CardBase cardBase in RefHandManager.Hand)
             cardBase.CheckForMouseOverExtend();
     }
 }
