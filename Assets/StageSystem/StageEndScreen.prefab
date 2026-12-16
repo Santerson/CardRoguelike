@@ -1189,3 +1189,4 @@ MonoBehaviour:
   - {fileID: 2006335754950119913, guid: 09fce4c26fce9b94cbb36107a965a6e9, type: 3}
   - {fileID: 2006335754950119913, guid: ed06bdb583b3100499aad8be6da10c0a, type: 3}
   - {fileID: 2006335754950119913, guid: 7ef129be040c3a6409317c7e96fbccdc, type: 3}
+  RenownGainText: {fileID: 2578691119888349428}

@@ -1,7 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
-using UnityEngine.XR;
-
+using TMPro;
 public class EnemySpawner : MonoBehaviour
 {
     [SerializeField, ReadOnly] List<EnemyBase> EnemiesToSpawn = new();
@@ -21,11 +20,16 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] Vector2 EnemySpawnPosition = new(0, 0);
     [SerializeField] Vector2 EnemySpawnSpacing = new(1, 0);
 
+    [Header("References")]
+    [SerializeField] TextMeshProUGUI RoomText;
+
     [System.Serializable] public struct EnemySpawnData
     {
         public EnemyBase Enemy;
         public int IntensityCost;
     }
+
+    int roomNumber = 0;
 
     private void OnDrawGizmosSelected()
     {
@@ -73,7 +77,8 @@ public class EnemySpawner : MonoBehaviour
     /// </summary>
     public void CreateNewRoom()
     {
-        // stub
+        roomNumber++;
+        RoomText.text = "Room " + roomNumber.ToString("D2");
         // Increase intensity
         CurrentIntensity = CurrentIntensity == 0 ? BaseIntensity : CurrentIntensity + IntensityIncreasePerStage;
         // Pick new enemies
@@ -129,5 +134,10 @@ public class EnemySpawner : MonoBehaviour
             }
         }
         EnemiesToSpawn = enemies;
+    }
+
+    public int GetCurrentIntensity()
+    {
+        return CurrentIntensity;
     }
 }

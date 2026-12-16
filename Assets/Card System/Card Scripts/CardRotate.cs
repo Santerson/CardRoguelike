@@ -56,7 +56,6 @@ public class CardRotate : MonoBehaviour
     private void Rotate()
     {
         transform.rotation = Quaternion.Euler(0, transform.rotation.eulerAngles.y + (CardRotateSpeed * Time.deltaTime), 0);
-        Debug.Log(transform.rotation.eulerAngles.y);
         if (transform.rotation.eulerAngles.y >= 270 && !RefUI.activeSelf)
         {
             RefUI.SetActive(true);

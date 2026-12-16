@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using TMPro;
 
 public class RoomClearScreenBehavior : MonoBehaviour
 {
@@ -10,10 +11,16 @@ public class RoomClearScreenBehavior : MonoBehaviour
     [Header("Card Data")]
     [SerializeField] List<CardBase> Cards = new();
 
+    [Header("References")]
+    [SerializeField] TextMeshProUGUI RenownGainText;
+
     List<GameObject> SpawnedCardInstances = new();
 
     private void Start()
     {
+        // Add renown
+        RenownGainText.text = "+" + FindFirstObjectByType<RenownManager>().IncrementRenown().ToString() + " Renown";
+        // Spawn cards
         SpawnCards();
     }
 
