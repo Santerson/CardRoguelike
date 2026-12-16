@@ -69,6 +69,7 @@ public class EnemySpawner : MonoBehaviour
             GameObject spawnedEnemey = Instantiate(EnemiesToSpawn[i].gameObject, spawnPosition, Quaternion.identity);
             SpawnedEnemies.Add(spawnedEnemey);
             spawnPosition += EnemySpawnSpacing;
+            TurnSystem.EnemiesAlive++;
         }
     }
 

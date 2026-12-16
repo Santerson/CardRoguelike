@@ -140,6 +140,7 @@ public abstract class EnemyBase : MonoBehaviour
     {
         if (!initializedVariables) Debug.LogWarning("EnemyBase: Variables not initialized. You probably need to call base.awake()");
         // stub
+        TurnSystem.EnemiesAlive--;
         Destroy(gameObject);
     }
 

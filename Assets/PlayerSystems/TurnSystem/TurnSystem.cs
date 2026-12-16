@@ -27,6 +27,8 @@ public class TurnSystem : MonoBehaviour
         EnemyTurn
     }
 
+    public static int EnemiesAlive = 0;
+
     StaminaManager refStaminaManager;
 
     /// <summary>
@@ -69,6 +71,14 @@ public class TurnSystem : MonoBehaviour
     public void UpdatePlayerTurnButtonColor()
     {
         RefRenderer.color = CurrentPlayerTurnButtonColor;
+    }
+
+    private void Update()
+    {
+        if (EnemiesAlive == 0)
+        {
+            RefRenderer.color = OutOfStaminaColor;
+        }
     }
 
     /// <summary>
