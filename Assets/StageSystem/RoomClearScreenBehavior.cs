@@ -156,6 +156,19 @@ public class RoomClearScreenBehavior : MonoBehaviour
             if (refHandManager != null)
             {
                 refHandManager.AddCardToDeck(card.OriginalPrefab);
+                // delete the card you just bought
+                for (int i = 0; i < SpawnedCardInstances.Count; i++)
+                {
+                    GameObject spawnedCard = SpawnedCardInstances[i];
+                    if (spawnedCard == null) continue; // skip if the card has already been bought
+                    CardBase cardData = spawnedCard.GetComponent<CardBase>();
+                    if (cardData == card)
+                    {
+                        Destroy(spawnedCard);
+                        Destroy(CardRenownCostTexts[i].gameObject);
+                        break;
+                    }
+                }
             }
             else
             {

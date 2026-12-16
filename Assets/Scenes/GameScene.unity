@@ -2024,7 +2024,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxStamina: 2
-  StaminaRecoveryRate: 1
+  StaminaRecoveryRate: 2
   StaminaText: {fileID: 82489091}
 --- !u!114 &1854357128
 MonoBehaviour:
