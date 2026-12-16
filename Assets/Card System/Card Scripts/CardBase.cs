@@ -20,6 +20,7 @@ public class CardBase : MonoBehaviour
     [SerializeField] Vector2 CardExtendDistance = new(0, 0.5f);
     [SerializeField] float CardExtendSpeed = 5f;
     [SerializeField] Color ActivatedColorTint = Color.gray;
+    [SerializeField] GameObject CardInspectionMenu;
 
     [ReadOnly] public bool IsEnemyCard { get; private set; } = false;
     [ReadOnly] public bool MouseoverFunctionalityEnabled { get; set; } = true;
@@ -171,8 +172,17 @@ public class CardBase : MonoBehaviour
         if (IsPlayerTurn)
         {
             RefRenderer.color *= ActivatedColorTint;
-            // Insure this function is the *last* thing ran
-            RefCardBehaviorBase.SelectCard();
+            // if the card is already selected, inspect it
+            if (CardBehaviorBase.SelectedCard == this)
+            {
+                InspectThisCard();
+            }
+            // otherwise, select it
+            else
+            {
+                // Insure this function is the *last* thing ran
+                RefCardBehaviorBase.SelectCard();
+            }
         }
     }
 
@@ -224,4 +234,8 @@ public class CardBase : MonoBehaviour
         return RenownCost;
     }
 
+    private void InspectThisCard()
+    {
+        Instantiate(CardInspectionMenu, Vector2.zero, Quaternion.identity);
+    }
 }

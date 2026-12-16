@@ -191,6 +191,7 @@ MonoBehaviour:
   CardExtendDistance: {x: 0, y: 1.11}
   CardExtendSpeed: 10
   ActivatedColorTint: {r: 0.8238993, g: 0.8238993, b: 0.8238993, a: 1}
+  CardInspectionMenu: {fileID: 7449230452738113620, guid: 91c7d726bce27ff49b0813c7fd97e665, type: 3}
   IsCardOnSale: 0
   OriginalPrefab: {fileID: 0}
 --- !u!114 &8630351505110925700
