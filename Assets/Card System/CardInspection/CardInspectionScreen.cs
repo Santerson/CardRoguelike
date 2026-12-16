@@ -49,7 +49,7 @@ public class CardInspectionScreen : MonoBehaviour
         // Set the card to be on the right layer
         SpriteRenderer[] renderers = card.GetComponentsInChildren<SpriteRenderer>();
         foreach (SpriteRenderer renderer in renderers) renderer.sortingOrder = CardLayer;
-        spawnedCard.GetComponentInChildren<Canvas>().sortingOrder = CardLayer;
+        spawnedCard.GetComponentInChildren<Canvas>().sortingOrder = CardLayer + 1;
     }
 
     // Update is called once per frame

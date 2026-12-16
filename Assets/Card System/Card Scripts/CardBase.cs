@@ -104,7 +104,14 @@ public class CardBase : MonoBehaviour
         {
             if (!CardInspectionScreen.ScreenEnabled) 
             {
-                InspectThisCard();
+                // Check if the mouse is over this card
+                Vector2 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+                Collider2D cardCollider = GetComponent<Collider2D>();
+                if (cardCollider != null && cardCollider.OverlapPoint(mousePos))
+                {
+                    // Deselect this card
+                    InspectThisCard();
+                }
             }
         }
     }
@@ -144,7 +151,7 @@ public class CardBase : MonoBehaviour
     // LMB only
     private void OnMouseDown()
     {
-        if (IsCardOnSale)
+        if (IsCardOnSale && !CardInspectionScreen.ScreenEnabled)
         {
             FindFirstObjectByType<RoomClearScreenBehavior>().TryBuyCard(RenownCost, this);
         }
@@ -250,6 +257,7 @@ public class CardBase : MonoBehaviour
 
     public void CheckForMouseOverExtend()
     {
+        if (!MouseoverFunctionalityEnabled) return;
         // Check if the mouse is over this card
         Vector2 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         Collider2D cardCollider = GetComponent<Collider2D>();
