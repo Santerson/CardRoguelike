@@ -34,6 +34,9 @@ public class CardBase : MonoBehaviour
     Vector2 OriginalPos = Vector2.zero;
     Vector2 ExtendedPos = Vector2.zero;
     Vector2 TargetPos = Vector2.zero;
+    [ReadOnly] public bool IsCardOnSale = false;
+    [HideInInspector] public CardBase OriginalPrefab;
+    int RenownCost;
     void Start()
     {
         TargetPos = transform.position;
@@ -109,6 +112,10 @@ public class CardBase : MonoBehaviour
 
     private void OnMouseDown()
     {
+        if (IsCardOnSale)
+        {
+            FindFirstObjectByType<RoomClearScreenBehavior>().TryBuyCard(RenownCost, this);
+        }
         if (IsEnemyCard || !MouseoverFunctionalityEnabled)
         {
             // Do nothing if this is an enemy card
@@ -165,10 +172,11 @@ public class CardBase : MonoBehaviour
         IsEnemyCard = true;
     }
 
-    public int GetRenownCost()
+    public int GetRenownCost(bool Rerandomize = false)
     {
-        return Random.Range(RenownCostLow, RenownCostHigh+1);
+        if (Rerandomize) RenownCost = Random.Range(RenownCostLow, RenownCostHigh + 1);
         //                                 ^^^^^^^^^^^^^^^^ max exclusive
+        return RenownCost;
     }
 
 }

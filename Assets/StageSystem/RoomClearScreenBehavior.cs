@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Collections;
 using TMPro;
 using UnityEngine.UI;
+using UnityEditor;
 
 public class RoomClearScreenBehavior : MonoBehaviour
 {
@@ -81,8 +82,10 @@ public class RoomClearScreenBehavior : MonoBehaviour
             canvas.sortingOrder = 18;
             // Get the spawned card's CardBase component to set the renown cost
             CardBase cardData = cardInstance.GetComponent<CardBase>();
+            cardData.OriginalPrefab = selectedCard.gameObject.GetComponent<CardBase>();
+            cardData.IsCardOnSale = true;
             cardData.MouseoverFunctionalityEnabled = false;
-            int renownCost = cardData.GetRenownCost();
+            int renownCost = cardData.GetRenownCost(true);
             renownCosts.Add(renownCost);
             SpawnedCardInstances.Add(cardInstance);
         }
@@ -136,6 +139,27 @@ public class RoomClearScreenBehavior : MonoBehaviour
             cardRotate.StartRotate();
             CardRenownCostTexts[i].text = renownCosts[i].ToString() + " Renown";
             yield return new WaitForSeconds(TimeBetweenCardReveals);
+        }
+    }
+
+    public void TryBuyCard(int renownCost, CardBase card)
+    {
+        if (refRenownManager.CanBuy(renownCost))
+        {
+            refRenownManager.RemoveRenown(renownCost);
+            HandManager refHandManager = FindFirstObjectByType<HandManager>();
+            if (refHandManager != null)
+            {
+                refHandManager.AddCardToDeck(card.OriginalPrefab);
+            }
+            else
+            {
+                Debug.LogError("HandManager not found in the scene. Cannot add card to hand.");
+            }
+        }
+        else
+        {
+            Debug.Log("Not enough renown to buy this card.");
         }
     }
 }

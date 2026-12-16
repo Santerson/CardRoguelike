@@ -132,11 +132,15 @@ public class HandManager : MonoBehaviour
         {
             // spawn the current card
             GameObject spawnedCard = Instantiate(HandAssets[i].gameObject, spawnPosition, Quaternion.identity);
+            // Store the prefab of the card to the spawned card's CardBase component so that it can be referenced later
+            CardBase refCard = spawnedCard.GetComponent<CardBase>();
+            refCard.OriginalPrefab = HandAssets[i];
+            // Add it to the instances list so that it can be deleted later
             SpawnedCardInstances.Add(spawnedCard);
             // Set the card to flip on spawn if it was not originally in the card assets list (i.e., it was drawn from the deck)
             if (shouldRotateCards[i])
                 spawnedCard.GetComponent<CardRotate>().WhenRotate = CardRotate.RotateType.RotateOnSpawn;
-            Hand.Add(spawnedCard.GetComponent<CardBase>());
+            Hand.Add(refCard);
             spawnPosition += CardSpawnSpacing;
         }
     }
@@ -153,5 +157,10 @@ public class HandManager : MonoBehaviour
         SpawnedCardInstances.Clear();
         HandAssets.Clear();
         DrawCardsToMax();
+    }
+
+    public void AddCardToDeck(CardBase card)
+    {
+        Deck.Add(card);
     }
 }
