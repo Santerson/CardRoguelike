@@ -18,6 +18,7 @@ public class EnemyDeckHolder : MonoBehaviour
     [SerializeField] Vector2 CardSpawnSpacing = new(1, 0);
 
     EnemyBase RefEnemyBase;
+    SpriteRenderer refRenderer;
     List<CardBase> EnemyDeckInstance = new();
     List<CardBase> EnemyHandReferences = new();
     List<GameObject> SpawnedCardInstances = new();
@@ -27,6 +28,15 @@ public class EnemyDeckHolder : MonoBehaviour
     {
         Gizmos.color = Color.green;
         Gizmos.DrawWireCube(CardSpawnPosition, new Vector3(0.2f, 0.2f, 0));
+    }
+
+    private void Awake()
+    {
+        refRenderer = GetComponentInChildren<SpriteRenderer>();
+        if (refRenderer == null)
+        {
+            Debug.LogError("EnemyDeckHolder: no spriterenderers");
+        }
     }
 
     private void Start()
@@ -165,6 +175,7 @@ public class EnemyDeckHolder : MonoBehaviour
         SpawnedCardInstances.Clear();
 
         Vector2 spawnPosition = CardSpawnPosition - (CardSpawnSpacing * (EnemyHandReferences.Count - 1) / 2.0f);
+        int layer = refRenderer.sortingOrder;
         // for every card in the hand
         for (int i = 0; i < EnemyHandReferences.Count; i++)
         {
@@ -177,6 +188,8 @@ public class EnemyDeckHolder : MonoBehaviour
                 Debug.LogError("Spawned Enemy card does not have a CardBase component attached.");
             SpawnedCardInstances.Add(spawnedCard);
             spawnPosition += CardSpawnSpacing;
+            SpriteRenderer[] refRenderer = spawnedCard.GetComponentsInChildren<SpriteRenderer>();
+            foreach (SpriteRenderer spriteRenderer in refRenderer) spriteRenderer.sortingOrder = layer + i;
         }
     }
 

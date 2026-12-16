@@ -99,6 +99,7 @@ public class RoomClearScreenBehavior : MonoBehaviour
 
     public void SpawnNextRoom()
     {
+        if (CardInspectionScreen.ScreenEnabled) return;
         // Tell enemyspawner to spawn the next room
         TurnSystem refTurnSystem = FindFirstObjectByType<TurnSystem>();
         if (refTurnSystem != null)
@@ -120,6 +121,7 @@ public class RoomClearScreenBehavior : MonoBehaviour
 
     public void TryHealPlayer()
     {
+        if (CardInspectionScreen.ScreenEnabled) return;
         if (refRenownManager.CanBuy(thisHealcost))
         {
             refRenownManager.RemoveRenown(thisHealcost);

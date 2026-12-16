@@ -76,6 +76,7 @@ public class TurnSystem : MonoBehaviour
     /// </summary>
     public void EndCurrentTurn()
     {
+        if (CardInspectionScreen.ScreenEnabled) return;
         // Override here if no enemies are left alive
         if (FindObjectsByType<EnemyBase>(FindObjectsSortMode.InstanceID).Length == 0)
         {
