@@ -110,7 +110,7 @@ public class TurnSystem : MonoBehaviour
         RefHandManager.NewBattleHandInstance();
         refStaminaManager.ResetStamina();
         // Set it to the player's turn
-        StartPlayerTurn();
+        StartPlayerTurn(true);
     }
 
     private void StartEnemyTurn()
@@ -123,14 +123,17 @@ public class TurnSystem : MonoBehaviour
         StartCoroutine(RefEnemyTurnManager.HandleEnemyTurn());
     }
 
-    private void StartPlayerTurn()
+    private void StartPlayerTurn(bool firstTurn = false)
     {
         if (EnableLogs) Debug.Log("TurnSystem: Player Turn Started");
         refStaminaManager.RecoverStamina();
         CurrentTurn = TurnState.PlayerTurn;
         // All entities draw cards
-        RefHandManager.DrawCardsToMax();
-        RefEnemyTurnManager.MakeEnemiesDraw();
+        if (!firstTurn)
+        {
+            RefHandManager.DrawCardsToMax();
+            RefEnemyTurnManager.MakeEnemiesDraw();
+        }
         // Player turn
         RefRenderer.color = CurrentPlayerTurnButtonColor;
     }

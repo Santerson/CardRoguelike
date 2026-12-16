@@ -55,8 +55,9 @@ public class CardRotate : MonoBehaviour
 
     private void Rotate()
     {
-        transform.rotation = Quaternion.Euler(0, transform.rotation.eulerAngles.y - (CardRotateSpeed * Time.deltaTime), 0);
-        if (transform.rotation.eulerAngles.y <= 90 && !RefUI.activeSelf)
+        transform.rotation = Quaternion.Euler(0, transform.rotation.eulerAngles.y + (CardRotateSpeed * Time.deltaTime), 0);
+        Debug.Log(transform.rotation.eulerAngles.y);
+        if (transform.rotation.eulerAngles.y >= 270 && !RefUI.activeSelf)
         {
             RefUI.SetActive(true);
             if (!(CardParticle == null))
@@ -67,7 +68,7 @@ public class CardRotate : MonoBehaviour
             afterRotate = true;
         }
         // Less than 0 in unity vvvvvvvvvvvvvvvvvvv
-        if (transform.rotation.eulerAngles.y >= 181)
+        if (transform.rotation.eulerAngles.y <= 181)
         {
             transform.rotation = Quaternion.identity;
             isRotating = false;
