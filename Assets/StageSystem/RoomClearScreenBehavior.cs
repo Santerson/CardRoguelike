@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 using TMPro;
+using UnityEngine.UI;
 
 public class RoomClearScreenBehavior : MonoBehaviour
 {
@@ -11,15 +12,37 @@ public class RoomClearScreenBehavior : MonoBehaviour
     [Header("Card Data")]
     [SerializeField] List<CardBase> Cards = new();
 
+    [Header("Healing")]
+    [SerializeField] Button HealButton;
+    [SerializeField] int HealCost = 10;
+    [SerializeField] int HealCostIncrement = 10;
+    [SerializeField] TextMeshProUGUI HealText;
+    static int numberOfHeals = 0;
+    int thisHealcost = 0;
+
     [Header("References")]
     [SerializeField] TextMeshProUGUI RenownGainText;
 
     List<GameObject> SpawnedCardInstances = new();
+    RenownManager refRenownManager;
+    HealthManager refHealthManager;
 
     private void Start()
     {
+        refRenownManager = FindFirstObjectByType<RenownManager>();
+        if (refRenownManager == null)
+        {
+            Debug.LogError("RoomClearScreenBehavior: No RenownManager found in the scene. Please ensure there is a RenownManager in the scene.");
+        }
+        refHealthManager = FindFirstObjectByType<HealthManager>();
+        if ( refHealthManager == null)
+        {
+            Debug.LogError("RoomClearScreenBehavior: No HealthManager found in the scene. Please ensure there is a HealthManager in the scene.");
+        }
+        thisHealcost = HealCost + (HealCostIncrement * numberOfHeals);
+        HealText.text = "Heal 20% (" + Mathf.Floor(refHealthManager.CurrentHealth / 5) + ") - " + thisHealcost + " Renown";
         // Add renown
-        RenownGainText.text = "+" + FindFirstObjectByType<RenownManager>().IncrementRenown().ToString() + " Renown";
+        RenownGainText.text = "+" + refRenownManager.IncrementRenown().ToString() + " Renown";
         // Spawn cards
         SpawnCards();
     }
@@ -81,5 +104,22 @@ public class RoomClearScreenBehavior : MonoBehaviour
                 Destroy(spawnedCard);
         }
         Destroy(gameObject);
+    }
+
+    public void TryHealPlayer()
+    {
+        if (refRenownManager.CanBuy(thisHealcost))
+        {
+            refRenownManager.RemoveRenown(thisHealcost);
+            refHealthManager.Heal(refHealthManager.CurrentHealth / 5);
+            numberOfHeals++;
+            thisHealcost = HealCost + (HealCostIncrement * numberOfHeals);
+            HealText.text = "Heal 20% (" + Mathf.Floor(refHealthManager.CurrentHealth / 5) + ") - " + thisHealcost + " Renown";
+            Destroy(HealButton.gameObject);
+        }
+        else
+        {
+            Debug.Log("Not enough renown to heal.");
+        }
     }
 }

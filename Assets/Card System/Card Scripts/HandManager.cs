@@ -146,6 +146,12 @@ public class HandManager : MonoBehaviour
         // (shallow) copy the deck to the deck instance
         DeckInstance = new List<CardBase>(Deck);
         DeckInstance.Shuffle();
+        foreach (GameObject spawnedCard in SpawnedCardInstances)
+        {
+            Destroy(spawnedCard);
+        }
+        SpawnedCardInstances.Clear();
+        HandAssets.Clear();
         DrawCardsToMax();
     }
 }

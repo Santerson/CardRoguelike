@@ -235,11 +235,11 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_NormalColor: {r: 1, g: 0.36163503, b: 0.36163503, a: 1}
+    m_HighlightedColor: {r: 0.81761, g: 0.22368567, b: 0.22368567, a: 1}
+    m_PressedColor: {r: 0.57232696, g: 0.080989584, b: 0.080989584, a: 1}
+    m_SelectedColor: {r: 0.35220122, g: 0, b: 0, a: 1}
+    m_DisabledColor: {r: 0.16981131, g: 0, b: 0, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
@@ -257,7 +257,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 3055417797662927443}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 5084796906982605438}
+        m_TargetAssemblyTypeName: RoomClearScreenBehavior, Assembly-CSharp
+        m_MethodName: TryHealPlayer
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &1522567839572947253
 GameObject:
   m_ObjectHideFlags: 0
@@ -828,8 +840,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4281479730
-  m_fontColor: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1189,4 +1201,8 @@ MonoBehaviour:
   - {fileID: 2006335754950119913, guid: 09fce4c26fce9b94cbb36107a965a6e9, type: 3}
   - {fileID: 2006335754950119913, guid: ed06bdb583b3100499aad8be6da10c0a, type: 3}
   - {fileID: 2006335754950119913, guid: 7ef129be040c3a6409317c7e96fbccdc, type: 3}
+  HealButton: {fileID: 1170643105987945684}
+  HealCost: 10
+  HealCostIncrement: 10
+  HealText: {fileID: 7238895375743291704}
   RenownGainText: {fileID: 2578691119888349428}
