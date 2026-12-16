@@ -366,67 +366,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3482795848620460683, guid: 48c0140b208bf274d8bc610005bf5629, type: 3}
   m_PrefabInstance: {fileID: 3856168939051621659}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &513652262
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 2153449884798434126, guid: e8b5707b3a32c15468e06c9a12fe3b57, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2153449884798434126, guid: e8b5707b3a32c15468e06c9a12fe3b57, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2153449884798434126, guid: e8b5707b3a32c15468e06c9a12fe3b57, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2153449884798434126, guid: e8b5707b3a32c15468e06c9a12fe3b57, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2153449884798434126, guid: e8b5707b3a32c15468e06c9a12fe3b57, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2153449884798434126, guid: e8b5707b3a32c15468e06c9a12fe3b57, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2153449884798434126, guid: e8b5707b3a32c15468e06c9a12fe3b57, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2153449884798434126, guid: e8b5707b3a32c15468e06c9a12fe3b57, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2153449884798434126, guid: e8b5707b3a32c15468e06c9a12fe3b57, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2153449884798434126, guid: e8b5707b3a32c15468e06c9a12fe3b57, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7449230452738113620, guid: e8b5707b3a32c15468e06c9a12fe3b57, type: 3}
-      propertyPath: m_Name
-      value: StageEndScreen
-      objectReference: {fileID: 0}
-    - target: {fileID: 7449230452738113620, guid: e8b5707b3a32c15468e06c9a12fe3b57, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: e8b5707b3a32c15468e06c9a12fe3b57, type: 3}
 --- !u!1 &629736311
 GameObject:
   m_ObjectHideFlags: 0
@@ -1289,6 +1228,7 @@ MonoBehaviour:
   MouseOverTint: {r: 0.7798742, g: 0.7798742, b: 0.7798742, a: 1}
   OutOfStaminaColor: {r: 0, g: 0.6855345, b: 0, a: 1}
   EnemyTurncolor: {r: 0.3962264, g: 0.3962264, b: 0.3962264, a: 1}
+  StageClearScreenPrefab: {fileID: 7449230452738113620, guid: e8b5707b3a32c15468e06c9a12fe3b57, type: 3}
   EnableLogs: 1
 --- !u!61 &1421395148
 BoxCollider2D:
@@ -2453,4 +2393,3 @@ SceneRoots:
   - {fileID: 1421395146}
   - {fileID: 1981029445}
   - {fileID: 1854357129}
-  - {fileID: 513652262}

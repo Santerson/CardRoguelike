@@ -109,7 +109,7 @@ public class CardBase : MonoBehaviour
 
     private void OnMouseDown()
     {
-        if (IsEnemyCard || MouseoverFunctionalityEnabled)
+        if (IsEnemyCard || !MouseoverFunctionalityEnabled)
         {
             // Do nothing if this is an enemy card
             return;
@@ -125,7 +125,7 @@ public class CardBase : MonoBehaviour
     /// </summary>
     void ThisCardClicked()
     {
-        if (IsEnemyCard || MouseoverFunctionalityEnabled)
+        if (IsEnemyCard || !MouseoverFunctionalityEnabled)
         {
             // Do nothing if this is an enemy card
             return;
@@ -143,7 +143,7 @@ public class CardBase : MonoBehaviour
     /// </summary>
     public void DeselectThisCard()
     {
-        if (IsEnemyCard || MouseoverFunctionalityEnabled)
+        if (IsEnemyCard || !MouseoverFunctionalityEnabled)
         {
             // Do nothing if this is an enemy card
             return;

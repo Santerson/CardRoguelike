@@ -10,9 +10,8 @@ public class StaminaManager : MonoBehaviour
     TurnSystem RefTurnSystem;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void Awake()
     {
-        CurrentStamina = maxStamina;
         RefTurnSystem = FindFirstObjectByType<TurnSystem>();
         if (RefTurnSystem == null)
         {
@@ -28,6 +27,14 @@ public class StaminaManager : MonoBehaviour
             CurrentStamina = maxStamina;
         }
         UpdateStaminaText();
+    }
+
+    /// <summary>
+    /// Resets the amount of stamina to the maximum
+    /// </summary>
+    public void ResetStamina()
+    {
+        CurrentStamina = maxStamina;
     }
 
     /// <summary>

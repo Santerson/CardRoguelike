@@ -34,12 +34,6 @@ public class HandManager : MonoBehaviour
         Gizmos.DrawWireCube(CardSpawnPosition, new Vector3(0.2f, 0.2f, 0));
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        NewBattleInstance();
-    }
-
     /// <summary>
     /// Draws cards from the deck until the player's hand is at maximum size or the deck is empty.
     /// Then refreshes the player's hand display by spawning the cards in the scene.
@@ -147,7 +141,7 @@ public class HandManager : MonoBehaviour
         }
     }
 
-    private void NewBattleInstance()
+    public void NewBattleHandInstance()
     {
         // (shallow) copy the deck to the deck instance
         DeckInstance = new List<CardBase>(Deck);

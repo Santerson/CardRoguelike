@@ -7,6 +7,9 @@ public class TurnSystem : MonoBehaviour
     [SerializeField] Color OutOfStaminaColor = Color.green;
     [SerializeField] Color EnemyTurncolor = Color.red;
 
+    [Header("References")]
+    [SerializeField] GameObject StageClearScreenPrefab;
+    
     [Header("Debug Settings")]
     [SerializeField] bool EnableLogs = false;
 
@@ -54,6 +57,7 @@ public class TurnSystem : MonoBehaviour
         {
             Debug.LogError("TurnSystem: No EnemyTurnManager found in the scene. Please ensure there is an EnemyTurnManager in the scene.");
         }
+        StartNewCombat();
     }
 
     public void UpdatePlayerTurnButtonColor()
@@ -70,6 +74,7 @@ public class TurnSystem : MonoBehaviour
         if (FindObjectsByType<EnemyBase>(FindObjectsSortMode.InstanceID).Length == 0)
         {
             if (EnableLogs) Debug.Log("win");
+            Instantiate(StageClearScreenPrefab, Vector2.zero, Quaternion.identity);
             return;
         }
         // Swap the turn state
@@ -81,6 +86,14 @@ public class TurnSystem : MonoBehaviour
         {
             StartPlayerTurn();
         }
+    }
+
+    public void StartNewCombat()
+    {
+        if (EnableLogs) Debug.Log("TurnSystem: New Combat Started");
+        RefHandManager.NewBattleHandInstance();
+        refStaminaManager.ResetStamina();
+        StartPlayerTurn();
     }
 
     private void StartEnemyTurn()

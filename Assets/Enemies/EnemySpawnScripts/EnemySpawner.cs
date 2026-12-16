@@ -4,13 +4,28 @@ using UnityEngine.XR;
 
 public class EnemySpawner : MonoBehaviour
 {
-    [SerializeField] List<EnemyBase> EnemiesToSpawn = new();
+    [SerializeField, ReadOnly] List<EnemyBase> EnemiesToSpawn = new();
 
     [HideInInspector] public List<GameObject> SpawnedEnemies = new();
+
+    [Header("Intensity Options")]
+    [SerializeField] int BaseIntensity = 10;
+    [SerializeField] int IntensityIncreasePerStage = 10;
+    [SerializeField] int MaxEnemiesPerRoom = 5;
+    [SerializeField, ReadOnly] int CurrentIntensity = 0;
+
+    [Header("Enemies List")]
+    [SerializeField] List<EnemySpawnData> EnemyList = new();
 
     [Tooltip("Enemy Spawn Options")]
     [SerializeField] Vector2 EnemySpawnPosition = new(0, 0);
     [SerializeField] Vector2 EnemySpawnSpacing = new(1, 0);
+
+    public struct EnemySpawnData
+    {
+        public EnemyBase Enemy;
+        public int IntensityCost;
+    }
 
     private void OnDrawGizmosSelected()
     {
@@ -20,6 +35,7 @@ public class EnemySpawner : MonoBehaviour
 
     private void Start()
     {
+        CurrentIntensity = BaseIntensity;
         SpawnRoom();
     }
 
@@ -65,13 +81,62 @@ public class EnemySpawner : MonoBehaviour
     {
         // stub
         // Increase intensity
-
+        CurrentIntensity += IntensityIncreasePerStage;
         // Pick new enemies
-
+        SelectEnemies();
         // spawn them in a new room
-        
+        SpawnRoom();
         // Reset the player's hand
 
         // Make it player's turn
+    }
+
+    /// <summary>
+    /// Selects enemies based on intensity and places them in enemiesToSpawn
+    /// </summary>
+    private void SelectEnemies()
+    {
+        List<EnemyBase> enemies = new();
+        int intensityLeft = CurrentIntensity;
+        int iterations = 0;
+        while (intensityLeft > 0 && enemies.Count < MaxEnemiesPerRoom)
+        {
+            // get all enemies whose intensity amount is less than or equal to the intensity left
+            List<EnemySpawnData> validEnemies = EnemyList.FindAll(e => e.IntensityCost <= intensityLeft);
+            // pick a random enemy from the valid enemies
+            if (validEnemies.Count > 0)
+            {
+                EnemySpawnData selectedEnemy = validEnemies[Random.Range(0, validEnemies.Count)];
+                enemies.Add(selectedEnemy.Enemy);
+                intensityLeft -= selectedEnemy.IntensityCost;
+            }
+            else
+            {
+                // finally, check if the intensity is != 0, if not, add the weakest enemy
+                if (intensityLeft != 0)
+                {
+                    EnemySpawnData weakestEnemy = EnemyList[0];
+                    foreach (EnemySpawnData enemy in EnemyList)
+                    {
+                        if (enemy.IntensityCost < weakestEnemy.IntensityCost)
+                        {
+                            weakestEnemy = enemy;
+                        }
+                    }
+                    enemies.Add(weakestEnemy.Enemy);
+                    intensityLeft -= weakestEnemy.IntensityCost;
+                }
+                // no valid enemies left, break out of the loop
+                break;
+            }
+
+            iterations++;
+            if (iterations > 100)
+            {
+                Debug.LogWarning("EnemySpawner: SelectEnemies() exceeded 100 iterations. Breaking out of loop to prevent infinite loop.");
+                break;
+            }
+        }
+        EnemiesToSpawn = enemies;
     }
 }
