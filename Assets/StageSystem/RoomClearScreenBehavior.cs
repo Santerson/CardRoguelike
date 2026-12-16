@@ -44,7 +44,7 @@ public class RoomClearScreenBehavior : MonoBehaviour
             Debug.LogError("RoomClearScreenBehavior: No HealthManager found in the scene. Please ensure there is a HealthManager in the scene.");
         }
         thisHealcost = HealCost + (HealCostIncrement * numberOfHeals);
-        HealText.text = "Heal 20% (" + Mathf.Floor(refHealthManager.CurrentHealth / 5) + ") - " + thisHealcost + " Renown";
+        HealText.text = "Heal 20% (" + Mathf.Floor(refHealthManager.GetMaxHealth() / 5) + ") - " + thisHealcost + " Renown";
         // Add renown
         RenownGainText.text = "+" + refRenownManager.IncrementRenown().ToString() + " Renown";
         // Spawn cards
@@ -118,7 +118,7 @@ public class RoomClearScreenBehavior : MonoBehaviour
         if (refRenownManager.CanBuy(thisHealcost))
         {
             refRenownManager.RemoveRenown(thisHealcost);
-            refHealthManager.Heal(refHealthManager.CurrentHealth / 5);
+            refHealthManager.Heal(refHealthManager.GetMaxHealth() / 5);
             numberOfHeals++;
             thisHealcost = HealCost + (HealCostIncrement * numberOfHeals);
             HealText.text = "Heal 20% (" + Mathf.Floor(refHealthManager.CurrentHealth / 5) + ") - " + thisHealcost + " Renown";

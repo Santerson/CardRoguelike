@@ -125,6 +125,20 @@ public class CardBase : MonoBehaviour
         ThisCardClicked();
     }
 
+    private void OnMouseOver()
+    {
+        if (IsEnemyCard || !MouseoverFunctionalityEnabled)
+        {
+            // Do nothing if this is an enemy card
+            return;
+        }
+        // Right click check
+        if (Input.GetMouseButtonDown(1) && IsPlayerTurn)
+        {
+            DiscardThisCard();
+        }
+    }
+
 
     /// <summary>
     /// When the player clicks down on this card
@@ -142,6 +156,20 @@ public class CardBase : MonoBehaviour
             RefRenderer.color *= ActivatedColorTint;
             // Insure this function is the *last* thing ran
             RefCardBehaviorBase.SelectCard();
+        }
+    }
+
+    void DiscardThisCard()
+    {
+        // Discard this card from the player's hand
+        HandManager refHandmanager = FindFirstObjectByType<HandManager>();
+        if (refHandmanager != null)
+        {
+            refHandmanager.DiscardCard(this);
+        }
+        else
+        {
+            Debug.LogError("HandManager not found in the scene. Please ensure there is a HandManager present.");
         }
     }
 

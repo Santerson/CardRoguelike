@@ -48,6 +48,11 @@ public class HealthManager : MonoBehaviour
         Debug.Log($"Player healed {amount}. Current health: {CurrentHealth}");
     }
 
+    public int GetMaxHealth()
+    {
+        return maxHealth;
+    }
+
     private void UpdateHealthBar()
     {
         float healthPercentage = (float)CurrentHealth / maxHealth;
@@ -63,4 +68,6 @@ public class HealthManager : MonoBehaviour
         Debug.Log("Player has died.");
         // Implement death logic here (e.g., respawn, game over screen, etc.)
     }
+
+    
 }

@@ -163,4 +163,20 @@ public class HandManager : MonoBehaviour
     {
         Deck.Add(card);
     }
+
+    public void DiscardCard(CardBase card)
+    {
+        for (int i = 0; i < Hand.Count; i++)
+        {
+            if (Hand[i] == card)
+            {
+                Hand.RemoveAt(i);
+                HandAssets.RemoveAt(i);
+                Destroy(card.gameObject);
+                SpawnPlayerHand();
+                return;
+            }
+        }
+        Debug.LogWarning("Attempted to discard a card that is not in the hand.");
+    }
 }
