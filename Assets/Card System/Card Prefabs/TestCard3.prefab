@@ -144,4 +144,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   OtherCard: {fileID: 2006335754950119913, guid: ed06bdb583b3100499aad8be6da10c0a, type: 3}
-  ResultingCard: {fileID: 2006335754950119913, guid: 09fce4c26fce9b94cbb36107a965a6e9, type: 3}
+  ResultingCard: {fileID: 1221926292735608038, guid: e162cef136d158e4b8a05cd1f489bef7, type: 3}
