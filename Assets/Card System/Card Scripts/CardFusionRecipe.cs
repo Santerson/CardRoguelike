@@ -10,7 +10,10 @@ public class CardFusionRecipe : MonoBehaviour
 
     [SerializeField] CardBase OtherCard; // The other card needed for the fusion
     [SerializeField] CardBase ResultingCard; // The resulting card from the fusion
-    CardBase ThisCard; // Reference to the CardBase component of this card
+    public CardBase ThisCard { get; private set; } // Reference to the CardBase component of this card
+    public CardBase ThisPrefab => ThisCard.OriginalPrefab;
+    public CardBase GetOtherCard => OtherCard;
+    public CardBase GetResultingCard => ResultingCard;
 
 
     void Awake()

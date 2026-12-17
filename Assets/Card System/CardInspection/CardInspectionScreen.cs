@@ -7,13 +7,20 @@ using TMPro;
 public class CardInspectionScreen : MonoBehaviour
 {
     [SerializeField] Vector2 CardSpawnPos = new(0, 0);
+    [SerializeField] Vector2 InfusionSpawnPos1 = new(0, 0);
+    [SerializeField] Vector2 InfusionSpawnPos2 = new(0, 0);
+    [SerializeField] Vector2 InfusionResultPos = new(0, 0);
     [SerializeField] float CardScaleUpFactor = 1.4f;
+    [SerializeField] float FusionCardScaleFactor = 0.8f;
     [SerializeField] int CardLayer = 19;
     [SerializeField] TextMeshProUGUI CardTitleText;
     [SerializeField] TextMeshProUGUI CardDescriptionText;
     HandManager RefHandManager;
     GameObject spawnedCard;
     List<bool> handCardMouseoverFunctionality = new();
+    List<GameObject> spawnedFusionCards = new();
+    CardFusionRecipe[] CardFusionRecipes;
+
     public static bool ScreenEnabled { get; private set; } = false;
 
 
@@ -22,6 +29,9 @@ public class CardInspectionScreen : MonoBehaviour
     {
         Gizmos.color = Color.green;
         Gizmos.DrawWireCube(CardSpawnPos, new Vector3(0.2f, 0.2f, 0));
+        Gizmos.DrawWireCube(InfusionSpawnPos1, new Vector3(0.2f, 0.2f, 0));
+        Gizmos.DrawWireCube(InfusionSpawnPos2, new Vector3(0.2f, 0.2f, 0));
+        Gizmos.DrawWireCube(InfusionResultPos, new Vector3(0.2f, 0.2f, 0));
     }
 
     public void OpenInspectionMenu(CardBase CardPrefab = null)
@@ -50,6 +60,49 @@ public class CardInspectionScreen : MonoBehaviour
         SpriteRenderer[] renderers = card.GetComponentsInChildren<SpriteRenderer>();
         foreach (SpriteRenderer renderer in renderers) renderer.sortingOrder = CardLayer;
         spawnedCard.GetComponentInChildren<Canvas>().sortingOrder = CardLayer + 1;
+        GetInfusions(card);
+        // ShowInfusions();
+    }
+
+    private void GetInfusions(CardBase card)
+    {
+        CardFusionRecipe[] fusions = card.GetComponents<CardFusionRecipe>();
+        CardFusionRecipes = fusions;
+        if (fusions.Length > 0)
+        {
+            ShowInfusions(CardFusionRecipes[0]);
+        }
+    }
+
+    void ShowInfusions(CardFusionRecipe infusion)
+    {
+        // instantiate the first item
+        SpawnNewInfusionCard(Instantiate(infusion.gameObject, InfusionSpawnPos1, Quaternion.identity));
+        // instantiate the second item
+        SpawnNewInfusionCard(Instantiate(infusion.GetOtherCard.gameObject, InfusionSpawnPos2, Quaternion.identity));
+        // instantiate the final item
+        SpawnNewInfusionCard(Instantiate(infusion.GetResultingCard.gameObject, InfusionResultPos, Quaternion.identity));
+    }
+
+    private GameObject SpawnNewInfusionCard(GameObject ingredient)
+    {
+        spawnedFusionCards.Add(ingredient);
+        ingredient.transform.localScale = new(FusionCardScaleFactor, FusionCardScaleFactor, FusionCardScaleFactor);
+        CardBase card1 = ingredient.GetComponent<CardBase>();
+        card1.MouseoverFunctionalityEnabled = false;
+        card1.GetComponent<CardRotate>().WhenRotate = CardRotate.RotateType.RotateOnSpawn;
+        SpriteRenderer[] renderers = card1.GetComponentsInChildren<SpriteRenderer>();
+        foreach (SpriteRenderer renderer in renderers) renderer.sortingOrder = CardLayer;
+        card1.GetComponentInChildren<Canvas>().sortingOrder = CardLayer + 1;
+        return ingredient;
+    }
+
+    private void DestroyFusionCards()
+    {
+        foreach (GameObject obj in spawnedFusionCards)
+        {
+            Destroy(obj);
+        }
     }
 
     // Update is called once per frame
@@ -74,6 +127,7 @@ public class CardInspectionScreen : MonoBehaviour
     {
         yield return new WaitForEndOfFrame();
         Destroy(spawnedCard);
+        DestroyFusionCards();
         Destroy(gameObject);
         ScreenEnabled = false;
         foreach (CardBase cardBase in RefHandManager.Hand)
