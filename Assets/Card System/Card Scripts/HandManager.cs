@@ -62,8 +62,8 @@ public class HandManager : MonoBehaviour
     {
         if (HandAssets.Count < MaxHandSize || bypassMaxCards)
         {
-            if (index != -1)
-                HandAssets.Insert(index, cardToAdd);
+            if (index <= HandAssets.Count && index != -1)
+                HandAssets.Insert(index == HandAssets.Count ? index - 1 : index, cardToAdd);
             else
                 HandAssets.Add(cardToAdd);
             if (refreshPlayerHand) SpawnPlayerHand();

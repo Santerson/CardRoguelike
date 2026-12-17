@@ -660,6 +660,9 @@ MonoBehaviour:
   enemyMouseOverColor: {r: 1, g: 0, b: 0, a: 1}
   HPBar: {fileID: 3688783171193082408}
   HealthText: {fileID: 3052732843773405956}
+  DamageNumberPrefab: {fileID: 1920145522767483082, guid: 12a4ba487fcf22e4eb6e1042edb96289, type: 3}
+  DamageNumberColor: {r: 0.64779866, g: 0, b: 0, a: 1}
+  DamageNumberSpawnLocation: {x: 1.37, y: 0.71}
   FinishedTurn: 0
 --- !u!114 &6530916925396202479
 MonoBehaviour:

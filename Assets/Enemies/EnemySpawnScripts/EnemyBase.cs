@@ -19,6 +19,9 @@ public abstract class EnemyBase : MonoBehaviour
     [SerializeField] Color enemyMouseOverColor = Color.red;
     [SerializeField] LineRenderer HPBar;
     [SerializeField] TextMeshProUGUI HealthText;
+    [SerializeField] DamageNumber DamageNumberPrefab;
+    [SerializeField] Color DamageNumberColor;
+    [SerializeField] Vector2 DamageNumberSpawnLocation;
     Color BaseColor;
     SpriteRenderer refRenderer;
     EnemyDeckHolder ThisEnemyDeck;
@@ -62,6 +65,12 @@ public abstract class EnemyBase : MonoBehaviour
         }
     }
 
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireCube((Vector2)transform.position + DamageNumberSpawnLocation, new(0.2f, 0.2f));
+    }
+
     private void Start()
     {
         HealthBarYInitialPos = HPBar.GetPosition(1).y;
@@ -81,6 +90,8 @@ public abstract class EnemyBase : MonoBehaviour
         {
             Die();
         }
+        SpawnDamageNumber((int)damage);
+
     }
 
     /// <summary>
@@ -160,6 +171,14 @@ public abstract class EnemyBase : MonoBehaviour
     {
         HPBar.SetPosition(1, new(0,Mathf.Lerp(0, HealthBarYInitialPos, (float)CurrentHealth / MaxHealth)));
         HealthText.text = CurrentHealth.ToString();
+    }
+
+    private void SpawnDamageNumber(int damage, bool isDamage = true)
+    {
+        DamageNumber d = Instantiate(DamageNumberPrefab, (Vector2)transform.position + DamageNumberSpawnLocation, Quaternion.identity);
+        d.TextColor = DamageNumberColor;
+        string addon = isDamage ? "-" : "";
+        d.DamageNumberText = addon + damage.ToString();
     }
 
     private void OnMouseOver()
