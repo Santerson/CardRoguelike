@@ -142,6 +142,9 @@ public class HandManager : MonoBehaviour
                 spawnedCard.GetComponent<CardRotate>().WhenRotate = CardRotate.RotateType.RotateOnSpawn;
             Hand.Add(refCard);
             spawnPosition += CardSpawnSpacing;
+            CardFusionRecipe[] fusions = refCard.GetComponents<CardFusionRecipe>();
+            foreach (CardFusionRecipe fusion in fusions)
+                fusion.CheckForFusion(HandAssets, DeckInstance);
         }
     }
 

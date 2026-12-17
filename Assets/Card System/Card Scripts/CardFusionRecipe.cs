@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class CardFusionRecipe : MonoBehaviour
 {
@@ -10,25 +11,56 @@ public class CardFusionRecipe : MonoBehaviour
     [SerializeField] CardBase OtherCard; // The other card needed for the fusion
     [SerializeField] CardBase ResultingCard; // The resulting card from the fusion
     CardBase ThisCard; // Reference to the CardBase component of this card
-    CardBehaviorBase RefCardBehaviorBase; // Reference to the CardBehaviorBase component of this card
 
-    void Start()
+
+    void Awake()
     {
-        RefCardBehaviorBase = GetComponent<CardBehaviorBase>();
         ThisCard = GetComponent<CardBase>();
     }
 
-    private void Update()
+    /// <summary>
+    /// Checks if fusions exist in the player's hand/deck
+    /// </summary>
+    /// <param name="hand"></param>
+    /// <param name="deck"></param>
+    public void CheckForFusion(List<CardBase> hand, List<CardBase> deck)
     {
-        CheckForFusion();
-    }
+        foreach (CardBase card in hand)
+        {
+            if (ThisCard.GetCardID() == card.GetCardID())
+            {
+                continue;
+            }
+            CardFusionRecipe[] fusions = card.GetComponents<CardFusionRecipe>();
+            foreach (CardFusionRecipe fusion in fusions)
+            {
+                if (fusion.OtherCard.GetCardID() == ThisCard.GetCardID())
+                {
+                    // fusion in hand
+                    HighlightThisInHand();
+                    return;
+                }
+            }
+        }
 
-    // Checks if the card can be fused with the other card
-    void CheckForFusion()
-    {
-        // Check if the player has selected this card
-        if (!RefCardBehaviorBase.IsThisCardSelected) return;
-        // 
+        foreach (CardBase card in deck)
+        {
+            if (ThisCard.GetCardID() == card.GetCardID())
+            {
+                continue;
+            }
+            CardFusionRecipe[] fusions = card.GetComponents<CardFusionRecipe>();
+            foreach (CardFusionRecipe fusion in fusions)
+            {
+                if (fusion.OtherCard.GetCardID() == ThisCard.GetCardID())
+                {
+                    // fusion in deck
+                    HighlightThisInDeck();
+                    return;
+                }
+            }
+        }
+        DisableAllHighlightEffects();
     }
 
     /// <summary>
@@ -78,5 +110,21 @@ public class CardFusionRecipe : MonoBehaviour
             return -1; // Return an invalid ID
         }
         return OtherCard.GetCardID();
+    }
+
+    private void HighlightThisInHand()
+    {
+        ThisCard.FusionInHandEffect.SetActive(true);
+    }
+
+    private void HighlightThisInDeck()
+    {
+        ThisCard.FusionInDeckEffect.SetActive(true);
+    }
+
+    private void DisableAllHighlightEffects()
+    {
+        ThisCard.FusionInHandEffect.SetActive(false);
+        ThisCard.FusionInDeckEffect.SetActive(false);
     }
 }

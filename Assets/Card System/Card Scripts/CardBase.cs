@@ -25,6 +25,8 @@ public class CardBase : MonoBehaviour
     [SerializeField] Color ActivatedColorTint = Color.gray;
     [SerializeField] GameObject CardInspectionMenu;
     [SerializeField] TextMeshProUGUI CardStaminaCostText;
+    public GameObject FusionInHandEffect;
+    public GameObject FusionInDeckEffect;
 
     [ReadOnly] public bool IsEnemyCard { get; private set; } = false;
     [ReadOnly] public bool MouseoverFunctionalityEnabled { get; set; } = true;

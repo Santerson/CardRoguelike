@@ -2377,6 +2377,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 963134913}
     - target: {fileID: 3277831653140092790, guid: 48c0140b208bf274d8bc610005bf5629, type: 3}
+      propertyPath: Deck.Array.size
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 3277831653140092790, guid: 48c0140b208bf274d8bc610005bf5629, type: 3}
       propertyPath: 'Deck.Array.data[7]'
       value: 
       objectReference: {fileID: 2006335754950119913, guid: 09fce4c26fce9b94cbb36107a965a6e9, type: 3}
@@ -2392,6 +2396,14 @@ PrefabInstance:
       propertyPath: CardSpawnPosition.y
       value: -4.32
       objectReference: {fileID: 0}
+    - target: {fileID: 3277831653140092790, guid: 48c0140b208bf274d8bc610005bf5629, type: 3}
+      propertyPath: 'Deck.Array.data[10]'
+      value: 
+      objectReference: {fileID: 2006335754950119913, guid: 09fce4c26fce9b94cbb36107a965a6e9, type: 3}
+    - target: {fileID: 3277831653140092790, guid: 48c0140b208bf274d8bc610005bf5629, type: 3}
+      propertyPath: 'Deck.Array.data[11]'
+      value: 
+      objectReference: {fileID: 2006335754950119913, guid: 09fce4c26fce9b94cbb36107a965a6e9, type: 3}
     - target: {fileID: 3482795848620460683, guid: 48c0140b208bf274d8bc610005bf5629, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
