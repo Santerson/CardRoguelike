@@ -17,7 +17,7 @@ public class CardBase : MonoBehaviour
     [SerializeField] int RenownCostLow = 5;
     [SerializeField] int RenownCostHigh = 8;
     public string CardName = "Card Name";
-    [TextArea] public string CardDescription = "This is the default card description."; 
+    [TextArea] public string CardDescription = "This is the default card description.";
 
     [Header("Card Visuals")]
     [SerializeField] Vector2 CardExtendDistance = new(0, 0.5f);
@@ -25,6 +25,7 @@ public class CardBase : MonoBehaviour
     [SerializeField] Color ActivatedColorTint = Color.gray;
     [SerializeField] GameObject CardInspectionMenu;
     [SerializeField] TextMeshProUGUI CardStaminaCostText;
+    [SerializeField] float TimeForDoubleClickDiscard = 0.4f;
     public GameObject FusionInHandEffect;
     public GameObject FusionInDeckEffect;
 
@@ -36,7 +37,7 @@ public class CardBase : MonoBehaviour
     SpriteRenderer RefRenderer;
     bool IsThisCardSelected => CardBehaviorBase.SelectedCard == this && CardBehaviorBase.IsAnyCardSelected;
     bool IsPlayerTurn => TurnSystem.CurrentTurn == TurnSystem.TurnState.PlayerTurn;
-
+    float TimeBetweenClicks = 0;
 
     Vector2 OriginalPos = Vector2.zero;
     Vector2 ExtendedPos = Vector2.zero;
@@ -126,6 +127,7 @@ public class CardBase : MonoBehaviour
     {
         // Smoothly move the card to the target position
         transform.position = Vector2.Lerp(transform.position, TargetPos, Time.fixedDeltaTime * CardExtendSpeed);
+        TimeBetweenClicks -= Time.fixedDeltaTime;
     }
 
     private void OnMouseEnter()
@@ -151,7 +153,7 @@ public class CardBase : MonoBehaviour
         }
         // Retract the card when the mouse exits
         if (!IsThisCardSelected)
-            TargetPos = OriginalPos;
+            RetractThisCard();
     }
 
     // LMB only
@@ -180,7 +182,7 @@ public class CardBase : MonoBehaviour
         // Right click check
         if (Input.GetMouseButtonDown(1) && IsPlayerTurn)
         {
-            DiscardThisCard();
+            InspectThisCard();
         }
     }
 
@@ -199,14 +201,18 @@ public class CardBase : MonoBehaviour
         if (IsPlayerTurn)
         {
             // if the card is already selected, inspect it
-            if (CardBehaviorBase.SelectedCard == this && !CardInspectionScreen.ScreenEnabled)
+            if (CardBehaviorBase.SelectedCard == this)
             {
-                InspectThisCard();
+                if (TimeBetweenClicks > 0)
+                    DiscardThisCard();
+                else
+                    CardBehaviorBase.DeselectAllCards();
             }
             // otherwise, select it
             else
             {
                 RefRenderer.color *= ActivatedColorTint;
+                TimeBetweenClicks = TimeForDoubleClickDiscard;
                 // Insure this function is the *last* thing ran
                 RefCardBehaviorBase.SelectCard();
             }
@@ -268,10 +274,14 @@ public class CardBase : MonoBehaviour
         // Check if the mouse is over this card
         Vector2 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         Collider2D cardCollider = GetComponent<Collider2D>();
-        if (cardCollider != null && cardCollider.OverlapPoint(mousePos))
+        if ((cardCollider != null && cardCollider.OverlapPoint(mousePos)) || IsThisCardSelected)
         {
             // Extend this card
             ExtendThisCard();
+        }
+        else
+        {
+            RetractThisCard();
         }
     }
 
@@ -284,5 +294,10 @@ public class CardBase : MonoBehaviour
     {
         CardInspectionScreen c = Instantiate(CardInspectionMenu, Vector2.zero, Quaternion.identity).GetComponent<CardInspectionScreen>();
         c.OpenInspectionMenu(OriginalPrefab);
+    }
+
+    private void RetractThisCard()
+    {
+        TargetPos = OriginalPos;
     }
 }
