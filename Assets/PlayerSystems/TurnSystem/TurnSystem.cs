@@ -1,3 +1,6 @@
+using System;
+using System.Collections;
+using TMPro;
 using UnityEngine;
 
 public class TurnSystem : MonoBehaviour
@@ -9,6 +12,13 @@ public class TurnSystem : MonoBehaviour
 
     [Header("References")]
     [SerializeField] GameObject StageClearScreenPrefab;
+
+    [Header("Popups")]
+    [SerializeField] GameObject EnemyTurnPopupPrefab;
+    [SerializeField] GameObject PlayerTurnPopupPrefab;
+    [SerializeField] Vector2 PopupSpawnPos;
+    [SerializeField] float PopupFadeTime;
+    [SerializeField] float PopupUptime;
     
     [Header("Debug Settings")]
     [SerializeField] bool EnableLogs = false;
@@ -28,7 +38,6 @@ public class TurnSystem : MonoBehaviour
     }
 
     public static int EnemiesAlive = 0;
-
     StaminaManager refStaminaManager;
 
     /// <summary>
@@ -127,26 +136,74 @@ public class TurnSystem : MonoBehaviour
     private void StartEnemyTurn()
     {
         if (EnableLogs) Debug.Log("TurnSystem: Enemy Turn Started");
+        StartCoroutine(SpawnPopupForTurn(EnemyTurnPopupPrefab, _StartEnemyTurnLogic));
         CardBehaviorBase.DeselectAllCards();
         CurrentTurn = TurnState.EnemyTurn;
         RefRenderer.color = EnemyTurncolor;
-        // Handle the logic for enemy turns
-        StartCoroutine(RefEnemyTurnManager.HandleEnemyTurn());
+        
     }
 
     private void StartPlayerTurn(bool firstTurn = false)
     {
         if (EnableLogs) Debug.Log("TurnSystem: Player Turn Started");
+        StartCoroutine(SpawnPopupForTurn(PlayerTurnPopupPrefab));
         refStaminaManager.RecoverStamina();
         CurrentTurn = TurnState.PlayerTurn;
         // All entities draw cards
-        if (!firstTurn)
-        {
-            RefHandManager.DrawCardsToMax();
-            RefEnemyTurnManager.MakeEnemiesDraw();
-        }
+        RefHandManager.DrawCardsToMax();
+        RefEnemyTurnManager.MakeEnemiesDraw();
         // Player turn
         RefRenderer.color = CurrentPlayerTurnButtonColor;
+    }
+
+    private IEnumerator SpawnPopupForTurn(GameObject obj, Action onEndCall = null)
+    {
+        GameObject spawnedObj = Instantiate(obj, PopupSpawnPos, Quaternion.identity);
+        SpriteRenderer[] renderers = spawnedObj.GetComponentsInChildren<SpriteRenderer>();
+        TextMeshProUGUI PopupText = spawnedObj.GetComponentInChildren<TextMeshProUGUI>();
+        _PopupTextAlphaChange(renderers, PopupText, 0);
+        float timePassed = 0;
+
+        // Make the text fadein over time
+        while (timePassed < PopupFadeTime)
+        {
+            timePassed += Time.deltaTime;
+            _PopupTextAlphaChange(renderers, PopupText, timePassed/PopupFadeTime);
+            yield return null;
+        }
+
+        // Wait at full faded in
+        _PopupTextAlphaChange(renderers, PopupText, 1);
+        yield return new WaitForSeconds(PopupUptime);
+
+        timePassed = 0;
+        // fade them out
+        while (timePassed < PopupFadeTime)
+        {
+            timePassed += Time.deltaTime;
+            _PopupTextAlphaChange(renderers, PopupText, 1 - (timePassed / PopupFadeTime));
+            yield return null;
+        }
+
+        // Destroy them
+        Destroy(spawnedObj);
+
+        onEndCall?.Invoke();
+    }
+
+    private void _StartEnemyTurnLogic()
+    {
+        // Handle the logic for enemy turns
+        StartCoroutine(RefEnemyTurnManager.HandleEnemyTurn());
+    }
+
+    private void _PopupTextAlphaChange(SpriteRenderer[] renderers, TextMeshProUGUI text, float alpha)
+    {
+        foreach (SpriteRenderer renderer in renderers)
+        {
+            renderer.color = new(renderer.color.r, renderer.color.g, renderer.color.b, Mathf.Lerp(0, 1, alpha));
+        }
+        text.color = new(text.color.r, text.color.g, text.color.b, Mathf.Lerp(0, 1, alpha));
     }
 
     private void OnMouseEnter()
