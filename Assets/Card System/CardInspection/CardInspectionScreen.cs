@@ -15,6 +15,8 @@ public class CardInspectionScreen : MonoBehaviour
     [SerializeField] int CardLayer = 19;
     [SerializeField] TextMeshProUGUI CardTitleText;
     [SerializeField] TextMeshProUGUI CardDescriptionText;
+    [SerializeField] GameObject InfusionIcons;
+    [SerializeField] GameObject NoInfusionstext;
     HandManager RefHandManager;
     GameObject spawnedCard;
     List<bool> handCardMouseoverFunctionality = new();
@@ -61,7 +63,11 @@ public class CardInspectionScreen : MonoBehaviour
         foreach (SpriteRenderer renderer in renderers) renderer.sortingOrder = CardLayer;
         spawnedCard.GetComponentInChildren<Canvas>().sortingOrder = CardLayer + 1;
         GetInfusions(card);
-        // ShowInfusions();
+        if (CardFusionRecipes.Length <= 0)
+        {
+            InfusionIcons.SetActive(false);
+            NoInfusionstext.SetActive(true);
+        }
     }
 
     private void GetInfusions(CardBase card)
