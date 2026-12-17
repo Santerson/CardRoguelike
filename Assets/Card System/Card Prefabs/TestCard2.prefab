@@ -20,21 +20,33 @@ PrefabInstance:
       propertyPath: RenownCostHigh
       value: 5
       objectReference: {fileID: 0}
-    - target: {fileID: 67756356853205762, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
-      propertyPath: m_Color.b
-      value: 0.6289307
-      objectReference: {fileID: 0}
-    - target: {fileID: 67756356853205762, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
-      propertyPath: m_Color.g
-      value: 0.6289307
-      objectReference: {fileID: 0}
-    - target: {fileID: 67756356853205762, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
-      propertyPath: m_Color.r
-      value: 0.6289307
+    - target: {fileID: -3536235015993757768, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
+      propertyPath: CardDescription
+      value: Deals 2 damage to target enemy
       objectReference: {fileID: 0}
     - target: {fileID: 3219687874041545036, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
       propertyPath: m_Name
       value: TestCard2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3231539357996802497, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 19.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6142228210352715133, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
+      propertyPath: m_text
+      value: Test Card 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7126211272833957038, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0.202
+      objectReference: {fileID: 0}
+    - target: {fileID: 7126211272833957038, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0.033
+      objectReference: {fileID: 0}
+    - target: {fileID: 7212020227865588713, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0.03
       objectReference: {fileID: 0}
     - target: {fileID: 8783626438595957124, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
       propertyPath: m_LocalPosition.x
@@ -76,8 +88,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8911126917797331434, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
+      propertyPath: m_text
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8911126917797331434, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
+      propertyPath: m_margin.z
+      value: 94.00054
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 4444865801716256115, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 3219687874041545036, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
@@ -105,7 +126,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   SelectedColorTint: {r: 0.5, g: 0.5, b: 0.5, a: 1}
-  damageAmount: 1
+  damageAmount: 2
 --- !u!114 &3369313477450136724
 MonoBehaviour:
   m_ObjectHideFlags: 0

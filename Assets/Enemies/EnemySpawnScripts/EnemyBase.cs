@@ -147,6 +147,7 @@ public abstract class EnemyBase : MonoBehaviour
     private void OnMouseOver()
     {
         if (!initializedVariables) Debug.LogWarning("EnemyBase: Variables not initialized. You probably need to call base.awake()");
+        if (CardInspectionScreen.ScreenEnabled) return;
         // stub
         // highlight on mouse over with activated card
         if (CardBehaviorBase.IsAnyCardSelected)
@@ -167,6 +168,7 @@ public abstract class EnemyBase : MonoBehaviour
     private void OnMouseDown()
     {
         if (!initializedVariables) Debug.LogWarning("EnemyBase: Variables not initialized. You probably need to call base.awake()");
+        if (CardInspectionScreen.ScreenEnabled) return;
         // if a card is selected, use it on this enemy
         if (CardBehaviorBase.IsAnyCardSelected)
         {

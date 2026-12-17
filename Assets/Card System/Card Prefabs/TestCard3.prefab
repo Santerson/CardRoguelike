@@ -13,6 +13,10 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: -3536235015993757768, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
+      propertyPath: StaminaCost
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3536235015993757768, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
       propertyPath: RenownCostLow
       value: 4
       objectReference: {fileID: 0}
@@ -20,21 +24,33 @@ PrefabInstance:
       propertyPath: RenownCostHigh
       value: 11
       objectReference: {fileID: 0}
-    - target: {fileID: 67756356853205762, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
-      propertyPath: m_Color.b
-      value: 0.64465404
-      objectReference: {fileID: 0}
-    - target: {fileID: 67756356853205762, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
-      propertyPath: m_Color.g
-      value: 0.64465404
-      objectReference: {fileID: 0}
-    - target: {fileID: 67756356853205762, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
-      propertyPath: m_Color.r
-      value: 1
+    - target: {fileID: -3536235015993757768, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
+      propertyPath: CardDescription
+      value: Deals 1 damage to target enemy
       objectReference: {fileID: 0}
     - target: {fileID: 3219687874041545036, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
       propertyPath: m_Name
       value: TestCard3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3231539357996802497, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 29.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6142228210352715133, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
+      propertyPath: m_text
+      value: Card Base 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7126211272833957038, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0.223
+      objectReference: {fileID: 0}
+    - target: {fileID: 7126211272833957038, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0.026
+      objectReference: {fileID: 0}
+    - target: {fileID: 7212020227865588713, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0.035
       objectReference: {fileID: 0}
     - target: {fileID: 8783626438595957124, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
       propertyPath: m_LocalPosition.x
@@ -76,8 +92,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8911126917797331434, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
+      propertyPath: m_text
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8911126917797331434, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
+      propertyPath: m_margin.z
+      value: 99.61434
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 4444865801716256115, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 3219687874041545036, guid: 2e6537764a838184b92cae86757c3c97, type: 3}

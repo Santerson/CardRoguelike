@@ -26,15 +26,31 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -3536235015993757768, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
       propertyPath: CardDescription
-      value: Deals 10 damage to the targetted enemy
+      value: Deals 3 damage to the targetted enemy
       objectReference: {fileID: 0}
     - target: {fileID: 3219687874041545036, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
       propertyPath: m_Name
       value: TestCard1
       objectReference: {fileID: 0}
+    - target: {fileID: 3231539357996802497, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 7.2
+      objectReference: {fileID: 0}
     - target: {fileID: 6142228210352715133, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
       propertyPath: m_text
       value: Test Card 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7126211272833957038, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0.225
+      objectReference: {fileID: 0}
+    - target: {fileID: 7126211272833957038, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0.025
+      objectReference: {fileID: 0}
+    - target: {fileID: 7212020227865588713, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0.101
       objectReference: {fileID: 0}
     - target: {fileID: 8783626438595957124, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
       propertyPath: m_LocalPosition.x
@@ -78,10 +94,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8911126917797331434, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
       propertyPath: m_text
-      value: 10 outgoing damage
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8911126917797331434, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
+      propertyPath: m_margin.w
+      value: 22.24646
+      objectReference: {fileID: 0}
+    - target: {fileID: 8911126917797331434, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
+      propertyPath: m_margin.x
+      value: 38.95667
+      objectReference: {fileID: 0}
+    - target: {fileID: 8911126917797331434, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
+      propertyPath: m_margin.z
+      value: 98.731346
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 4444865801716256115, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 3219687874041545036, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
@@ -106,4 +135,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   SelectedColorTint: {r: 0.5, g: 0.5, b: 0.5, a: 1}
-  damageAmount: 10
+  damageAmount: 3

@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 
 public class CardBase : MonoBehaviour
@@ -23,6 +24,7 @@ public class CardBase : MonoBehaviour
     [SerializeField] float CardExtendSpeed = 5f;
     [SerializeField] Color ActivatedColorTint = Color.gray;
     [SerializeField] GameObject CardInspectionMenu;
+    [SerializeField] TextMeshProUGUI CardStaminaCostText;
 
     [ReadOnly] public bool IsEnemyCard { get; private set; } = false;
     [ReadOnly] public bool MouseoverFunctionalityEnabled { get; set; } = true;
@@ -63,6 +65,8 @@ public class CardBase : MonoBehaviour
         {
             Debug.LogWarning($"Card {name} has RenownCostLow greater than RenownCostHigh. This may cause unexpected behavior.");
         }
+        if (CardStaminaCostText != null)
+            CardStaminaCostText.text = StaminaCost.ToString();
     }
     public int GetCardID()
     {
