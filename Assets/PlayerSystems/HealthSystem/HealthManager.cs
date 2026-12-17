@@ -6,8 +6,17 @@ public class HealthManager : MonoBehaviour
     [SerializeField] int maxHealth = 100;
     [SerializeField] LineRenderer HealthBar;
     [SerializeField] TextMeshProUGUI HealthText;
+    [SerializeField] DamageNumber DamageNumberPrefab;
+    [SerializeField] Color DamageNumberColor;
+    [SerializeField] Vector2 DamageNumberSpawnLocation;
     float HealthBarLength = 0f;
     public int CurrentHealth { get; private set; }
+
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = DamageNumberColor;
+        Gizmos.DrawWireCube(DamageNumberSpawnLocation, new(0.2f, 0.2f));
+    }
 
     private void Start()
     {
@@ -34,6 +43,7 @@ public class HealthManager : MonoBehaviour
         CurrentHealth = Mathf.Clamp(CurrentHealth, 0, maxHealth);
         Debug.Log($"Player took {damage} damage. Current health: {CurrentHealth}");
         UpdateHealthBar();
+        SpawnDamageNumber(-damage);
         if (CurrentHealth <= 0)
         {
             Die();
@@ -44,6 +54,7 @@ public class HealthManager : MonoBehaviour
     {
         CurrentHealth += amount;
         CurrentHealth = Mathf.Clamp(CurrentHealth, 0, maxHealth);
+        SpawnDamageNumber(amount);
         UpdateHealthBar();
         Debug.Log($"Player healed {amount}. Current health: {CurrentHealth}");
     }
@@ -51,6 +62,13 @@ public class HealthManager : MonoBehaviour
     public int GetMaxHealth()
     {
         return maxHealth;
+    }
+
+    private void SpawnDamageNumber(int damage)
+    {
+        DamageNumber number = Instantiate(DamageNumberPrefab, DamageNumberSpawnLocation, Quaternion.identity);
+        number.TextColor = DamageNumberColor;
+        number.DamageNumberText = damage > 0 ? "+" + damage.ToString() : damage.ToString();
     }
 
     private void UpdateHealthBar()

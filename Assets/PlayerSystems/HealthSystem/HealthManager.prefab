@@ -45,3 +45,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 100
+  HealthBar: {fileID: 0}
+  HealthText: {fileID: 0}
+  DamageNumberPrefab: {fileID: 1920145522767483082, guid: 12a4ba487fcf22e4eb6e1042edb96289, type: 3}
+  DamageNumberColor: {r: 0.9921569, g: 0.28235295, b: 0, a: 1}
+  DamageNumberSpawnLocation: {x: -7.92, y: -1.7}
