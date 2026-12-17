@@ -31,6 +31,10 @@ public class CardRotate : MonoBehaviour
             RefUI.SetActive(false);
             transform.rotation = Quaternion.Euler(0, 180, 0);
         }
+        else
+        {
+            CardBack.SetActive(true);
+        }
         if (WhenRotate == RotateType.RotateOnSpawn)
         {
             isRotating = true;
@@ -62,7 +66,7 @@ public class CardRotate : MonoBehaviour
             {
                 CardParticle.Play();
             }
-            Destroy(CardBack);
+            CardBack.SetActive(false);
             afterRotate = true;
         }
         // Less than 0 in unity vvvvvvvvvvvvvvvvvvv
