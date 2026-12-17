@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 
 public abstract class EnemyBase : MonoBehaviour
@@ -16,6 +17,8 @@ public abstract class EnemyBase : MonoBehaviour
 
     [Header("Enemy Visuals")]
     [SerializeField] Color enemyMouseOverColor = Color.red;
+    [SerializeField] LineRenderer HPBar;
+    [SerializeField] TextMeshProUGUI HealthText;
     Color BaseColor;
     SpriteRenderer refRenderer;
     EnemyDeckHolder ThisEnemyDeck;
@@ -23,7 +26,8 @@ public abstract class EnemyBase : MonoBehaviour
     public PlayerTargettableReference RefPlayer { get; private set; }
 
     bool initializedVariables = false;
-    public bool FinishedTurn = false;
+    float HealthBarYInitialPos = 0f;
+    [ReadOnly] public bool FinishedTurn = false;
 
     /// <summary>
     /// Initializes the enemy's health to the maximum health value
@@ -58,6 +62,12 @@ public abstract class EnemyBase : MonoBehaviour
         }
     }
 
+    private void Start()
+    {
+        HealthBarYInitialPos = HPBar.GetPosition(1).y;
+        UpdateHealthBar();
+    }
+
     /// <summary>
     /// Deals the corresponding damage to the enemy and kills them if they run out of health
     /// </summary>
@@ -66,6 +76,7 @@ public abstract class EnemyBase : MonoBehaviour
     {
         if (!initializedVariables) Debug.LogWarning("EnemyBase: Variables not initialized. You probably need to call base.awake()");
         CurrentHealth -= Mathf.FloorToInt(damage);
+        UpdateHealthBar();
         if (CurrentHealth <= 0)
         {
             Die();
@@ -80,6 +91,7 @@ public abstract class EnemyBase : MonoBehaviour
     {
         if (!initializedVariables) Debug.LogWarning("EnemyBase: Variables not initialized. You probably need to call base.awake()");
         CurrentHealth += Mathf.FloorToInt(health);
+        UpdateHealthBar();
         if (CurrentHealth > MaxHealth)
         {
             CurrentHealth = MaxHealth;
@@ -142,6 +154,12 @@ public abstract class EnemyBase : MonoBehaviour
         // stub
         TurnSystem.EnemiesAlive--;
         Destroy(gameObject);
+    }
+
+    private void UpdateHealthBar()
+    {
+        HPBar.SetPosition(1, new(0,Mathf.Lerp(0, HealthBarYInitialPos, (float)CurrentHealth / MaxHealth)));
+        HealthText.text = CurrentHealth.ToString();
     }
 
     private void OnMouseOver()

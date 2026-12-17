@@ -80,5 +80,27 @@ PrefabInstance:
     m_RemovedGameObjects:
     - {fileID: 1262743907130294651, guid: 5c0563fdd2cd9e34aaeb2a680dda1e53, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 38243287135358276, guid: 5c0563fdd2cd9e34aaeb2a680dda1e53, type: 3}
+      insertIndex: 2
+      addedObject: {fileID: 5188195479141712050}
   m_SourcePrefab: {fileID: 100100000, guid: 5c0563fdd2cd9e34aaeb2a680dda1e53, type: 3}
+--- !u!1 &6250683437019871558 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 38243287135358276, guid: 5c0563fdd2cd9e34aaeb2a680dda1e53, type: 3}
+  m_PrefabInstance: {fileID: 6213064672489485314}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5188195479141712050
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6250683437019871558}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5046c2bbe7d56d140a53144a000a891e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  SelectedColorTint: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  damageAmount: 10

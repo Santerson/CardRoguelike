@@ -158,10 +158,32 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3995735758324658019, guid: 5c0563fdd2cd9e34aaeb2a680dda1e53, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6995250622672902849}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 38243287135358276, guid: 5c0563fdd2cd9e34aaeb2a680dda1e53, type: 3}
+      insertIndex: 2
+      addedObject: {fileID: 872225650215095329}
   m_SourcePrefab: {fileID: 100100000, guid: 5c0563fdd2cd9e34aaeb2a680dda1e53, type: 3}
 --- !u!4 &4990876798448945205 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3995735758324658019, guid: 5c0563fdd2cd9e34aaeb2a680dda1e53, type: 3}
   m_PrefabInstance: {fileID: 8228248597507712854}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &8266148828155128338 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 38243287135358276, guid: 5c0563fdd2cd9e34aaeb2a680dda1e53, type: 3}
+  m_PrefabInstance: {fileID: 8228248597507712854}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &872225650215095329
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8266148828155128338}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9120297a0a898449be9a0d23f2ec7f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  SelectedColorTint: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  DamageAmount: 5
