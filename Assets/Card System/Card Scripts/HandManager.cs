@@ -58,11 +58,14 @@ public class HandManager : MonoBehaviour
     /// <param name="cardToAdd"></param>
     /// <param name="bypassMaxCards">WARNING: use this with care as it can easily cause problems if set to true</param>
     /// <param name="refreshPlayerHand"></param>
-    public void AddCardToHand(CardBase cardToAdd, bool bypassMaxCards = false, bool refreshPlayerHand = true)
+    public void AddCardToHand(CardBase cardToAdd, int index = -1, bool bypassMaxCards = false, bool refreshPlayerHand = true)
     {
         if (HandAssets.Count < MaxHandSize || bypassMaxCards)
         {
-            HandAssets.Add(cardToAdd);
+            if (index != -1)
+                HandAssets.Insert(index, cardToAdd);
+            else
+                HandAssets.Add(cardToAdd);
             if (refreshPlayerHand) SpawnPlayerHand();
         }
         else

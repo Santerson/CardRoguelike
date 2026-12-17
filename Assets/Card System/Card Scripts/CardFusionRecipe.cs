@@ -97,12 +97,14 @@ public class CardFusionRecipe : MonoBehaviour
             Debug.LogError("CardManager not found in the scene. Please ensure there is a CardManager present.");
             return;
         }
+        // Get the index of the other card
+        int index = refCardManager.Hand.IndexOf(ThisCard);
         // Delete this card (from the hand)
         refCardManager.RemoveCardFromHand(ThisCard, false);
         // Delete other card (from the hand)
         refCardManager.RemoveCardFromHand(otherCard, false);
         // Create a new card following the fusion recipe
-        refCardManager.AddCardToHand(ResultingCard);
+        refCardManager.AddCardToHand(ResultingCard, index);
     }
 
     public int GetOtherCardID()
