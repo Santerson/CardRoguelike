@@ -16,15 +16,18 @@ public class CardInspectionScreen : MonoBehaviour
     [SerializeField] TextMeshProUGUI CardTitleText;
     [SerializeField] TextMeshProUGUI CardDescriptionText;
     [SerializeField] GameObject InfusionIcons;
+    [SerializeField] GameObject InfusionButtons;
     [SerializeField] GameObject NoInfusionstext;
     HandManager RefHandManager;
     GameObject spawnedCard;
     List<bool> handCardMouseoverFunctionality = new();
     List<GameObject> spawnedFusionCards = new();
     CardFusionRecipe[] CardFusionRecipes;
+    int InfusionIndexCount => CardFusionRecipes.Length - 1;
+    int InfusionIndex = 0;
 
     public static bool ScreenEnabled { get; private set; } = false;
-
+    bool SkipCloseMenu = false;
 
     bool waitForMouseUp = false;
     private void OnDrawGizmos()
@@ -34,6 +37,21 @@ public class CardInspectionScreen : MonoBehaviour
         Gizmos.DrawWireCube(InfusionSpawnPos1, new Vector3(0.2f, 0.2f, 0));
         Gizmos.DrawWireCube(InfusionSpawnPos2, new Vector3(0.2f, 0.2f, 0));
         Gizmos.DrawWireCube(InfusionResultPos, new Vector3(0.2f, 0.2f, 0));
+    }
+
+    // Update is called once per frame
+    void LateUpdate()
+    {
+        
+        if (!waitForMouseUp)
+        {
+            if (Input.GetMouseButtonUp(0) || Input.GetMouseButtonUp(1)) waitForMouseUp = true;
+        }
+        if (waitForMouseUp && Input.GetMouseButtonDown(0))
+        {
+            
+            StartCoroutine(WaitEndOfFrame());
+        }
     }
 
     public void OpenInspectionMenu(CardBase CardPrefab = null)
@@ -68,6 +86,28 @@ public class CardInspectionScreen : MonoBehaviour
             InfusionIcons.SetActive(false);
             NoInfusionstext.SetActive(true);
         }
+        else if (CardFusionRecipes.Length == 1)
+        {
+            InfusionButtons.SetActive(false);
+        }
+    }
+
+    public void InfusionButtonLeft()
+    {
+        SkipCloseMenu = true;
+        // show the next infusion
+        InfusionIndex = InfusionIndex - 1 < 0 ? InfusionIndexCount : InfusionIndex - 1;
+        DestroyFusionCards();
+        ShowInfusions(CardFusionRecipes[InfusionIndex]);
+    }
+
+    public void InfusionButtonRight()
+    {
+        SkipCloseMenu = true;
+        // show the next infusion
+        InfusionIndex = InfusionIndex + 1 > InfusionIndexCount ? 0 : InfusionIndex + 1;
+        DestroyFusionCards();
+        ShowInfusions(CardFusionRecipes[InfusionIndex]);
     }
 
     private void GetInfusions(CardBase card)
@@ -111,27 +151,21 @@ public class CardInspectionScreen : MonoBehaviour
         }
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        if (!waitForMouseUp)
-        {
-            if (Input.GetMouseButtonUp(0) || Input.GetMouseButtonUp(1)) waitForMouseUp = true;
-        }
-        if (waitForMouseUp && Input.GetMouseButtonDown(0))
-        {
-            for (int i = 0; i < RefHandManager.Hand.Count; i++)
-            {
-                CardBase card = RefHandManager.Hand[i];
-                card.MouseoverFunctionalityEnabled = handCardMouseoverFunctionality[i];
-            }
-            StartCoroutine(WaitEndOfFrame());
-        }
-    }
+    
 
     IEnumerator WaitEndOfFrame()
     {
         yield return new WaitForEndOfFrame();
+        if (SkipCloseMenu)
+        {
+            SkipCloseMenu = false;
+            yield break;
+        }
+        for (int i = 0; i < RefHandManager.Hand.Count; i++)
+        {
+            CardBase card = RefHandManager.Hand[i];
+            card.MouseoverFunctionalityEnabled = handCardMouseoverFunctionality[i];
+        }
         Destroy(spawnedCard);
         DestroyFusionCards();
         Destroy(gameObject);
