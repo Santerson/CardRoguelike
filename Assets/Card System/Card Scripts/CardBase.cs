@@ -220,6 +220,7 @@ public class CardBase : MonoBehaviour
         if (refHandmanager != null)
         {
             refHandmanager.DiscardCard(this);
+            CardBehaviorBase.DeselectAllCards();
         }
         else
         {
