@@ -1683,6 +1683,26 @@ PrefabInstance:
       propertyPath: StaminaText
       value: 
       objectReference: {fileID: 82489091}
+    - target: {fileID: 3769855203544980841, guid: 95328bd575bf21f429ce2e0498296d35, type: 3}
+      propertyPath: StaminaNumberColor.b
+      value: 0.7268293
+      objectReference: {fileID: 0}
+    - target: {fileID: 3769855203544980841, guid: 95328bd575bf21f429ce2e0498296d35, type: 3}
+      propertyPath: StaminaNumberColor.g
+      value: 0.745
+      objectReference: {fileID: 0}
+    - target: {fileID: 3769855203544980841, guid: 95328bd575bf21f429ce2e0498296d35, type: 3}
+      propertyPath: StaminaLossNumberPrefab
+      value: 
+      objectReference: {fileID: 1920145522767483082, guid: 12a4ba487fcf22e4eb6e1042edb96289, type: 3}
+    - target: {fileID: 3769855203544980841, guid: 95328bd575bf21f429ce2e0498296d35, type: 3}
+      propertyPath: StaminaLossSpawnPosition.x
+      value: 6.96
+      objectReference: {fileID: 0}
+    - target: {fileID: 3769855203544980841, guid: 95328bd575bf21f429ce2e0498296d35, type: 3}
+      propertyPath: StaminaLossSpawnPosition.y
+      value: -1.86
+      objectReference: {fileID: 0}
     - target: {fileID: 4284355010308609312, guid: 95328bd575bf21f429ce2e0498296d35, type: 3}
       propertyPath: m_Name
       value: Player

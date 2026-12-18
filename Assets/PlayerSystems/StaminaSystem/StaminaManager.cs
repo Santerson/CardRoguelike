@@ -6,8 +6,17 @@ public class StaminaManager : MonoBehaviour
     [SerializeField] private int maxStamina = 2;
     public int StaminaRecoveryRate = 1;
     [SerializeField] TextMeshProUGUI StaminaText;
+    [SerializeField] DamageNumber StaminaLossNumberPrefab;
+    [SerializeField] Color StaminaNumberColor = Color.blue;
+    [SerializeField] Vector2 StaminaLossSpawnPosition;
     public int CurrentStamina { get; private set; } = 0;
     TurnSystem RefTurnSystem;
+
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = StaminaNumberColor;
+        Gizmos.DrawWireCube((Vector2)transform.position + StaminaLossSpawnPosition, new(0.2f, 0.2f));
+    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
@@ -26,6 +35,7 @@ public class StaminaManager : MonoBehaviour
         {
             CurrentStamina = maxStamina;
         }
+        SpawnStaminaNumber(StaminaRecoveryRate);
         UpdateStaminaText();
     }
 
@@ -51,12 +61,14 @@ public class StaminaManager : MonoBehaviour
         {
             CurrentStamina = maxStamina;
         }
+        SpawnStaminaNumber(amount);
         UpdateStaminaText();
     }
 
     public void ReduceStamina(int amount)
     {
         CurrentStamina -= amount;
+        SpawnStaminaNumber(-amount);
         UpdateStaminaText();
     }
 
@@ -64,5 +76,14 @@ public class StaminaManager : MonoBehaviour
     {
         StaminaText.text = $"{CurrentStamina}/{maxStamina}";
         RefTurnSystem.UpdatePlayerTurnButtonColor();
+    }
+
+    private void SpawnStaminaNumber(int number)
+    {
+        if (number == 0) return;
+        DamageNumber obj = Instantiate(StaminaLossNumberPrefab, (Vector2)transform.position + StaminaLossSpawnPosition, Quaternion.identity);
+        obj.TextColor = StaminaNumberColor;
+        obj.DamageNumberText = number > 0 ? "+" + number.ToString() : number.ToString();
+        obj.TextSpeed = number > 0 ? obj.TextSpeed : -obj.TextSpeed;
     }
 }
