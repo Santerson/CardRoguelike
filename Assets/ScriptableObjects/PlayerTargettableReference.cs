@@ -26,4 +26,9 @@ public class PlayerTargettableReference : TargettableScriptableObj
     {
         refPlayerStam.ReduceStamina(amount);
     }
+
+    public override void ChangeFlatDamageAmount(int amount)
+    {
+        throw new System.NotImplementedException();
+    }
 }

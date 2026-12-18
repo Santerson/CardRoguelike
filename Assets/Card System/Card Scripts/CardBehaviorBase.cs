@@ -4,6 +4,9 @@ public abstract class CardBehaviorBase : MonoBehaviour
 {
     [Header("Card Selection State")]
     [SerializeField] Color SelectedColorTint = Color.gray;
+    [SerializeField] CardTarget cardTarget = CardTarget.Enemy;
+    
+    public CardTarget GetCardTarget => cardTarget;
 
     /// <summary>
     /// Indicates whether or not THIS card is currently selected by the player
@@ -17,6 +20,14 @@ public abstract class CardBehaviorBase : MonoBehaviour
     CardBase thisCard;
     bool initializedVariables = false;
     StaminaManager refStaminaManager;
+
+    [System.Serializable] public enum CardTarget
+    {
+        Enemy,
+        Self,
+        AOE,
+        None
+    }
 
     private void Awake()
     {

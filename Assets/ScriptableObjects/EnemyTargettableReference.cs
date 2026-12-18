@@ -43,6 +43,11 @@ public class EnemyTargettableReference : TargettableScriptableObj
         refEnemy.UseStamina(amount);
     }
 
+    public override void ChangeFlatDamageAmount(int amount)
+    {
+        throw new System.NotImplementedException();
+    }
+
     private void Start()
     {
         refEnemy = GetComponent<EnemyBase>();
