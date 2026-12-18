@@ -26,4 +26,6 @@ public abstract class TargettableScriptableObj : MonoBehaviour
     public abstract void UseStamina(int amount);
     public abstract void RecoverStamina(int amount);
     public abstract void ChangeFlatDamageAmount(int amount);
+    public abstract int GetFlatDamage();
+    public abstract void ResetFlatDamage();
 }

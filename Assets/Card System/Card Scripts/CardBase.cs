@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using System.Collections.Generic;
 
 public class CardBase : MonoBehaviour
 {
@@ -45,6 +46,7 @@ public class CardBase : MonoBehaviour
     [ReadOnly] public bool IsCardOnSale = false;
     [HideInInspector] public CardBase OriginalPrefab;
     int RenownCost;
+
     void Start()
     {
         TargetPos = transform.position;
@@ -70,6 +72,9 @@ public class CardBase : MonoBehaviour
         }
         if (CardStaminaCostText != null)
             CardStaminaCostText.text = StaminaCost.ToString();
+        //if (CardName == "Card Name") Debug.LogWarning($"{gameObject.name} has the default name! Change it in Cardbase -> Card Name!");
+        //if (CardDescription == "This is the default card description.") Debug.LogWarning($"{gameObject.name} has the default description! Change it in Cardbase -> Card Description!");
+        
     }
     public int GetCardID()
     {

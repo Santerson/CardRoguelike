@@ -12,6 +12,7 @@ public abstract class EnemyBase : MonoBehaviour
     [Header("Enemy Stats")]
     [SerializeField] protected int MaxHealth = 10;
     [SerializeField] protected int MaxStamina = 1;
+    [ReadOnly] int FlatDamage = 0;
     [ReadOnly] public int CurrentHealth { get; protected set; }
     [ReadOnly, SerializeField] public int CurrentStamina { get; protected set; }
 
@@ -155,6 +156,10 @@ public abstract class EnemyBase : MonoBehaviour
     {
         ThisEnemyDeck.DrawCardsToMax();
     }
+
+    public int GetFlatDamage() => FlatDamage;
+    public void AddFlatDamage(int amount) { FlatDamage += amount; }
+    public void SetFlatDamage(int amount) { FlatDamage = amount; }
 
     /// <summary>
     /// Kills the enemy

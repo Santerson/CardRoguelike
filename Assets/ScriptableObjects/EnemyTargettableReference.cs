@@ -45,7 +45,17 @@ public class EnemyTargettableReference : TargettableScriptableObj
 
     public override void ChangeFlatDamageAmount(int amount)
     {
-        throw new System.NotImplementedException();
+        refEnemy.AddFlatDamage(amount);
+    }
+
+    public override int GetFlatDamage()
+    {
+        return refEnemy.GetFlatDamage();
+    }
+
+    public override void ResetFlatDamage()
+    {
+        refEnemy.SetFlatDamage(0);
     }
 
     private void Start()

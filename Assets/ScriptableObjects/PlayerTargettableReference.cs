@@ -4,6 +4,7 @@ public class PlayerTargettableReference : TargettableScriptableObj
 {
     [SerializeField] StaminaManager refPlayerStam;
     [SerializeField] HealthManager refPlayerHealth;
+    [SerializeField] PlayerStatManager refStatManager;
     public override int CurrentStamina { get => refPlayerStam.CurrentStamina; }
     public override int CurrentHealth { get => refPlayerHealth.CurrentHealth; }
 
@@ -29,6 +30,16 @@ public class PlayerTargettableReference : TargettableScriptableObj
 
     public override void ChangeFlatDamageAmount(int amount)
     {
-        throw new System.NotImplementedException();
+        refStatManager.FlatDamage += amount;
+    }
+
+    public override int GetFlatDamage()
+    {
+        return refStatManager.FlatDamage;
+    }
+
+    public override void ResetFlatDamage()
+    {
+        refStatManager.FlatDamage = 0;
     }
 }

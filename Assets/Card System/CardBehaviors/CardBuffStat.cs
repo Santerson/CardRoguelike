@@ -40,6 +40,7 @@ public class CardBuffStat : CardBehaviorBase
                     break;
             }
         }
-        throw new System.NotImplementedException();
+        /*****************************/
+        OnCardFinishUse(Caster,Target);
     }
 }

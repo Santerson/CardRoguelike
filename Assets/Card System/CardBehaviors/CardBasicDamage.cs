@@ -6,7 +6,14 @@ public class CardBasicDamage : CardBehaviorBase
     [SerializeField] int damageAmount = 1;
     protected override void OnCardUse(TargettableScriptableObj C, TargettableScriptableObj T)
     {
-        T.TakeDamage(damageAmount);
+        // Calculate damage
+        int damage = damageAmount + C.GetFlatDamage();
+        // inflict damage
+        T.TakeDamage(damage);
+        // reset flat damage for the caster
+        C.ResetFlatDamage();
+
+        /********************/
         OnCardFinishUse(C, T);
     }
 }
