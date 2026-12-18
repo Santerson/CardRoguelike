@@ -45,7 +45,7 @@ public static class CardValidator
             CheckProblematicCard(card);
         }
         Debug.Log($"Successfully checked {usedIDS.Count} cards.");
-        Debug.Log($"Skipped {underscoreSkippedCards} due to them starting with an underscore!\nInsure no card starts with an underscore that shoudln't be a template!");
+        Debug.Log($"Skipped {underscoreSkippedCards} due to them starting with an underscore!\nInsure no card starts with an underscore that shoudn't be a template!");
     }
 
     private static void AddIDToArray(CardBase card)
@@ -90,7 +90,7 @@ public static class CardValidator
             if (!usedIDS.Contains(i))
             {
                 usedIDS.Add(i);
-                Debug.LogError($"Found a duplicate ID. Should change card id for {card.gameObject.name} to {i},\nfound at {AssetDatabase.GetAssetPath(card.gameObject)}");
+                Debug.LogError($"Found a duplicate ID. Should change card id for {card.gameObject.name} to {i},\nfound at {AssetDatabase.GetAssetPath(card.gameObject)} -> Card Base -> Card ID");
                 break;
             }
             i++;
