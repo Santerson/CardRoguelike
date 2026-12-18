@@ -1,0 +1,106 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &2254235668589624248
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 630290161151904676, guid: fc6429abdcaa15641bc7eb0c4655e811, type: 3}
+      propertyPath: damageAmount
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 2776608263911802802, guid: fc6429abdcaa15641bc7eb0c4655e811, type: 3}
+      propertyPath: m_Name
+      value: Tailslam
+      objectReference: {fileID: 0}
+    - target: {fileID: 2809793709419685695, guid: fc6429abdcaa15641bc7eb0c4655e811, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -36.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4956804491826784582, guid: fc6429abdcaa15641bc7eb0c4655e811, type: 3}
+      propertyPath: CardID
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 4956804491826784582, guid: fc6429abdcaa15641bc7eb0c4655e811, type: 3}
+      propertyPath: StaminaCost
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4956804491826784582, guid: fc6429abdcaa15641bc7eb0c4655e811, type: 3}
+      propertyPath: RenownCostLow
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 4956804491826784582, guid: fc6429abdcaa15641bc7eb0c4655e811, type: 3}
+      propertyPath: RenownCostHigh
+      value: 22
+      objectReference: {fileID: 0}
+    - target: {fileID: 4956804491826784582, guid: fc6429abdcaa15641bc7eb0c4655e811, type: 3}
+      propertyPath: CardDescription
+      value: Deals 20 damage to the targetted enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 5976658461219313352, guid: fc6429abdcaa15641bc7eb0c4655e811, type: 3}
+      propertyPath: m_text
+      value: Dragon tails are really heavy
+      objectReference: {fileID: 0}
+    - target: {fileID: 6853154352680760195, guid: fc6429abdcaa15641bc7eb0c4655e811, type: 3}
+      propertyPath: m_text
+      value: 'Tailslam
+
+'
+      objectReference: {fileID: 0}
+    - target: {fileID: 7549085157209635408, guid: fc6429abdcaa15641bc7eb0c4655e811, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0.24
+      objectReference: {fileID: 0}
+    - target: {fileID: 8182039033778194196, guid: fc6429abdcaa15641bc7eb0c4655e811, type: 3}
+      propertyPath: m_text
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 8341627637692389242, guid: fc6429abdcaa15641bc7eb0c4655e811, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8341627637692389242, guid: fc6429abdcaa15641bc7eb0c4655e811, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8341627637692389242, guid: fc6429abdcaa15641bc7eb0c4655e811, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8341627637692389242, guid: fc6429abdcaa15641bc7eb0c4655e811, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8341627637692389242, guid: fc6429abdcaa15641bc7eb0c4655e811, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8341627637692389242, guid: fc6429abdcaa15641bc7eb0c4655e811, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8341627637692389242, guid: fc6429abdcaa15641bc7eb0c4655e811, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8341627637692389242, guid: fc6429abdcaa15641bc7eb0c4655e811, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8341627637692389242, guid: fc6429abdcaa15641bc7eb0c4655e811, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8341627637692389242, guid: fc6429abdcaa15641bc7eb0c4655e811, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects:
+    - {fileID: 4001881977947278221, guid: fc6429abdcaa15641bc7eb0c4655e811, type: 3}
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: fc6429abdcaa15641bc7eb0c4655e811, type: 3}

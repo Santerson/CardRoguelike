@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1001 &8777796212170023798
+--- !u!1001 &731517804716590846
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -8,41 +8,9 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 67756356853205762, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: -2936513695874508310, guid: 99d3f1cfd986da243a8389f6f85bba3d, type: 3}
-    - target: {fileID: 67756356853205762, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
-      propertyPath: m_Color.b
-      value: 0.899371
-      objectReference: {fileID: 0}
-    - target: {fileID: 67756356853205762, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
-      propertyPath: m_Color.g
-      value: 0.899371
-      objectReference: {fileID: 0}
-    - target: {fileID: 67756356853205762, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
-      propertyPath: m_Color.r
-      value: 0.899371
-      objectReference: {fileID: 0}
     - target: {fileID: 3219687874041545036, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
       propertyPath: m_Name
-      value: _StatCardBase
-      objectReference: {fileID: 0}
-    - target: {fileID: 6708657442765222136, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: 4747058192650522532, guid: 99d3f1cfd986da243a8389f6f85bba3d, type: 3}
-    - target: {fileID: 6708657442765222136, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
-      propertyPath: m_Color.b
-      value: 0.9019608
-      objectReference: {fileID: 0}
-    - target: {fileID: 6708657442765222136, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
-      propertyPath: m_Color.g
-      value: 0.9019608
-      objectReference: {fileID: 0}
-    - target: {fileID: 6708657442765222136, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
-      propertyPath: m_Color.r
-      value: 0.9019608
+      value: _BasicCardBase
       objectReference: {fileID: 0}
     - target: {fileID: 8783626438595957124, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
       propertyPath: m_LocalPosition.x
@@ -90,25 +58,25 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 3219687874041545036, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
       insertIndex: 2
-      addedObject: {fileID: -9065692611046830152}
+      addedObject: {fileID: 630290161151904676}
   m_SourcePrefab: {fileID: 100100000, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
---- !u!1 &6160464925820510778 stripped
+--- !u!1 &2776608263911802802 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3219687874041545036, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
-  m_PrefabInstance: {fileID: 8777796212170023798}
+  m_PrefabInstance: {fileID: 731517804716590846}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &-9065692611046830152
+--- !u!114 &630290161151904676
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6160464925820510778}
+  m_GameObject: {fileID: 2776608263911802802}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9c05922ecc561c242bb67d32f2e3358f, type: 3}
+  m_Script: {fileID: 11500000, guid: 5046c2bbe7d56d140a53144a000a891e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   SelectedColorTint: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   cardTarget: 0
-  BuffingStats: []
+  damageAmount: 1

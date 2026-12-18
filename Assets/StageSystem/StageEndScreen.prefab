@@ -1611,9 +1611,14 @@ MonoBehaviour:
   - {x: 0, y: 0}
   - {x: 4, y: 0}
   Cards:
-  - {fileID: 2006335754950119913, guid: 09fce4c26fce9b94cbb36107a965a6e9, type: 3}
-  - {fileID: 2006335754950119913, guid: ed06bdb583b3100499aad8be6da10c0a, type: 3}
-  - {fileID: 2006335754950119913, guid: 7ef129be040c3a6409317c7e96fbccdc, type: 3}
+  - {fileID: 6594039555126055678, guid: 363d50eebcf13954e90aceb009308e81, type: 3}
+  - {fileID: 6594039555126055678, guid: 09fce4c26fce9b94cbb36107a965a6e9, type: 3}
+  - {fileID: 6594039555126055678, guid: 9af77c7de6a9cc64faaa7f7f4c02ff33, type: 3}
+  - {fileID: 6594039555126055678, guid: e9ac29dd8afa1a944a150d39e955a845, type: 3}
+  - {fileID: 6594039555126055678, guid: 4a45935576ccdfe488edb3e1e503200c, type: 3}
+  - {fileID: 1550339218201651844, guid: 91856b69b39431c4e89aff39b9436ba5, type: 3}
+  - {fileID: 3980121973552123086, guid: 4fa595bc2ad34d84c80a5f3c4591fe75, type: 3}
+  - {fileID: 1550339218201651844, guid: 64e31ca518f640f429de0eb191abdcbd, type: 3}
   CardRenownCostTexts:
   - {fileID: 4216414533838341637}
   - {fileID: 4104301328288052748}

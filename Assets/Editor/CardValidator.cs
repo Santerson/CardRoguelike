@@ -90,7 +90,7 @@ public static class CardValidator
             if (!usedIDS.Contains(i))
             {
                 usedIDS.Add(i);
-                Debug.LogError($"Found a duplicate ID. Should change card id for {card.gameObject.name} to {i},\nfound at {AssetDatabase.GetAssetPath(card.gameObject)} -> Card Base -> Card ID");
+                Debug.LogWarning($"Found a duplicate ID. Should change card id for {card.gameObject.name} to {i},\nfound at {AssetDatabase.GetAssetPath(card.gameObject)} -> Card Base -> Card ID");
                 break;
             }
             i++;

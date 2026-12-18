@@ -139,13 +139,17 @@ PrefabInstance:
       propertyPath: m_text
       value: +1
       objectReference: {fileID: 0}
+    - target: {fileID: 2380006721212330816, guid: 5a92ed773124b3541a4ad9a07913d12e, type: 3}
+      propertyPath: m_text
+      value: just one more thing
+      objectReference: {fileID: 0}
     - target: {fileID: 3237361519685342731, guid: 5a92ed773124b3541a4ad9a07913d12e, type: 3}
       propertyPath: m_text
       value: Energize
       objectReference: {fileID: 0}
     - target: {fileID: 3980121973552123086, guid: 5a92ed773124b3541a4ad9a07913d12e, type: 3}
       propertyPath: CardID
-      value: 3
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 3980121973552123086, guid: 5a92ed773124b3541a4ad9a07913d12e, type: 3}
       propertyPath: CardName
@@ -154,6 +158,14 @@ PrefabInstance:
     - target: {fileID: 3980121973552123086, guid: 5a92ed773124b3541a4ad9a07913d12e, type: 3}
       propertyPath: StaminaCost
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3980121973552123086, guid: 5a92ed773124b3541a4ad9a07913d12e, type: 3}
+      propertyPath: RenownCostLow
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 3980121973552123086, guid: 5a92ed773124b3541a4ad9a07913d12e, type: 3}
+      propertyPath: RenownCostHigh
+      value: 13
       objectReference: {fileID: 0}
     - target: {fileID: 3980121973552123086, guid: 5a92ed773124b3541a4ad9a07913d12e, type: 3}
       propertyPath: CardDescription
@@ -175,10 +187,32 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7100545644455231517, guid: 5a92ed773124b3541a4ad9a07913d12e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8593564758945119106}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6160464925820510778, guid: 5a92ed773124b3541a4ad9a07913d12e, type: 3}
+      insertIndex: 2
+      addedObject: {fileID: 2351456752114391132}
   m_SourcePrefab: {fileID: 100100000, guid: 5a92ed773124b3541a4ad9a07913d12e, type: 3}
 --- !u!4 &4626857296012158551 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7100545644455231517, guid: 5a92ed773124b3541a4ad9a07913d12e, type: 3}
   m_PrefabInstance: {fileID: 2503951463320462922}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &8629332992738837616 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6160464925820510778, guid: 5a92ed773124b3541a4ad9a07913d12e, type: 3}
+  m_PrefabInstance: {fileID: 2503951463320462922}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2351456752114391132
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8629332992738837616}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fab714845d3654644b639f6139afe260, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  OtherCard: {fileID: 1550339218201651844, guid: 64e31ca518f640f429de0eb191abdcbd, type: 3}
+  ResultingCard: {fileID: 3132900157868781160, guid: 65d9bce051e1ecd4bb68b0f6dd9a3d41, type: 3}

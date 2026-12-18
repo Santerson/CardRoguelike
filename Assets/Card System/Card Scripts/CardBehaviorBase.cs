@@ -169,8 +169,7 @@ public abstract class CardBehaviorBase : MonoBehaviour
                 if (recipe.AttemptFusion(SelectedCard))
                 {
                     // Deselect the other card
-                    IsAnyCardSelected = false; 
-                    SelectedCard = null;
+                    DeselectAllCards();
                     // Exit the loop after finding a match
                     break; 
                 }

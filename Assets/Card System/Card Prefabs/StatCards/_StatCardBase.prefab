@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1001 &6141550071408459345
+--- !u!1001 &8777796212170023798
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -8,45 +8,49 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: -3536235015993757768, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
-      propertyPath: CardID
-      value: 1
+    - target: {fileID: 67756356853205762, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -2936513695874508310, guid: 99d3f1cfd986da243a8389f6f85bba3d, type: 3}
+    - target: {fileID: 67756356853205762, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
+      propertyPath: m_Color.b
+      value: 0.899371
       objectReference: {fileID: 0}
-    - target: {fileID: -3536235015993757768, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
-      propertyPath: RenownCostLow
-      value: 3
+    - target: {fileID: 67756356853205762, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
+      propertyPath: m_Color.g
+      value: 0.899371
       objectReference: {fileID: 0}
-    - target: {fileID: -3536235015993757768, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
-      propertyPath: RenownCostHigh
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: -3536235015993757768, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
-      propertyPath: CardDescription
-      value: Deals 2 damage to target enemy
+    - target: {fileID: 67756356853205762, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
+      propertyPath: m_Color.r
+      value: 0.899371
       objectReference: {fileID: 0}
     - target: {fileID: 3219687874041545036, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
       propertyPath: m_Name
-      value: TestCard2
-      objectReference: {fileID: 0}
-    - target: {fileID: 3231539357996802497, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 19.1
+      value: _StatCardBase
       objectReference: {fileID: 0}
     - target: {fileID: 6142228210352715133, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
-      propertyPath: m_text
-      value: Test Card 2
+      propertyPath: m_margin.x
+      value: -15.5227585
       objectReference: {fileID: 0}
-    - target: {fileID: 7126211272833957038, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0.202
+    - target: {fileID: 6142228210352715133, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
+      propertyPath: m_margin.z
+      value: -17.722702
       objectReference: {fileID: 0}
-    - target: {fileID: 7126211272833957038, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0.033
+    - target: {fileID: 6708657442765222136, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 4747058192650522532, guid: 99d3f1cfd986da243a8389f6f85bba3d, type: 3}
+    - target: {fileID: 6708657442765222136, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
+      propertyPath: m_Color.b
+      value: 0.9019608
       objectReference: {fileID: 0}
-    - target: {fileID: 7212020227865588713, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0.03
+    - target: {fileID: 6708657442765222136, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
+      propertyPath: m_Color.g
+      value: 0.9019608
+      objectReference: {fileID: 0}
+    - target: {fileID: 6708657442765222136, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
+      propertyPath: m_Color.r
+      value: 0.9019608
       objectReference: {fileID: 0}
     - target: {fileID: 8783626438595957124, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
       propertyPath: m_LocalPosition.x
@@ -88,56 +92,31 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8911126917797331434, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
-      propertyPath: m_text
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 8911126917797331434, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
-      propertyPath: m_margin.z
-      value: 94.00054
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: 4444865801716256115, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
+    m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 3219687874041545036, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
-      insertIndex: 1
-      addedObject: {fileID: -8947960230116164034}
-    - targetCorrespondingSourceObject: {fileID: 3219687874041545036, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
       insertIndex: 2
-      addedObject: {fileID: 3369313477450136724}
+      addedObject: {fileID: -9065692611046830152}
   m_SourcePrefab: {fileID: 100100000, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
---- !u!1 &8761060727318544157 stripped
+--- !u!1 &6160464925820510778 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3219687874041545036, guid: 2e6537764a838184b92cae86757c3c97, type: 3}
-  m_PrefabInstance: {fileID: 6141550071408459345}
+  m_PrefabInstance: {fileID: 8777796212170023798}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &-8947960230116164034
+--- !u!114 &-9065692611046830152
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8761060727318544157}
+  m_GameObject: {fileID: 6160464925820510778}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5046c2bbe7d56d140a53144a000a891e, type: 3}
+  m_Script: {fileID: 11500000, guid: 9c05922ecc561c242bb67d32f2e3358f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   SelectedColorTint: {r: 0.5, g: 0.5, b: 0.5, a: 1}
-  damageAmount: 2
---- !u!114 &3369313477450136724
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8761060727318544157}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fab714845d3654644b639f6139afe260, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  OtherCard: {fileID: 2006335754950119913, guid: 7ef129be040c3a6409317c7e96fbccdc, type: 3}
-  ResultingCard: {fileID: 1221926292735608038, guid: e162cef136d158e4b8a05cd1f489bef7, type: 3}
+  cardTarget: 1
+  BuffingStats: []
