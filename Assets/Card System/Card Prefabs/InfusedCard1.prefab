@@ -140,6 +140,10 @@ PrefabInstance:
       value: -2.973919
       objectReference: {fileID: 0}
     - target: {fileID: 7117301477776483248, guid: 5c0563fdd2cd9e34aaeb2a680dda1e53, type: 3}
+      propertyPath: CardID
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7117301477776483248, guid: 5c0563fdd2cd9e34aaeb2a680dda1e53, type: 3}
       propertyPath: CardName
       value: Infused Card 1
       objectReference: {fileID: 0}
@@ -186,4 +190,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   SelectedColorTint: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  cardTarget: 0
   DamageAmount: 5

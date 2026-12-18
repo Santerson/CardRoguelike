@@ -17,7 +17,7 @@ public class CardBase : MonoBehaviour
     public int StaminaCost = 1;
     [SerializeField] int RenownCostLow = 5;
     [SerializeField] int RenownCostHigh = 8;
-    public string CardName = "Card Name";
+    [SerializeField] TextMeshProUGUI CardTitleText;
     [TextArea] public string CardDescription = "This is the default card description.";
 
     [Header("Card Visuals")]
@@ -46,6 +46,7 @@ public class CardBase : MonoBehaviour
     [ReadOnly] public bool IsCardOnSale = false;
     [HideInInspector] public CardBase OriginalPrefab;
     int RenownCost;
+    public string CardName { get; set; } = "Card Name";
 
     void Start()
     {
@@ -74,8 +75,9 @@ public class CardBase : MonoBehaviour
             CardStaminaCostText.text = StaminaCost.ToString();
         //if (CardName == "Card Name") Debug.LogWarning($"{gameObject.name} has the default name! Change it in Cardbase -> Card Name!");
         //if (CardDescription == "This is the default card description.") Debug.LogWarning($"{gameObject.name} has the default description! Change it in Cardbase -> Card Description!");
-        
+        CardName = CardTitleText.text;
     }
+
     public int GetCardID()
     {
         return CardID;

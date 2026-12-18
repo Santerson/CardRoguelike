@@ -360,7 +360,7 @@ MonoBehaviour:
   StaminaCost: 1
   RenownCostLow: 5
   RenownCostHigh: 8
-  CardName: Card Name
+  CardTitleText: {fileID: 6142228210352715133}
   CardDescription: This is the default card description.
   CardExtendDistance: {x: 0, y: 1.11}
   CardExtendSpeed: 10
