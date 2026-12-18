@@ -83,6 +83,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -9065692611046830152, guid: 5a92ed773124b3541a4ad9a07913d12e, type: 3}
+      propertyPath: BuffingStats.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -9065692611046830152, guid: 5a92ed773124b3541a4ad9a07913d12e, type: 3}
+      propertyPath: BuffingStats.Array.data[1].stat
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -9065692611046830152, guid: 5a92ed773124b3541a4ad9a07913d12e, type: 3}
+      propertyPath: BuffingStats.Array.data[0].amount
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -9065692611046830152, guid: 5a92ed773124b3541a4ad9a07913d12e, type: 3}
+      propertyPath: BuffingStats.Array.data[1].amount
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 15000158803866354, guid: 5a92ed773124b3541a4ad9a07913d12e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -174,6 +190,10 @@ PrefabInstance:
     - target: {fileID: 3237361519685342731, guid: 5a92ed773124b3541a4ad9a07913d12e, type: 3}
       propertyPath: m_text
       value: Frenzy
+      objectReference: {fileID: 0}
+    - target: {fileID: 3980121973552123086, guid: 5a92ed773124b3541a4ad9a07913d12e, type: 3}
+      propertyPath: CardID
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 3980121973552123086, guid: 5a92ed773124b3541a4ad9a07913d12e, type: 3}
       propertyPath: StaminaCost
