@@ -17,14 +17,11 @@ public abstract class EnemyBase : MonoBehaviour
     [ReadOnly, SerializeField] public int CurrentStamina { get; protected set; }
 
     [Header("Enemy Visuals")]
-    [SerializeField] Color enemyMouseOverColor = Color.red;
     [SerializeField] LineRenderer HPBar;
     [SerializeField] TextMeshProUGUI HealthText;
     [SerializeField] DamageNumber DamageNumberPrefab;
     [SerializeField] Color DamageNumberColor;
     [SerializeField] Vector2 DamageNumberSpawnLocation;
-    Color BaseColor;
-    SpriteRenderer refRenderer;
     EnemyDeckHolder ThisEnemyDeck;
     public EnemyTargettableReference ThisEnemyReference { get; private set; }
     public PlayerTargettableReference RefPlayer { get; private set; }
@@ -40,15 +37,6 @@ public abstract class EnemyBase : MonoBehaviour
     {
         initializedVariables = true;
         CurrentHealth = MaxHealth;
-        refRenderer = GetComponentInChildren<SpriteRenderer>();
-        if (refRenderer != null)
-        {
-            BaseColor = refRenderer.color;
-        }
-        else
-        {
-            Debug.LogWarning("SpriteRenderer component not found on " + gameObject.name);
-        }
         ThisEnemyDeck = GetComponent<EnemyDeckHolder>();
         if (ThisEnemyDeck == null)
         {
@@ -184,45 +172,6 @@ public abstract class EnemyBase : MonoBehaviour
         d.TextColor = DamageNumberColor;
         string addon = isDamage ? "-" : "";
         d.DamageNumberText = addon + damage.ToString();
-    }
-
-    private void OnMouseOver()
-    {
-        if (!initializedVariables) Debug.LogWarning("EnemyBase: Variables not initialized. You probably need to call base.awake()");
-        if (CardInspectionScreen.ScreenEnabled) return;
-        // stub
-        // highlight on mouse over with activated card
-        if (CardBehaviorBase.IsAnyCardSelected)
-        {
-            // highlight enemy
-            refRenderer.color = BaseColor + enemyMouseOverColor;
-        }
-    }
-
-    private void OnMouseExit()
-    {
-        if (!initializedVariables) Debug.LogWarning("EnemyBase: Variables not initialized. You probably need to call base.awake()");
-        // stub
-        // remove highlight on mouse exit
-        refRenderer.color = BaseColor;
-    }
-
-    private void OnMouseDown()
-    {
-        if (!initializedVariables) Debug.LogWarning("EnemyBase: Variables not initialized. You probably need to call base.awake()");
-        if (CardInspectionScreen.ScreenEnabled) return;
-        // if a card is selected, use it on this enemy
-        if (CardBehaviorBase.IsAnyCardSelected)
-        {
-            TargettableScriptableObj refObj = GetComponent<TargettableScriptableObj>();
-            if (refObj == null)
-            {
-                Debug.LogError("The enemy selected is not targettable. Attach the \"TargettableScriptableObj\" component to it.");
-                return;
-            }
-            // The player will use this card on the enemy
-            CardBehaviorBase.SelectedCard.GetComponent<CardBehaviorBase>().TryUseCard(RefPlayer, refObj);
-        }
     }
 
 }

@@ -17,6 +17,7 @@ public abstract class CardBehaviorBase : MonoBehaviour
     /// </summary>
     public static bool IsAnyCardSelected;
     public static CardBase SelectedCard;
+    public static CardTarget SelectedCardTarget => SelectedCard.RefCardBehaviorBase.cardTarget;
     CardBase thisCard;
     bool initializedVariables = false;
     StaminaManager refStaminaManager;
@@ -96,6 +97,25 @@ public abstract class CardBehaviorBase : MonoBehaviour
     }
 
     /// <summary>
+    /// Whether or not a specific creature can be targetted by the selected card
+    /// </summary>
+    /// <returns></returns>
+    public static bool ShouldBeAbleToBeTargettedBySelectedCard(PlayerCardTarget.CreatureType creature)
+    {
+        switch (SelectedCard.RefCardBehaviorBase.cardTarget)
+        {
+            case CardTarget.Enemy:
+                return creature == PlayerCardTarget.CreatureType.Enemy;
+            case CardTarget.Self:
+                return creature == PlayerCardTarget.CreatureType.Player;
+            case CardTarget.AOE:
+                return creature == PlayerCardTarget.CreatureType.Enemy;
+            default:
+                return false;
+        }
+    }
+
+    /// <summary>
     /// This function runs when the card is used on a target.
     /// It must be implemented in the derived class to define the specific behavior of the card when used.
     /// Insure to call OnCardFinishUse() at the end of the implementation to reset the card selection state.
@@ -157,4 +177,6 @@ public abstract class CardBehaviorBase : MonoBehaviour
             }
         }
     }
+
+
 }

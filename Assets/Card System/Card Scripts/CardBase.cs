@@ -34,7 +34,7 @@ public class CardBase : MonoBehaviour
     [ReadOnly] public bool MouseoverFunctionalityEnabled { get; set; } = true;
 
     Color baseColor = Color.white;
-    CardBehaviorBase RefCardBehaviorBase;
+    public CardBehaviorBase RefCardBehaviorBase { get; private set; }
     SpriteRenderer RefRenderer;
     bool IsThisCardSelected => CardBehaviorBase.SelectedCard == this && CardBehaviorBase.IsAnyCardSelected;
     bool IsPlayerTurn => TurnSystem.CurrentTurn == TurnSystem.TurnState.PlayerTurn;

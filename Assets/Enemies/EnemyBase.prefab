@@ -615,6 +615,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1943928737053284292}
   - component: {fileID: 676228551041401204}
+  - component: {fileID: 3451234405790716656}
   - component: {fileID: 6530916925396202479}
   - component: {fileID: 3394392606433364148}
   - component: {fileID: 355491637602893096}
@@ -657,13 +658,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   MaxHealth: 10
   MaxStamina: 1
-  enemyMouseOverColor: {r: 1, g: 0, b: 0, a: 1}
   HPBar: {fileID: 3688783171193082408}
   HealthText: {fileID: 3052732843773405956}
   DamageNumberPrefab: {fileID: 1920145522767483082, guid: 12a4ba487fcf22e4eb6e1042edb96289, type: 3}
   DamageNumberColor: {r: 0.64779866, g: 0, b: 0, a: 1}
   DamageNumberSpawnLocation: {x: 1.37, y: 0.71}
   FinishedTurn: 0
+--- !u!114 &3451234405790716656
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8865978877287398988}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd1f03a95e7bb4f4785de89297f8b871, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  MouseOverColor: {r: 1, g: 0, b: 0, a: 1}
+  PlayerTargettableReference: {fileID: 0}
 --- !u!114 &6530916925396202479
 MonoBehaviour:
   m_ObjectHideFlags: 0
