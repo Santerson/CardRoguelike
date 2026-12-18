@@ -18,6 +18,8 @@ public class HandManager : MonoBehaviour
     [SerializeField] Vector2 CardSpawnPosition = new(0, 0);
     [SerializeField] Vector2 CardSpawnSpacing = new(1, 0);
 
+    public static HandManager Instance;
+
     // Holds all the cards in the player's current hand
     public List<CardBase> Hand { get; private set; } = new();
     // Holds all the spawned card instances in the scene. These should be deleted whenever
@@ -27,6 +29,11 @@ public class HandManager : MonoBehaviour
     private List<CardBase> HandAssets = new();
 
     [SerializeField, ReadOnly] List<CardBase> DeckInstance = new();
+
+    private void Start()
+    {
+        Instance = this;
+    }
 
     private void OnDrawGizmosSelected()
     {
@@ -94,6 +101,14 @@ public class HandManager : MonoBehaviour
             }
         }
         Debug.LogWarning("Attempted to remove a card that is not in the hand.");
+    }
+
+    public int GetQuantityOfCardInDeck(CardBase card)
+    { 
+        // find all cards that are equal to card
+        List<CardBase> instances = Deck.FindAll(c => c == card);
+        // return the amount of instances
+        return instances.Count;
     }
 
     /// <summary>

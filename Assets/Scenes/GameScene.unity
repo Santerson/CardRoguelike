@@ -1001,7 +1001,7 @@ MonoBehaviour:
   PopupSpawnPos: {x: 0, y: 0}
   PopupFadeTime: 0.4
   PopupUptime: 1
-  EnableLogs: 1
+  EnableLogs: 0
 --- !u!61 &1421395148
 BoxCollider2D:
   m_ObjectHideFlags: 0

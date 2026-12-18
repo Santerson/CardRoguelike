@@ -15,6 +15,9 @@ public class CardInspectionScreen : MonoBehaviour
     [SerializeField] int CardLayer = 19;
     [SerializeField] TextMeshProUGUI CardTitleText;
     [SerializeField] TextMeshProUGUI CardDescriptionText;
+    [SerializeField] TextMeshProUGUI CardQuantityInDeckText;
+    [SerializeField] TextMeshProUGUI FusionCard1QuantityText;
+    [SerializeField] TextMeshProUGUI FusionCard2QuantityText;
     [SerializeField] GameObject InfusionIcons;
     [SerializeField] GameObject InfusionButtons;
     [SerializeField] GameObject NoInfusionstext;
@@ -72,6 +75,8 @@ public class CardInspectionScreen : MonoBehaviour
         spawnedCard = Instantiate(CardPrefab.gameObject, CardSpawnPos, Quaternion.identity);
         spawnedCard.transform.localScale = new(CardScaleUpFactor, CardScaleUpFactor, CardScaleUpFactor);
         CardBase card = spawnedCard.GetComponent<CardBase>();
+        card.OriginalPrefab = CardPrefab;
+        CardQuantityInDeckText.text = "in deck: "+ HandManager.Instance.GetQuantityOfCardInDeck(CardPrefab).ToString();
         card.MouseoverFunctionalityEnabled = false;
         CardTitleText.text = card.CardName;
         CardDescriptionText.text = card.CardDescription;
@@ -123,11 +128,14 @@ public class CardInspectionScreen : MonoBehaviour
     void ShowInfusions(CardFusionRecipe infusion)
     {
         // instantiate the first item
-        SpawnNewInfusionCard(Instantiate(infusion.gameObject, InfusionSpawnPos1, Quaternion.identity));
+        SpawnNewInfusionCard(Instantiate(infusion.ThisCard.OriginalPrefab.gameObject, InfusionSpawnPos1, Quaternion.identity));
         // instantiate the second item
         SpawnNewInfusionCard(Instantiate(infusion.GetOtherCard.gameObject, InfusionSpawnPos2, Quaternion.identity));
         // instantiate the final item
         SpawnNewInfusionCard(Instantiate(infusion.GetResultingCard.gameObject, InfusionResultPos, Quaternion.identity));
+        // update the texts for tthe corresponding fusion recipe
+        FusionCard1QuantityText.text = "x"+ HandManager.Instance.GetQuantityOfCardInDeck(infusion.ThisCard.OriginalPrefab).ToString();
+        FusionCard2QuantityText.text = "x"+ HandManager.Instance.GetQuantityOfCardInDeck(infusion.GetOtherCard).ToString();
     }
 
     private GameObject SpawnNewInfusionCard(GameObject ingredient)
