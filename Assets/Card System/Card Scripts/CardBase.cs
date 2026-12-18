@@ -48,6 +48,14 @@ public class CardBase : MonoBehaviour
     int RenownCost;
     public string CardName { get; set; } = "Card Name";
 
+    private void Awake()
+    {
+        if (CardTitleText != null)
+        {
+            CardName = CardTitleText.text;
+        }
+    }
+
     void Start()
     {
         TargetPos = transform.position;
@@ -75,7 +83,7 @@ public class CardBase : MonoBehaviour
             CardStaminaCostText.text = StaminaCost.ToString();
         //if (CardName == "Card Name") Debug.LogWarning($"{gameObject.name} has the default name! Change it in Cardbase -> Card Name!");
         //if (CardDescription == "This is the default card description.") Debug.LogWarning($"{gameObject.name} has the default description! Change it in Cardbase -> Card Description!");
-        CardName = CardTitleText.text;
+        
     }
 
     public int GetCardID()

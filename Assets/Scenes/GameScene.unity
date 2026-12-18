@@ -2095,7 +2095,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   refPlayerStam: {fileID: 1854357127}
   refPlayerHealth: {fileID: 1527698900}
-  refStatManager: {fileID: 0}
+  refStatManager: {fileID: 1854357130}
 --- !u!4 &1854357129
 Transform:
   m_ObjectHideFlags: 0
@@ -2446,8 +2446,12 @@ PrefabInstance:
       objectReference: {fileID: 963134913}
     - target: {fileID: 3277831653140092790, guid: 48c0140b208bf274d8bc610005bf5629, type: 3}
       propertyPath: Deck.Array.size
-      value: 5
+      value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 3277831653140092790, guid: 48c0140b208bf274d8bc610005bf5629, type: 3}
+      propertyPath: 'Deck.Array.data[5]'
+      value: 
+      objectReference: {fileID: 1550339218201651844, guid: 91856b69b39431c4e89aff39b9436ba5, type: 3}
     - target: {fileID: 3277831653140092790, guid: 48c0140b208bf274d8bc610005bf5629, type: 3}
       propertyPath: 'Deck.Array.data[7]'
       value: 
