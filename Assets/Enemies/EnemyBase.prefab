@@ -677,7 +677,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   MouseOverColor: {r: 1, g: 0, b: 0, a: 1}
-  PlayerTargettableReference: {fileID: 0}
+  creatureType: 0
 --- !u!114 &6530916925396202479
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -692,9 +692,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   MaxHandSize: 3
   EnemyDeck:
-  - {fileID: 2006335754950119913, guid: 09fce4c26fce9b94cbb36107a965a6e9, type: 3}
-  - {fileID: 2006335754950119913, guid: 09fce4c26fce9b94cbb36107a965a6e9, type: 3}
-  - {fileID: 2006335754950119913, guid: 09fce4c26fce9b94cbb36107a965a6e9, type: 3}
+  - {fileID: 6594039555126055678, guid: 09fce4c26fce9b94cbb36107a965a6e9, type: 3}
+  - {fileID: 6594039555126055678, guid: 09fce4c26fce9b94cbb36107a965a6e9, type: 3}
+  - {fileID: 6594039555126055678, guid: 09fce4c26fce9b94cbb36107a965a6e9, type: 3}
   EnemyCardSprite: {fileID: 6917401927432943286, guid: 179530ed2a060714fa360859471500c3, type: 3}
   CardSpawnOffset: {x: 0, y: -0.82}
   CardSpawnSpacing: {x: 0.43, y: 0}
