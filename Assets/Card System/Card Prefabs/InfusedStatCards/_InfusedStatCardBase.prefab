@@ -64,6 +64,10 @@ PrefabInstance:
       propertyPath: m_Color.r
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 3980121973552123086, guid: 5a92ed773124b3541a4ad9a07913d12e, type: 3}
+      propertyPath: EnemyVersionSprte
+      value: 
+      objectReference: {fileID: 6917900413180416091, guid: 99d3f1cfd986da243a8389f6f85bba3d, type: 3}
     - target: {fileID: 6160464925820510778, guid: 5a92ed773124b3541a4ad9a07913d12e, type: 3}
       propertyPath: m_Name
       value: _InfusedStatCardBase

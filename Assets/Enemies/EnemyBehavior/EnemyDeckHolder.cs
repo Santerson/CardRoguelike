@@ -107,11 +107,11 @@ public class EnemyDeckHolder : MonoBehaviour
                 Debug.Log("Enemy has no playable cards with current stamina.");
                 yield break;
             }
-             
+
             // Select a card
             CardBase card = SelectCardToPlay(playableCards);
             // Use that card
-            card.UseThisCard(RefEnemyBase.ThisEnemyReference, RefEnemyBase.RefPlayer);
+            UseCardOnTarget(card);
             yield return new WaitForSeconds(timeBetweenTurns);
             // Iterations break check
             if (iterations > 100)
@@ -125,6 +125,26 @@ public class EnemyDeckHolder : MonoBehaviour
             }
         }
         RefEnemyBase.FinishedTurn = true;
+    }
+
+    private void UseCardOnTarget(CardBase card)
+    {
+        CardBehaviorBase.CardTarget target = card.RefCardBehaviorBase.GetCardTarget;
+        switch (target)
+        {
+            case CardBehaviorBase.CardTarget.Enemy:
+                card.UseThisCard(RefEnemyBase.ThisEnemyReference, RefEnemyBase.RefPlayer);
+                break;
+            case CardBehaviorBase.CardTarget.Self:
+                card.UseThisCard(RefEnemyBase.ThisEnemyReference, RefEnemyBase.ThisEnemyReference);
+                break;
+            case CardBehaviorBase.CardTarget.AOE:
+                card.UseThisCard(RefEnemyBase.ThisEnemyReference, RefEnemyBase.RefPlayer);
+                break;
+            default:
+                Debug.LogWarning("This card has no target (or not a recognized target). Aborting!");
+                break;
+        }
     }
 
     private CardBase SelectCardToPlay(List<CardBase> cards)
