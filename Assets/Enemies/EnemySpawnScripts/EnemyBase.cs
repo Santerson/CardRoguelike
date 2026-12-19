@@ -1,7 +1,7 @@
 using TMPro;
 using UnityEngine;
 
-public abstract class EnemyBase : MonoBehaviour
+public class EnemyBase : MonoBehaviour
 {
     // The base class for all enemies
     // - Health System
@@ -22,6 +22,9 @@ public abstract class EnemyBase : MonoBehaviour
     [SerializeField] DamageNumber DamageNumberPrefab;
     [SerializeField] Color DamageNumberColor;
     [SerializeField] Vector2 DamageNumberSpawnLocation;
+    [SerializeField] TextMeshProUGUI StaminaText;
+    [SerializeField] Vector2 StaminaLossSpawnPosition;
+    [SerializeField] Color StaminaNumberColor;
     EnemyDeckHolder ThisEnemyDeck;
     public EnemyTargettableReference ThisEnemyReference { get; private set; }
     public PlayerTargettableReference RefPlayer { get; private set; }
@@ -58,6 +61,9 @@ public abstract class EnemyBase : MonoBehaviour
     {
         Gizmos.color = Color.red;
         Gizmos.DrawWireCube((Vector2)transform.position + DamageNumberSpawnLocation, new(0.2f, 0.2f));
+        Gizmos.color = StaminaNumberColor;
+        Gizmos.DrawWireCube((Vector2)transform.position + StaminaLossSpawnPosition, new(0.2f, 0.2f));
+
     }
 
     private void Start()
@@ -105,6 +111,8 @@ public abstract class EnemyBase : MonoBehaviour
     {
         if (!initializedVariables) Debug.LogWarning("EnemyBase: Variables not initialized. You probably need to call base.awake()");
         CurrentStamina = MaxStamina;
+        StaminaText.text = CurrentStamina.ToString() + "/" + MaxStamina;
+        SpawnStaminaNumber(MaxStamina);
     }
 
     /// <summary>
@@ -115,6 +123,8 @@ public abstract class EnemyBase : MonoBehaviour
     {
         if (!initializedVariables) Debug.LogWarning("EnemyBase: Variables not initialized. You probably need to call base.awake()");
         CurrentStamina += stamina;
+        StaminaText.text = CurrentStamina.ToString() + "/" + MaxStamina;
+        SpawnStaminaNumber(stamina);
     }
 
     /// <summary>
@@ -125,6 +135,8 @@ public abstract class EnemyBase : MonoBehaviour
     {
         if (!initializedVariables) Debug.LogWarning("EnemyBase: Variables not initialized. You probably need to call base.awake()");
         CurrentStamina -= stamina;
+        StaminaText.text = CurrentStamina.ToString() + "/" + MaxStamina;
+        SpawnStaminaNumber(stamina);
     }
 
     /// <summary>
@@ -174,4 +186,12 @@ public abstract class EnemyBase : MonoBehaviour
         d.DamageNumberText = addon + damage.ToString();
     }
 
+    private void SpawnStaminaNumber(int number)
+    {
+        if (number == 0) return;
+        DamageNumber obj = Instantiate(DamageNumberPrefab, (Vector2)transform.position + StaminaLossSpawnPosition, Quaternion.identity);
+        obj.TextColor = StaminaNumberColor;
+        obj.DamageNumberText = number > 0 ? "+" + number.ToString() : number.ToString();
+        obj.TextSpeed = number > 0 ? obj.TextSpeed : -obj.TextSpeed;
+    }
 }

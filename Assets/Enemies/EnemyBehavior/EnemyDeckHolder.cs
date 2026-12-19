@@ -13,7 +13,6 @@ public class EnemyDeckHolder : MonoBehaviour
     [SerializeField] List<CardBase> EnemyDeck = new();
 
     [Header("Card Spawn Options")]
-    [SerializeField] GameObject EnemyCardSprite;
     [SerializeField] Vector2 CardSpawnOffset = new(0, 0);
     [SerializeField] Vector2 CardSpawnSpacing = new(1, 0);
 

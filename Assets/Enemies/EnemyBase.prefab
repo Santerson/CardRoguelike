@@ -614,7 +614,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1943928737053284292}
-  - component: {fileID: 676228551041401204}
+  - component: {fileID: 697823779704821599}
   - component: {fileID: 3451234405790716656}
   - component: {fileID: 6530916925396202479}
   - component: {fileID: 3394392606433364148}
@@ -642,9 +642,10 @@ Transform:
   - {fileID: 5791951684500831743}
   - {fileID: 7663460306242096430}
   - {fileID: 3186168952816323458}
+  - {fileID: 7767235301786935855}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &676228551041401204
+--- !u!114 &697823779704821599
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -653,7 +654,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 8865978877287398988}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 95c3908ef9193904d937827c0886e590, type: 3}
+  m_Script: {fileID: 11500000, guid: 5617b0221969ad84d87e25ae43fe2671, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   MaxHealth: 10
@@ -661,8 +662,11 @@ MonoBehaviour:
   HPBar: {fileID: 3688783171193082408}
   HealthText: {fileID: 3052732843773405956}
   DamageNumberPrefab: {fileID: 1920145522767483082, guid: 12a4ba487fcf22e4eb6e1042edb96289, type: 3}
-  DamageNumberColor: {r: 0.64779866, g: 0, b: 0, a: 1}
+  DamageNumberColor: {r: 0.64705884, g: 0, b: 0, a: 1}
   DamageNumberSpawnLocation: {x: 1.37, y: 0.71}
+  StaminaText: {fileID: 8339708430489211571}
+  StaminaLossSpawnPosition: {x: 1.97, y: -0.46}
+  StaminaNumberColor: {r: 0, g: 0.6431373, b: 0.627451, a: 1}
   FinishedTurn: 0
 --- !u!114 &3451234405790716656
 MonoBehaviour:
@@ -695,7 +699,6 @@ MonoBehaviour:
   - {fileID: 6594039555126055678, guid: 09fce4c26fce9b94cbb36107a965a6e9, type: 3}
   - {fileID: 6594039555126055678, guid: 09fce4c26fce9b94cbb36107a965a6e9, type: 3}
   - {fileID: 6594039555126055678, guid: 09fce4c26fce9b94cbb36107a965a6e9, type: 3}
-  EnemyCardSprite: {fileID: 6917401927432943286, guid: 179530ed2a060714fa360859471500c3, type: 3}
   CardSpawnOffset: {x: 0, y: -0.82}
   CardSpawnSpacing: {x: 0.43, y: 0}
 --- !u!114 &3394392606433364148
@@ -756,3 +759,88 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 2.1656122, y: 2.1476803}
   m_EdgeRadius: 0
+--- !u!1001 &8166485268633258900
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1943928737053284292}
+    m_Modifications:
+    - target: {fileID: 1918511793647053243, guid: be1ec174128802d4e9b3f2f4aae383d5, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.3644153
+      objectReference: {fileID: 0}
+    - target: {fileID: 1918511793647053243, guid: be1ec174128802d4e9b3f2f4aae383d5, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.3644153
+      objectReference: {fileID: 0}
+    - target: {fileID: 1918511793647053243, guid: be1ec174128802d4e9b3f2f4aae383d5, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.3644153
+      objectReference: {fileID: 0}
+    - target: {fileID: 1918511793647053243, guid: be1ec174128802d4e9b3f2f4aae383d5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.533
+      objectReference: {fileID: 0}
+    - target: {fileID: 1918511793647053243, guid: be1ec174128802d4e9b3f2f4aae383d5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.551
+      objectReference: {fileID: 0}
+    - target: {fileID: 1918511793647053243, guid: be1ec174128802d4e9b3f2f4aae383d5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1918511793647053243, guid: be1ec174128802d4e9b3f2f4aae383d5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1918511793647053243, guid: be1ec174128802d4e9b3f2f4aae383d5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1918511793647053243, guid: be1ec174128802d4e9b3f2f4aae383d5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1918511793647053243, guid: be1ec174128802d4e9b3f2f4aae383d5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1918511793647053243, guid: be1ec174128802d4e9b3f2f4aae383d5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1918511793647053243, guid: be1ec174128802d4e9b3f2f4aae383d5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1918511793647053243, guid: be1ec174128802d4e9b3f2f4aae383d5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4103001385325719923, guid: be1ec174128802d4e9b3f2f4aae383d5, type: 3}
+      propertyPath: m_Name
+      value: StaminaMarker
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: be1ec174128802d4e9b3f2f4aae383d5, type: 3}
+--- !u!4 &7767235301786935855 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1918511793647053243, guid: be1ec174128802d4e9b3f2f4aae383d5, type: 3}
+  m_PrefabInstance: {fileID: 8166485268633258900}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8339708430489211571 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 209900844558801191, guid: be1ec174128802d4e9b3f2f4aae383d5, type: 3}
+  m_PrefabInstance: {fileID: 8166485268633258900}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

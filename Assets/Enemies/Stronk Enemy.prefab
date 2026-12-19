@@ -16,6 +16,14 @@ PrefabInstance:
       propertyPath: MaxStamina
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 697823779704821599, guid: 49af782494a502c498554d20b85f2ac7, type: 3}
+      propertyPath: MaxHealth
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 697823779704821599, guid: 49af782494a502c498554d20b85f2ac7, type: 3}
+      propertyPath: MaxStamina
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 1943928737053284292, guid: 49af782494a502c498554d20b85f2ac7, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
