@@ -70,24 +70,32 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6530916925396202479, guid: 49af782494a502c498554d20b85f2ac7, type: 3}
       propertyPath: EnemyDeck.Array.size
-      value: 8
+      value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 6530916925396202479, guid: 49af782494a502c498554d20b85f2ac7, type: 3}
+      propertyPath: 'EnemyDeck.Array.data[0]'
+      value: 
+      objectReference: {fileID: 6594039555126055678, guid: 9af77c7de6a9cc64faaa7f7f4c02ff33, type: 3}
+    - target: {fileID: 6530916925396202479, guid: 49af782494a502c498554d20b85f2ac7, type: 3}
+      propertyPath: 'EnemyDeck.Array.data[1]'
+      value: 
+      objectReference: {fileID: 6594039555126055678, guid: 363d50eebcf13954e90aceb009308e81, type: 3}
     - target: {fileID: 6530916925396202479, guid: 49af782494a502c498554d20b85f2ac7, type: 3}
       propertyPath: 'EnemyDeck.Array.data[3]'
       value: 
-      objectReference: {fileID: 2006335754950119913, guid: 09fce4c26fce9b94cbb36107a965a6e9, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 6530916925396202479, guid: 49af782494a502c498554d20b85f2ac7, type: 3}
       propertyPath: 'EnemyDeck.Array.data[4]'
       value: 
-      objectReference: {fileID: 2006335754950119913, guid: 09fce4c26fce9b94cbb36107a965a6e9, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 6530916925396202479, guid: 49af782494a502c498554d20b85f2ac7, type: 3}
       propertyPath: 'EnemyDeck.Array.data[5]'
       value: 
-      objectReference: {fileID: 2006335754950119913, guid: 09fce4c26fce9b94cbb36107a965a6e9, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 6530916925396202479, guid: 49af782494a502c498554d20b85f2ac7, type: 3}
       propertyPath: 'EnemyDeck.Array.data[6]'
       value: 
-      objectReference: {fileID: 2006335754950119913, guid: 09fce4c26fce9b94cbb36107a965a6e9, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 6530916925396202479, guid: 49af782494a502c498554d20b85f2ac7, type: 3}
       propertyPath: 'EnemyDeck.Array.data[7]'
       value: 

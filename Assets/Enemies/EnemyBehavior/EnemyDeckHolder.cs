@@ -179,8 +179,9 @@ public class EnemyDeckHolder : MonoBehaviour
         // for every card in the hand
         for (int i = 0; i < EnemyHandReferences.Count; i++)
         {
-            // spawn the current card
-            GameObject spawnedCard = Instantiate(EnemyCardSprite, spawnPosition, Quaternion.identity);
+            // get the current card prefab
+            CardBase cardPrefab = EnemyHandReferences[i];
+            GameObject spawnedCard = Instantiate(cardPrefab.gameObject, spawnPosition, Quaternion.identity);
             CardBase refCardBase = spawnedCard.GetComponent<CardBase>();
             if (refCardBase != null)
                 spawnedCard.GetComponent<CardBase>().SetEnemyCard();

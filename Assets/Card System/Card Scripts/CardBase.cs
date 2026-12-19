@@ -19,6 +19,10 @@ public class CardBase : MonoBehaviour
     [SerializeField] int RenownCostHigh = 8;
     [SerializeField] TextMeshProUGUI CardTitleText;
     [TextArea] public string CardDescription = "This is the default card description.";
+    [SerializeField] Sprite EnemyVersionSprte;
+
+
+    [Header("vvvv Dont change this stuff unless cardbase vvvv")]
 
     [Header("Card Visuals")]
     [SerializeField] Vector2 CardExtendDistance = new(0, 0.5f);
@@ -29,9 +33,14 @@ public class CardBase : MonoBehaviour
     [SerializeField] float TimeForDoubleClickDiscard = 0.4f;
     public GameObject FusionInHandEffect;
     public GameObject FusionInDeckEffect;
+    [ReadOnly] public bool IsCardOnSale = false;
 
-    [ReadOnly] public bool IsEnemyCard { get; private set; } = false;
-    [ReadOnly] public bool MouseoverFunctionalityEnabled { get; set; } = true;
+    [Header("Enemy Card Version Stuff")]
+    [SerializeField] SpriteRenderer CardFrontRender;
+    [SerializeField] float EnemyVersionScaleFactor = 0.31646f;
+
+    public bool IsEnemyCard { get; private set; } = false;
+    public bool MouseoverFunctionalityEnabled { get; set; } = true;
 
     Color baseColor = Color.white;
     public CardBehaviorBase RefCardBehaviorBase { get; private set; }
@@ -43,7 +52,6 @@ public class CardBase : MonoBehaviour
     Vector2 OriginalPos = Vector2.zero;
     Vector2 ExtendedPos = Vector2.zero;
     Vector2 TargetPos = Vector2.zero;
-    [ReadOnly] public bool IsCardOnSale = false;
     [HideInInspector] public CardBase OriginalPrefab;
     int RenownCost;
     public string CardName { get; set; } = "Card Name";
@@ -274,6 +282,9 @@ public class CardBase : MonoBehaviour
     public void SetEnemyCard()
     {
         IsEnemyCard = true;
+        CardFrontRender.sprite = EnemyVersionSprte;
+        transform.localScale = Vector3.one * EnemyVersionScaleFactor;
+        Destroy(GetComponentInChildren<Canvas>().gameObject);
     }
 
     public int GetRenownCost(bool Rerandomize = false)

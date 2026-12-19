@@ -71,7 +71,7 @@ public static class CardValidator
         }
         Debug.Log($"Found {cardsWithFusions.Count} cards with fusions, and a total of {(int)totalFusions} fusions.");
         Debug.Log($"Successfully checked fusions and found {fusionFailures} violations");
-        Debug.Log("Successfully checked the integrity of cards");
+        Debug.Log("Successfully checked the integrity of cards\nNote: if things seem off, try restarting unity. Unity is kinda wierd like that sometimes :/");
     }
 
     private static void CheckAllFusionFormulasForCard(CardBase card)

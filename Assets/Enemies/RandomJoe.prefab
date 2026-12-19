@@ -54,7 +54,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6530916925396202479, guid: 49af782494a502c498554d20b85f2ac7, type: 3}
       propertyPath: EnemyDeck.Array.size
-      value: 5
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 6530916925396202479, guid: 49af782494a502c498554d20b85f2ac7, type: 3}
       propertyPath: 'EnemyDeck.Array.data[3]'
@@ -66,7 +66,7 @@ PrefabInstance:
       objectReference: {fileID: 2006335754950119913, guid: 09fce4c26fce9b94cbb36107a965a6e9, type: 3}
     - target: {fileID: 8865978877287398988, guid: 49af782494a502c498554d20b85f2ac7, type: 3}
       propertyPath: m_Name
-      value: WeakEnemy
+      value: RandomJoe
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
