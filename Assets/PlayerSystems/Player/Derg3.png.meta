@@ -1,25 +1,25 @@
 fileFormatVersion: 2
-guid: 7d98f1c1e42b4824eb4a07de896f9673
+guid: d6fc1cadfd2e75e49b3a0cc370486515
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 4011050664882375299
-    second: Derg_0
+      213: -2994813325805409738
+    second: Derg3_0
   - first:
-      213: -7887256635732532401
-    second: Derg_1
+      213: 7440710258342298367
+    second: Derg3_1
   - first:
-      213: 726815737895639876
-    second: Derg_2
+      213: -4575888215180298102
+    second: Derg3_2
   - first:
-      213: 994659871873431142
-    second: Derg_3
+      213: -2163900023384055749
+    second: Derg3_3
   - first:
-      213: -7612942034789710748
-    second: Derg_4
+      213: -8603803261442294527
+    second: Derg3_4
   - first:
-      213: 1647523173381572269
-    second: Derg_5
+      213: 2506476968063636460
+    second: Derg3_5
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -128,7 +128,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Derg_0
+      name: Derg3_0
       rect:
         serializedVersion: 2
         x: 0
@@ -143,14 +143,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 38a8868045d1aa730800000000000000
-      internalID: 4011050664882375299
+      spriteID: 63a23cab5294076d0800000000000000
+      internalID: -2994813325805409738
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Derg_1
+      name: Derg3_1
       rect:
         serializedVersion: 2
         x: 80
@@ -165,14 +165,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f43e1d6d0e5da8290800000000000000
-      internalID: -7887256635732532401
+      spriteID: ff20911be86b24760800000000000000
+      internalID: 7440710258342298367
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Derg_2
+      name: Derg3_2
       rect:
         serializedVersion: 2
         x: 0
@@ -187,14 +187,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 44bde62101b261a00800000000000000
-      internalID: 726815737895639876
+      spriteID: a88384299ed2f70c0800000000000000
+      internalID: -4575888215180298102
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Derg_3
+      name: Derg3_3
       rect:
         serializedVersion: 2
         x: 80
@@ -209,14 +209,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 666f95f22edbdcd00800000000000000
-      internalID: 994659871873431142
+      spriteID: b30ebb0c46848f1e0800000000000000
+      internalID: -2163900023384055749
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Derg_4
+      name: Derg3_4
       rect:
         serializedVersion: 2
         x: 0
@@ -231,14 +231,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 46448b0fd85695690800000000000000
-      internalID: -7612942034789710748
+      spriteID: 10d7264c486299880800000000000000
+      internalID: -8603803261442294527
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Derg_5
+      name: Derg3_5
       rect:
         serializedVersion: 2
         x: 80
@@ -253,8 +253,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: da602a4e89d2dd610800000000000000
-      internalID: 1647523173381572269
+      spriteID: ce39127c58bc8c220800000000000000
+      internalID: 2506476968063636460
       vertices: []
       indices: 
       edges: []
@@ -263,7 +263,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 1ebacf8034b61f84995370e5830dee4e
+    spriteID: 5f32177c01ee7e2449e972eba5cb5ba8
     internalID: 0
     vertices: []
     indices: 
@@ -273,12 +273,12 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Derg_0: 4011050664882375299
-      Derg_1: -7887256635732532401
-      Derg_2: 726815737895639876
-      Derg_3: 994659871873431142
-      Derg_4: -7612942034789710748
-      Derg_5: 1647523173381572269
+      Derg3_0: -2994813325805409738
+      Derg3_1: 7440710258342298367
+      Derg3_2: -4575888215180298102
+      Derg3_3: -2163900023384055749
+      Derg3_4: -8603803261442294527
+      Derg3_5: 2506476968063636460
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

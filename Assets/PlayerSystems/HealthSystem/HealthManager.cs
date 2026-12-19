@@ -9,6 +9,8 @@ public class HealthManager : MonoBehaviour
     [SerializeField] DamageNumber DamageNumberPrefab;
     [SerializeField] Color DamageNumberColor;
     [SerializeField] Vector2 DamageNumberSpawnLocation;
+    [SerializeField] Animator PlayerAnimator;
+
     float HealthBarLength = 0f;
     public int CurrentHealth { get; private set; }
 
@@ -22,6 +24,7 @@ public class HealthManager : MonoBehaviour
     {
         CurrentHealth = maxHealth;
         HealthBarLength = HealthBar.GetPosition(1).y - HealthBar.GetPosition(0).y;
+        PlayerAnimator.SetInteger("PlayerHealth", CurrentHealth);
     }
 
     private void Update()
@@ -44,9 +47,14 @@ public class HealthManager : MonoBehaviour
         Debug.Log($"Player took {damage} damage. Current health: {CurrentHealth}");
         UpdateHealthBar();
         SpawnDamageNumber(-damage);
+
         if (CurrentHealth <= 0)
         {
             Die();
+        }
+        else
+        {
+            PlayerAnimator.SetTrigger("TakeDamage");
         }
     }
 
@@ -79,6 +87,7 @@ public class HealthManager : MonoBehaviour
         endPos.y = startPos.y + HealthBarLength * healthPercentage;
         HealthBar.SetPosition(1, endPos);
         HealthText.text = $"{CurrentHealth}";
+        PlayerAnimator.SetInteger("PlayerHealth", CurrentHealth);
     }
 
     private void Die()
