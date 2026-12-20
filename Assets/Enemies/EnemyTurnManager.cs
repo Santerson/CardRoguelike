@@ -37,6 +37,19 @@ public class EnemyTurnManager : MonoBehaviour
         refTurnSystem.EndCurrentTurn();
     }
 
+    public void RecoverEnemyStamina()
+    {
+        // Get all alive enemies
+        EnemyBase[] enemies = FindObjectsByType<EnemyBase>(FindObjectsSortMode.InstanceID);
+
+        // For each enemy, call their TakeTurn() method
+        foreach (EnemyBase enemy in enemies)
+        {
+            enemy.RecoverStamina();
+        }
+    }
+
+
     public void MakeEnemiesDraw()
     {
         // Get all alive enemies

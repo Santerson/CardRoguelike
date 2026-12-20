@@ -143,11 +143,11 @@ public class EnemyBase : MonoBehaviour
     /// Takes the complete turn of the enemy, including stamina regeneration
     /// and executing the enemy's actions based on their deck.
     /// </summary>
-    public void TakeTurn(float timeBetweenTurns)
+    public void TakeTurn(float timeBetweenTurns, bool recoverStamina = false)
     {
         if (!initializedVariables) Debug.LogWarning("EnemyBase: Variables not initialized. You probably need to call base.awake()");
         // Start by recovering stamina
-        RecoverStamina();
+        if (recoverStamina) RecoverStamina();
         // Then draw cards to fill the enemy's hand
         ThisEnemyDeck.HandleDeckAndCardUsage(timeBetweenTurns);
     }

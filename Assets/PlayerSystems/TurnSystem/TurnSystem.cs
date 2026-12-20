@@ -148,6 +148,7 @@ public class TurnSystem : MonoBehaviour
         if (EnableLogs) Debug.Log("TurnSystem: Player Turn Started");
         StartCoroutine(SpawnPopupForTurn(PlayerTurnPopupPrefab));
         refStaminaManager.RecoverStamina();
+        RefEnemyTurnManager.RecoverEnemyStamina();
         CurrentTurn = TurnState.PlayerTurn;
         // All entities draw cards
         RefHandManager.DrawCardsToMax();
