@@ -122,7 +122,7 @@ public class EnemyBase : MonoBehaviour
     public void ForceRecoverStamina(int stamina)
     {
         if (!initializedVariables) Debug.LogWarning("EnemyBase: Variables not initialized. You probably need to call base.awake()");
-        CurrentStamina += stamina;
+        CurrentStamina = CurrentStamina + stamina > MaxStamina ? MaxStamina : CurrentStamina + stamina;
         StaminaText.text = CurrentStamina.ToString() + "/" + MaxStamina;
         SpawnStaminaNumber(stamina);
     }
@@ -136,7 +136,7 @@ public class EnemyBase : MonoBehaviour
         if (!initializedVariables) Debug.LogWarning("EnemyBase: Variables not initialized. You probably need to call base.awake()");
         CurrentStamina -= stamina;
         StaminaText.text = CurrentStamina.ToString() + "/" + MaxStamina;
-        SpawnStaminaNumber(stamina);
+        SpawnStaminaNumber(-stamina);
     }
 
     /// <summary>
